@@ -4635,7 +4635,8 @@ async function placeAll(){
 }
 async function placeRest(){
   if (TRAYMODE) { const a = ALLB.find(x => x.id === TRAYMODE);
-    if (a) [...titems.children].forEach(ti => TP.add(a.id + ":" + ti.dataset.id)); saveTP();
+    if (a && a.sh) { [...titems.children].forEach(ti => SHS.placed.add(ti.dataset.id)); saveSH(); }
+    else { if (a) [...titems.children].forEach(ti => TP.add(a.id + ":" + ti.dataset.id)); saveTP(); }
     titems.innerHTML = ""; await anim(tray, [{transform:"translateY(0)"},{transform:"translateY(105%)"}], 400, "cubic-bezier(.4,0,.6,1)"); tray.hidden = true; tray.classList.remove("tmode"); document.body.classList.remove("placing"); TRAYMODE = null; renderTemi(); temiBadge(); try { renderShelf(); } catch(e) {}
     if (a) { await checkPin(a); await checkDirUnlock(a); } return; }
   trayFilms().forEach(f => placedS.add(f.id)); save();
@@ -5479,12 +5480,13 @@ const shSlot = it => { const s = it.shc;
   if (SHS.placed.has(s.id)) return `<div class="slot tn shslot" id="ts${it.n}" data-tn="${pad(it.n)}"><button class="shbtn" type="button" data-sh="${s.id}" aria-label="${esc(s.t)}">${shCard(s)}</button><div class="cap capn"><span>SH ${s.n}</span><span class="cyr">${s.y}</span></div></div>`;
   const rd = SHS.found.has(s.id);
   return `<div class="slot tn shslot${rd ? " ready" : ""}" id="ts${it.n}" data-tn="${pad(it.n)}"><div class="empty tmiss shmiss" data-sh="${s.id}"><div class="pic"><b>SH ${s.n}</b><em>${rd ? "Carta trovata!<br>Tocca per inserirla" : esc(s.t)}</em></div></div><div class="cap"><span></span><span>${s.y}</span></div></div>`; };
-async function shInsert(s, slot, fast){
+async function shInsert(s, slot, fast, fly){
   const a = ALLB.find(x => x.sh); if (!a || SHS.placed.has(s.id) || !SHS.found.has(s.id)) return;
   SHS.placed.add(s.id); saveSH();
   const it = a.items.find(x => x.shc === s); slot.outerHTML = shSlot(it);
   const ns = $("ts" + it.n), nc = ns && ns.querySelector(".shc");
-  if (nc && !RM()) { ns.classList.add("shstick"); setTimeout(() => ns.classList.remove("shstick"), 2000);
+  if (fly) { fly.remove(); if (ns && !RM()) { ns.classList.add("shstick"); setTimeout(() => ns.classList.remove("shstick"), 2000); } }
+  else if (nc && !RM()) { ns.classList.add("shstick"); setTimeout(() => ns.classList.remove("shstick"), 2000);
     await nc.animate([{transform:"translateY(-40px) scale(1.16) rotate(-3deg)", opacity:0, filter:"brightness(1.4)"},{transform:"translateY(4px) scale(.98)", opacity:1, filter:"brightness(1.5)", offset:.6},{transform:"none", opacity:1, filter:"brightness(1)"}], {duration:fast ? 700 : 1200, easing:"cubic-bezier(.25,.8,.3,1)"}).finished; }
   const g = temaGot(a), N = a.items.length, hd = $("tBody").querySelector(".thd");
   if (hd) { hd.querySelector(".tstat .tnumb b").textContent = g; hd.querySelector(".tstat .cprog i").style.width = (g/N*100).toFixed(1) + "%"; hd.querySelector(".tstat .cprog").classList.toggle("full", g === N);
@@ -5492,6 +5494,24 @@ async function shInsert(s, slot, fast){
   temiBadge();
   const cov = $("tList").querySelector(`.tcov[data-t="${a.id}"]`); if (cov) { cov.querySelector(".tbar i").style.width = (g/N*100).toFixed(1) + "%"; cov.querySelector(".tbar").classList.toggle("full", g === N); cov.querySelector(".tnum").textContent = `${g} / ${N}${g === N ? " · completo" : ""}`; const nb = cov.querySelector(".tnew"), k = temaNew(a).length; if (nb) { if (k) nb.textContent = k; else nb.remove(); } }
   await checkPin(a);
+}
+// corto dalla mano alla casella: vola come le altre carte e si attacca
+async function shTrayInsert(s, ti, slot){
+  inserting = true;
+  try {
+    if (!RM() && !SKIPALL) {
+      const r0 = ti.querySelector(".tcard").getBoundingClientRect(), r1 = slot.firstElementChild.getBoundingClientRect();
+      const fly = document.createElement("div"); fly.className = "fly";
+      Object.assign(fly.style, {left:(r1.left + scrollX)+"px", top:(r1.top + scrollY)+"px", width:r1.width+"px"});
+      fly.innerHTML = shCard(s); document.body.appendChild(fly); ti.style.visibility = "hidden";
+      const dx = (r0.left + r0.width/2) - (r1.left + r1.width/2), dy = (r0.top + r0.height/2) - (r1.top + r1.height/2), s0 = r0.width/r1.width;
+      await fly.animate([{transform:`translate(${dx}px,${dy}px) scale(${s0})`, filter:"brightness(.8)"},{transform:`translate(${dx*.35}px,${dy*.35 - 70}px) scale(1.18) rotate(-4deg)`, filter:"brightness(1.15)", offset:.55},{transform:"translate(0,0) scale(.97) rotate(1deg)", filter:"brightness(1.3)", offset:.85},{transform:"none", filter:"brightness(1)"}], {duration:FASTALL ? 560 : 900, easing:"cubic-bezier(.3,.7,.25,1)"}).finished;
+      await shInsert(s, slot, true, fly);
+    } else await shInsert(s, slot, true);
+    await anim(ti, [{width:ti.offsetWidth + "px", marginRight:"0px", opacity:1},{width:"0px", marginRight:"-16px", opacity:0}], FASTALL ? 160 : 380, "cubic-bezier(.4,0,.2,1)");
+    ti.remove(); temaMsg();
+    if (!titems.children.length) { await anim(tray, [{transform:"translateY(0)"},{transform:"translateY(105%)"}], 500, "cubic-bezier(.4,0,.6,1)"); tray.hidden = true; tray.classList.remove("tmode"); document.body.classList.remove("placing"); TRAYMODE = null; renderTemi(); }
+  } finally { inserting = false; }
 }
 // tutte le carte trovate, una dopo l'altra
 async function shInsertAll(){
@@ -5509,10 +5529,10 @@ const temaFilled = it => resCard(it.f).replace('<div class="slot', `<div id="ts$
 const temaMsg = () => { const a = ALLB.find(x => x.id === TRAYMODE), n = titems.children.length; tlabel.textContent = a && n ? `${n === 1 ? "1 figurina" : n + " figurine"} per ${a.t}: tocca la casella giusta` : ""; };
 // le carte nuove dell'album finiscono in mano: è chi colleziona a sistemarle nel set
 function temaHand(){
-  const a = ALLB.find(x => x.id === TEMA); if (!a || a.sh || inserting) return;
+  const a = ALLB.find(x => x.id === TEMA); if (!a || inserting) return;
   const items = temaNew(a); if (!items.length) return;
   TRAYMODE = a.id; tray.classList.add("tmode");
-  titems.innerHTML = items.map(it => `<div class="ti" data-id="${esc(it.f.id)}" data-tn="${it.n}"><div class="tcard"><div class="card${rc(it.f)}">${pic(it.f)}</div><b>${pad(it.n)}</b></div></div>`).join("");
+  titems.innerHTML = items.map(it => it.shc ? `<div class="ti" data-id="${esc(it.shc.id)}" data-tn="${it.n}"><div class="tcard sht">${shCard(it.shc)}<b>SH ${it.shc.n}</b></div></div>` : `<div class="ti" data-id="${esc(it.f.id)}" data-tn="${it.n}"><div class="tcard"><div class="card${rc(it.f)}">${pic(it.f)}</div><b>${pad(it.n)}</b></div></div>`).join("");
   temaMsg(); tray.style.display = ""; tray.hidden = false; document.body.classList.add("placing");
   anim(tray, [{transform:"translateY(105%)"},{transform:"translateY(0)"}], 650, "cubic-bezier(.2,.85,.25,1)");
   [...titems.children].forEach((el,k) => anim(el, [{transform:"translateY(50px) scale(.8)", opacity:0},{transform:"translateY(0) scale(1)", opacity:1}], 700, "cubic-bezier(.2,1.2,.3,1)", 200 + k*110));
@@ -5528,11 +5548,12 @@ function temaHandTap(e){
 }
 async function temaInsert(n, slot){
   const a = ALLB.find(x => x.id === TRAYMODE); if (!a || inserting) return;
-  const it = a.items[n - 1], ti = it && it.f && titems.querySelector(`.ti[data-id="${CSS.escape(it.f.id)}"]`);
+  const it = a.items[n - 1], key = it && (it.shc ? it.shc.id : it.f && it.f.id), ti = key && titems.querySelector(`.ti[data-id="${CSS.escape(key)}"]`);
   if (!ti) {
     anim(slot.firstElementChild, [{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(6px)"},{transform:"translateX(-3px)"},{transform:"translateX(0)"}], 420, "ease-out");
     tlabel.textContent = "Non è la casella giusta"; clearTimeout(temaInsert.t); temaInsert.t = setTimeout(temaMsg, 2200); return;
   }
+  if (it.shc) return shTrayInsert(it.shc, ti, slot);
   inserting = true; const f = it.f;
   if (FXC[f.id] && FXC[f.id].insert && !RM() && !FASTALL) await FXC[f.id].insert(f, ti, slot); else await genericInsert(f, ti, slot);
   TP.add(a.id + ":" + f.id); saveTP();
@@ -5594,7 +5615,8 @@ async function closeTema(){
 }
 $("nTemi").addEventListener("click", () => { if (VIEW === "temi" && TEMA) return closeTema(); go("temi"); });
 $("vTemi").addEventListener("click", e => {
-  if (e.target.closest(".tadd")) { const ta = ALLB.find(x => x.id === TEMA); return ta && ta.sh ? shInsertAll() : temaHand(); }
+  if (e.target.closest(".tadd")) return temaHand();
+  const shx = e.target.closest(".shmiss"); if (shx && TRAYMODE) return temaInsert(+shx.parentElement.dataset.tn, shx.parentElement);
   const shm = e.target.closest(".shslot.ready .shmiss"); if (shm) { if (inserting) return; inserting = true; return shInsert(shById(shm.dataset.sh), shm.parentElement).finally(() => inserting = false); }
   if (e.target.closest(".shmiss")) { const p = e.target.closest(".shmiss"); return anim(p, [{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(5px)"},{transform:"translateX(0)"}], 380, "ease-out"); }
   const shb = e.target.closest(".shbtn"); if (shb) return shInfo(shById(shb.dataset.sh));

@@ -497,7 +497,7 @@ section.page{content-visibility:auto;contain-intrinsic-size:auto 1400px;margin-i
 .shsec{overflow:hidden;text-overflow:ellipsis}
 .shpic{position:relative;flex:none;aspect-ratio:2/2.85;margin-top:2cqi;border-radius:2.5cqi;overflow:hidden;background:#0b0c0e;box-shadow:0 0 0 .8cqi #0b0c0e,0 0 0 1.3cqi rgba(159,224,255,.55)}
 .shpic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.shpic .shsp{display:block;width:100%;height:100%;background:url('corti/atlas.jpg') no-repeat;background-size:1200% 800%}
+.shpic .shsp{display:block;width:100%;height:100%;background:url('../corti/atlas.jpg') no-repeat;background-size:1200% 800%}
 .shcap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.8cqi;padding-top:2.4cqi;color:#f3efe6;min-height:0}
 .shcap b{font:600 7cqi/1.12 'Fraunces',Georgia,serif;font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .shcap i{font:500 italic 4.6cqi/1.2 'Instrument Sans',sans-serif;color:#a9a397;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2398,3 +2398,5 @@ body>.soot{z-index:31}
 .trow .rbar{display:block;height:7px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
 .trow .rbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#bfe9ff,#7cc8f5);box-shadow:0 0 8px rgba(160,220,255,.55);transition:width .6s}
 .trowbody{padding:14px 0 6px}
+
+.ti .shc .shpic{filter:blur(3px) brightness(.62)}.ti .shc .shcap,.ti .shc .shtop{visibility:hidden}.tcard.sht b{font-size:1rem;letter-spacing:.02em}.fly .shc{box-shadow:0 8px 20px -6px rgba(0,0,0,.55)}
