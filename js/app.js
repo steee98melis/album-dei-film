@@ -5420,7 +5420,7 @@ function openRarity(k){
       return `<button type="button" class="rpfb${t === "all" ? " on" : ""}" data-f="${t}" role="tab">${t === "all" ? "" : `<i class="rpfi">${LKICO[t]}</i>`}${t === "all" ? "Tutti" : LKL[t]}</button>`; }).join("")}</div>`;
     body = order.map(t => { const ls = LINKS.filter(l => l.type === t); if (!ls.length) return "";
       return `<section class="rpsec" data-t="${t}"><h4><i class="lkti">${LKICO[t]}</i>${LKL[t]} <small>${ls.filter(lkDone).length}/${ls.length}</small></h4>${ls.map(l => { const ok = lkDone(l), ids = lkFilms(l);
-        return `<button type="button" class="rplk${ok ? " on" : ""}" data-lk="${l.id}"${ok ? "" : ' aria-disabled="true"'}><span class="rplm">${ids.map(x => { const f = byId(x); return miniHTML(f, isFound(f)); }).join(`<i class="rpls">${LKICO[t]}</i>`)}</span><span class="rplt">${ok ? esc(l.t) : "Incolla tutte le carte per scoprire la storia"}</span></button>`; }).join("")}</section>`; }).join("");
+        return `<button type="button" class="rplk${ok ? " on" : ""}${ids.length > 3 ? " many" : ""}" data-lk="${l.id}"${ok ? "" : ' aria-disabled="true"'}><span class="rplm">${ids.map(x => { const f = byId(x); return miniHTML(f, isFound(f)); }).join(`<i class="rpls">${LKICO[t]}</i>`)}</span><span class="rplt">${ok ? esc(l.t) : "Incolla tutte le carte per scoprire la storia"}</span></button>`; }).join("")}</section>`; }).join("");
   } else {
     const all = FILMS.filter(f => f.n && f.r === k).sort((a, b) => a.n - b.n), got = all.filter(placed).length;
     head = `<h3>${rkIcon(k)}${RKN[k]}</h3><p class="rpc"><b>${got}</b> / ${all.length} nell'album</p>`;
@@ -5697,3 +5697,7 @@ const refreshView = () => { if (VIEW === "filter") renderFilter(); if (VIEW === 
 function renderAll(){ renderAlbum(); renderSpine(); renderShelf(); stats(false); showTray(false); refreshView(); if (AMODE === "reg") renderReg(); }
 renderAll();
 }
+
+/* niente zoom con due dita né doppio tocco */
+["gesturestart","gesturechange","gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));
+document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, {passive:false});
