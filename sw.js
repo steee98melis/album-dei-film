@@ -1,6 +1,6 @@
 /* Service worker: l'app funziona anche senza connessione.
    Ad ogni pubblicazione cambia VERSION, così il telefono scarica i file nuovi. */
-const VERSION = "v2-2026-12-10";
+const VERSION = "v3-2026-12-10";
 const SHELL = `shell-${VERSION}`, MEDIA = "media-v1";
 const SHELL_FILES = ["./", "index.html", "css/app.css", "js/films.js", "js/app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/apple-touch-icon.png", "corti/atlas.jpg",
