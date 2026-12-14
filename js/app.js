@@ -4846,8 +4846,531 @@ const TEMI = [
   a.list.split(";").forEach(x => { if (x[0] === "§") { sec = x.slice(1); return; } const [t, y, id] = x.split("|"); items.push({n:++n, t, y:+y, f:id ? FILMS.find(f => f.id === id) : null, sec}); sec = null; });
   return {...a, items}; });
 
-/* ---------- cortometraggi: carte SH, bustine a parte nell'edicola, raccoglitore dei corti Pixar ---------- */
-const SHSEC = {Originali:"Cortometraggi originali", Forky:"Forky Asks a Question", Popcorn:"Pixar Popcorn"};
+/* ---------- cortometraggi: carte SH, bustine a parte nell'edicola, raccoglitori dei corti Pixar e Disney ---------- */
+const SHSEC = {Originali:"Cortometraggi originali", Forky:"Forky Asks a Question", Popcorn:"Pixar Popcorn", Muto:"Il periodo muto", "Tre porcellini":"I tre porcellini", "Orso Humphrey":"L'orso Humphrey"};
+// corti Disney: carte DS, numerate dopo i 96 Pixar (n continua per gli atlanti corti/atlasK.jpg)
+const DSHORTS = `Muto|Newman Laugh-O-Grams||1921
+Muto|Cappuccetto Rosso|Little Red Riding Hood|1922
+Muto|I musicanti di Brema|The Four Musicians of Bremen|1922
+Muto|Jack and the Beanstalk||1922
+Muto|Goldie Locks and the Three Bears||1922
+Muto|Il gatto con gli stivali|Puss in Boots|1922
+Muto|Jack the Giant Killer||1922
+Muto|Cenerentola|Cinderella|1922
+Muto|Tommy Tucker's Tooth||1922
+Muto|Il Paese delle Meraviglie di Alice|Alice's Wonderland|1923
+Muto|Alice's Day at Sea||1924
+Muto|Alice's Spooky Adventure||1924
+Muto|Alice's Wild West Show||1924
+Muto|Alice's Fishy Story||1924
+Muto|Alice and the Dog Catcher||1924
+Muto|Alice the Peacemaker||1924
+Muto|Alice Gets in Dutch||1924
+Muto|Alice Hunting in Africa||1924
+Muto|Alice and the Three Bears||1924
+Muto|Alice the Piper||1924
+Muto|Alice Cans the Cannibals||1925
+Muto|Alice the Toreador||1925
+Muto|Alice Gets Stung||1925
+Muto|Alice Solves the Puzzle||1925
+Muto|Alice's Egg Plant||1925
+Muto|Alice Loses Out||1925
+Muto|Alice Gets Stage Struck||1925
+Muto|Alice Wins the Derby||1925
+Muto|Alice Picks the Champ||1925
+Muto|Alice's Tin Pony||1925
+Muto|Alice Chops the Suey||1925
+Muto|Alice the Jail Bird||1925
+Muto|Alice Plays Cupid||1925
+Muto|Alice Rattled by Rats||1925
+Muto|Alice in the Jungle||1925
+Muto|Alice on the Farm||1926
+Muto|Alice's Balloon Race||1926
+Muto|Alice's Orphan||1926
+Muto|Alice's Little Parade||1926
+Muto|Alice's Mysterious Mystery||1926
+Muto|Clara Cleans Her Teeth||1926
+Muto|Alice Charms the Fish||1926
+Muto|Alice's Monkey Business||1926
+Muto|Alice in the Wooly West||1926
+Muto|Alice the Fire Fighter||1926
+Muto|Alice Cuts the Ice||1926
+Muto|Alice Helps the Romance||1926
+Muto|Alice's Spanish Guitar||1926
+Muto|Alice's Brown Derby||1926
+Muto|Alice the Lumberjack||1926
+Muto|Alice the Golf Bug||1927
+Muto|Alice Foils the Pirates||1927
+Muto|Alice at the Carnival||1927
+Muto|Alice at the Rodeo||1927
+Muto|Alice the Collegiate||1927
+Muto|Alice in the Alps||1927
+Muto|Alice's Auto Race||1927
+Muto|Alice's Circus Daze||1927
+Muto|Alice's Knaughty Knight||1927
+Muto|Alice's Three Bad Eggs||1927
+Muto|Alice's Picnic||1927
+Muto|Alice's Channel Swim||1927
+Muto|Alice in the Klondike||1927
+Muto|Alice's Medicine Show||1927
+Muto|Alice the Whaler||1927
+Muto|Alice the Beach Nut||1927
+Muto|Alice in the Big League||1927
+Muto|Trolley Troubles||1927
+Muto|Oh Teacher||1927
+Muto|The Mechanical Cow||1927
+Muto|Great Guns!||1927
+Muto|All Wet||1927
+Muto|The Ocean Hop||1927
+Muto|The Banker's Daughter||1927
+Muto|Empty Socks||1927
+Muto|Rickety Gin||1927
+Muto|Harem Scarem||1928
+Muto|Neck 'n' Neck||1928
+Muto|The Ole Swimmin' Hole||1928
+Muto|Africa Before Dark||1928
+Muto|Rival Romeos||1928
+Muto|Bright Lights||1928
+Muto|Sagebrush Sadie||1928
+Muto|Ride 'Em Plowboy||1928
+Muto|Ozzie of the Mounted||1928
+Muto|Hungry Hobos||1928
+Muto|Oh What a Knight||1928
+Muto|Poor Papa||1928
+Muto|The Fox Chase||1928
+Muto|Tall Timber||1928
+Muto|Sleigh Bells||1928
+Muto|High Up||1928
+Muto|Hot Dogs||1928
+Muto|The Sky Scrapper||1928
+Topolino|Steamboat Willie||1928
+Topolino|Topolino gaucho|The Gallopin' Gaucho|1928
+Topolino|I due cavalieri di Minni|The Barn Dance|1929
+Topolino|L'aereo impazzito|Plane Crazy|1929
+Topolino|The Opry House||1929
+Topolino|Via il gatto, Topolino balla|When the Cat's Away|1929
+Topolino|Topolino contro i gatti|The Barnyard Battle|1929
+Topolino|L'aratro di Topolino|The Plowboy|1929
+Topolino|The Karnival Kid||1929
+Topolino|Le follie di Topolino|Mickey's Follies|1929
+Topolino|Il treno di Topolino|Mickey's Choo-Choo|1929
+Topolino|Topolino pianista|The Jazz Fool|1929
+Topolino|Topolino nella jungla|Jungle Rhythm|1929
+Topolino|Topolino e gli spettri|The Haunted House|1929
+Topolino|Topolino tra le foche|Wild Waves|1929
+Topolino|Topolino violinista|Fiddlin' Around|1930
+Topolino|Topolino direttore d'orchestra|The Barnyard Concert|1930
+Topolino|Topolino vince il bandito|The Cactus Kid|1930
+Topolino|Topolino pompiere|The Fire Fighters|1930
+Topolino|Topolino ballerino|The Shindig|1930
+Topolino|Fuga dalla prigione|The Chain Gang|1930
+Topolino|Topolino e il gorilla|The Gorilla Mystery|1930
+Topolino|Il picnic di Topolino|The Picnic|1930
+Topolino|Topolino e i pellerossi|Pioneer Days|1930
+Topolino|Il compleanno di Topolino|The Birthday Party|1931
+Topolino|Topolino autista|Traffic Troubles|1931
+Topolino|The Castaway||1931
+Topolino|La prima caccia all'alce|The Moose Hunt|1931
+Topolino|Il sabato inglese di Topolino|The Delivery Boy|1931
+Topolino|Topolino va a passeggio|Mickey Steps Out|1931
+Topolino|Rhythm e blues|Blue Rhythm|1931
+Topolino|Topolino pescatore di frodo|Fishin' Around|1931
+Topolino|Topolino impresario di radiofonia|The Barnyard Broadcast|1931
+Topolino|Party sulla spiaggia|The Beach Party|1931
+Topolino|Topolino, Minni e la primavera|Mickey Cuts Up|1931
+Topolino|Gli orfani di Topolino|Mickey's Orphans|1931
+Topolino|Topolino e la caccia all'anatra|The Duck Hunt|1932
+Topolino|The Grocery Boy||1932
+Topolino|Topolino attento al cane|The Mad Dog|1932
+Topolino|Topolino campione olimpionico|Barnyard Olympics|1932
+Topolino|La rivista di Topolino|Mickey's Revue|1932
+Topolino|Musical Farmer||1932
+Topolino|Topolino in Arabia|Mickey in Arabia|1932
+Topolino|L'incubo di Topolino|Mickey's Nightmare|1932
+Topolino|Trader Mickey||1932
+Topolino|Una festa scatenata|The Whoopee Party|1932
+Topolino|Topolino campione di football|Touchdown Mickey|1932
+Topolino|Canarino impertinente|The Wayward Canary|1932
+Topolino|Il ragazzo del Klondike|The Klondike Kid|1932
+Topolino|Buon Natale Topolino|Mickey's Good Deed|1932
+Topolino|Topolino costruttore|Building a Building|1933
+Topolino|Topolino e lo scienziato pazzo|The Mad Doctor|1933
+Topolino|Pluto, l'amico di Topolino|Mickey's Pal Pluto|1933
+Topolino|La capanna dello zio Tom|Mickey's Mellerdrammer|1933
+Topolino|Laggiù nel Medioevo|Ye Olden Days|1933
+Topolino|Topolino pilota|The Mail Pilot|1933
+Topolino|Topolino e il pugile meccanico|Mickey's Mechanical Man|1933
+Topolino|Serata di Gala|Mickey's Gala Premier|1933
+Topolino|Il primo amore|Puppy Love|1933
+Topolino|Concorso ippico|The Steeplechase|1933
+Topolino|Il negozio di animali|The Pet Store|1933
+Topolino|Topolino nella terra dei giganti|Giantland|1933
+Topolino|Topolino e i pirati|Shanghaied|1934
+Topolino|Topolino in vacanza|Camping Out|1934
+Topolino|Pluto si diverte|Playful Pluto|1934
+Topolino|Topolino nel paese dei nani|Gulliver Mickey|1934
+Topolino|Mickey's Steam Roller||1934
+Topolino|Spettacolo di beneficenza|Orphan's Benefit|1934
+Topolino|Topolino papà|Mickey Plays Papa|1934
+Topolino|Il cane rapito|The Dognapper|1934
+Topolino|Topolino nel Far West|Two-Gun Mickey|1934
+Topolino|Topolino Robinson|Mickey's Man Friday|1935
+Topolino|Il concerto bandistico|The Band Concert|1935
+Topolino|Stazione di Servizio|Mickey's Service Station|1935
+Topolino|Topolino e il canguro|Mickey's Kangaroo|1935
+Topolino|Topolino giardiniere|Mickey's Garden|1935
+Topolino|La brigata del fuoco|Mickey's Fire Brigade|1935
+Topolino|Pluto e il Giorno del Giudizio|Pluto's Judgement Day|1935
+Topolino|Pattinare che passione|On Ice|1935
+Topolino|La squadra di polo di Topolino|Mickey's Polo Team|1936
+Topolino|Picnic per gli Orfanelli|Orphans' Picnic|1936
+Topolino|Topolino professore d'orchestra|Mickey's Grand Opera|1936
+Topolino|Lo specchio magico|Thru the Mirror|1936
+Topolino|Un rivale per Topolino|Mickey's Rival|1936
+Topolino|Trasloco|Moving Day|1936
+Topolino|Gli alpinisti|Alpine Climbers|1936
+Topolino|Il circo di Topolino|Mickey's Circus|1936
+Topolino|Paperino e Pluto|Donald and Pluto|1936
+Topolino|L'elefante di Topolino|Mickey's Elephant|1936
+Topolino|Una pozione combina-guai|The Worm Turns|1937
+Topolino|Don Paperino|Don Donald|1937
+Topolino|Topolino prestigiatore|Magician Mickey|1937
+Topolino|Caccia all'alce|Moose Hunters|1937
+Topolino|Dilettanti allo Sbaraglio|Mickey's Amateurs|1937
+Topolino|L'uomo meccanico, con Paperino|Modern Inventions|1937
+Topolino|Vacanze hawaiane|Hawaiian Holiday|1937
+Topolino|L'orologio del campanile|Clock Cleaners|1937
+Topolino|Topolino e i fantasmi|Lonesome Ghosts|1937
+Topolino|Costruttori di barche|Boat Builders|1938
+Topolino|La roulotte di Topolino|Mickey's Trailer|1938
+Topolino|A caccia di balene|The Whalers|1938
+Topolino|Il pappagallo di Topolino|Mickey's Parrot|1938
+Topolino|Il piccolo sarto coraggioso|Brave Little Tailor|1938
+Topolino|Eroe pubblico n. 1|Society Dog Show|1939
+Topolino|Festa a sorpresa per Topolino|Mickey's Surprise Party|1939
+Topolino|Pluto Cane da Punta|The Pointer|1939
+Topolino|Topolino lupo di mare|Tugboat Mickey|1940
+Topolino|La casa dei sogni di Pluto|Pluto's Dream House|1940
+Topolino|Topolino va in vacanza|Mr. Mouse Takes a Trip|1940
+Topolino|Il piccolo tifone|The Little Whirlwind|1941
+Topolino|Un maggiordomo quasi perfetto|A Gentleman's Gentleman|1941
+Topolino|Una talpa dispettosa|Canine Caddy|1941
+Topolino|The Nifty Nineties||1941
+Topolino|I divi del varietà|Orphans' Benefit|1941
+Topolino|Qua la zampa|Lend a Paw|1941
+Topolino|La festa di compleanno di Topolino|Mickey's Birthday Party|1942
+Topolino|L'ora della sinfonia|Symphony Hour|1942
+Topolino|Pluto e l'armadillo|Pluto and the Armadillo|1943
+Topolino|Due scoiattoli dispettosi|Squatter's Rights|1946
+Topolino|Topolino ritardatario|Mickey's Delayed Date|1947
+Topolino|Topolino in Australia|Mickey Down Under|1948
+Topolino|Topolino e la foca|Mickey and the Seal|1948
+Topolino|L'orsetto lavatore|R'coon Dawg|1951
+Topolino|La festa di Pluto|Pluto's Party|1952
+Topolino|L'albero di Natale di Pluto|Pluto's Christmas Tree|1952
+Topolino|Topolino a pesca|The Simple Things|1953
+Topolino|Canto di Natale di Topolino|Mickey's Christmas Carol|1983
+Topolino|Il principe e il povero|The Prince and the Pauper|1990
+Topolino|Topolino e il cervello in fuga|Runaway Brain|1995
+Topolino|Tutti in scena!|Get a Horse!|2013
+Silly Symphony|La danza degli scheletri|The Skeleton Dance|1929
+Silly Symphony|Toreador senza paura|El Terrible Toreador|1929
+Silly Symphony|Quando torna primavera|Springtime|1929
+Silly Symphony|La caverna dei diavoli|Hell's Bells|1929
+Silly Symphony|Folletti in vacanza|The Merry Dwarfs|1929
+Silly Symphony|Danza delle api|Summer|1930
+Silly Symphony|Scoiattoli e corvi|Autumn|1930
+Silly Symphony|Il leone e i cannibali|Cannibal Capers|1930
+Silly Symphony|Oceano in festa|Frolicking Fish|1930
+Silly Symphony|Si balla al Polo Nord|Arctic Antics|1930
+Silly Symphony|Notte d'incubo|Night|1930
+Silly Symphony|La befana del ragno|Midnight in a Toy Shop|1930
+Silly Symphony|Il flirt delle scimmie|Monkey Melodies|1930
+Silly Symphony|Inverno|Winter|1930
+Silly Symphony|Il dio Pan|Playful Pan|1930
+Silly Symphony|Squadriglia eroica|Birds of a Feather|1931
+Silly Symphony|Alla corte di re Bum-bum|Mother Goose Melodies|1931
+Silly Symphony|Porcellane che vivono|The China Plate|1931
+Silly Symphony|Castorino senza paura|The Busy Beavers|1931
+Silly Symphony|Guerra al micio|The Cat's Nightmare|1931
+Silly Symphony|Il mistero della Sfinge|Egyptian Melodies|1931
+Silly Symphony|La bottega dell'orologiaio|The Clock Shop|1931
+Silly Symphony|The Spider and the Fly||1931
+Silly Symphony|Caccia alla volpe|The Fox Hunt|1931
+Silly Symphony|L'anitroccolo eroico|The Ugly Duckling|1931
+Silly Symphony|The Bird Store||1932
+Silly Symphony|Gli orsi e le api|The Bears and Bees|1932
+Silly Symphony|Fiori e alberi|Flowers and Trees|1932
+Silly Symphony|Solo cani|Just Dogs|1932
+Silly Symphony|Bugs in Love||1932
+Silly Symphony|Re Nettuno|King Neptune|1932
+Silly Symphony|Nel paese delle fate|Babes in the Woods|1932
+Silly Symphony|Papà Natale|Santa's Workshop|1932
+Silly Symphony|La primavera|Birds in the Spring|1933
+Silly Symphony|L'arca di Noè|Father Noah's Ark|1933
+Silly Symphony|Nel regno della felicità|Old King Cole|1933
+Silly Symphony|Ninna nanna|Lullaby Land|1933
+Silly Symphony|Il pifferaio magico|The Pied Piper|1933
+Silly Symphony|La notte di Natale|The Night Before Christmas|1933
+Silly Symphony|Il negozio di porcellane|The China Shop|1934
+Silly Symphony|La cicala e la formica|Grasshopper and the Ants|1934
+Silly Symphony|I coniglietti buffi|Funny Little Bunnies|1934
+Silly Symphony|La gallinella saggia|The Wise Little Hen|1934
+Silly Symphony|Il Topo Volante|The Flying Mouse|1934
+Silly Symphony|Pinguini innamorati|Peculiar Penguins|1934
+Silly Symphony|La dea della primavera|The Goddess of Spring|1934
+Silly Symphony|La lepre e la tartaruga|The Tortoise and the Hare|1935
+Silly Symphony|Re Mida|The Golden Touch|1935
+Silly Symphony|Il gattino brigante|The Robber Kitten|1935
+Silly Symphony|Water Babies||1935
+Silly Symphony|Carnevalesca|The Cookie Carnival|1935
+Silly Symphony|Chi ha ucciso Cock Robin?|Who Killed Cock Robin?|1935
+Silly Symphony|L'isola del jazz|Music Land|1935
+Silly Symphony|I tre orfanelli|Three Orphan Kittens|1935
+Silly Symphony|Gallo in passeggiata|Cock o' the Walk|1935
+Silly Symphony|Giocattoli rotti|Broken Toys|1935
+Silly Symphony|Elefante infelice|Elmer Elephant|1936
+Silly Symphony|Il ritorno di Toby Tartaruga|Toby Tortoise Returns|1936
+Silly Symphony|I tre moschettieri ciechi|Three Blind Mouseketeers|1936
+Silly Symphony|Il cugino di campagna|The Country Cousin|1936
+Silly Symphony|Pluto fra i pulcini|Mother Pluto|1936
+Silly Symphony|Gattini in festa|More Kittens|1936
+Silly Symphony|Rumba|Woodland Café|1937
+Silly Symphony|Il piccolo Hiawatha|Little Hiawatha|1937
+Silly Symphony|Il vecchio mulino|The Old Mill|1937
+Silly Symphony|La falena e la fiamma|Moth and the Flame|1938
+Silly Symphony|I pescatori di stelle|Wynken, Blynken and Nod|1938
+Silly Symphony|Sinfonia della fattoria|Farmyard Symphony|1938
+Silly Symphony|Sirenette in festa|Merbabies|1938
+Silly Symphony|Tra le stelle di Hollywood|Mother Goose Goes Hollywood|1938
+Silly Symphony|Il brutto anatroccolo|The Ugly Duckling|1939
+Paperino|Paperino e lo struzzo|Donald's Ostrich|1937
+Paperino|Self control|Self Control|1938
+Paperino|Paperino e il diavolo|Donald's Better Self|1938
+Paperino|I nipoti di Paperino|Donald's Nephews|1938
+Paperino|Paperino e le Giovani Marmotte|Good Scouts|1938
+Paperino|Una partita a golf|Donald's Golf Game|1938
+Paperino|Il giorno fortunato di Paperino|Donald's Lucky Day|1939
+Paperino|Hockey sul ghiaccio|The Hockey Champ|1939
+Paperino|Il cugino di Paperino|Donald's Cousin Gus|1939
+Paperino|Picnic sulla spiaggia|Beach Picnic|1939
+Paperino|Capitan Paperino|Sea Scouts|1939
+Paperino|Il pinguino di Paperino|Donald's Penguin|1939
+Paperino|Paperino a caccia di autografi|The Autograph Hound|1939
+Paperino|Paperino poliziotto|Officer Duck|1939
+Paperino|Paperino rivettatore|The Riveter|1940
+Paperino|Paperino e il lavaggio per cani|Donald's Dog Laundry|1940
+Paperino|Paperino e l'appuntamento|Mr. Duck Steps Out|1940
+Paperino|Problemi al motore|Put-Put Troubles|1940
+Paperino|Le vacanze di Paperino|Donald's Vacation|1940
+Paperino|I lavavetri|Window Cleaners|1940
+Paperino|Il capo dei pompieri|Fire Chief|1940
+Paperino|Paperino boscaiolo|Timber|1941
+Paperino|Paperino e le uova d'oro|Golden Eggs|1941
+Paperino|Paperino e la galleria del soldino|A Good Time for a Dime|1941
+Paperino|Sogni d'oro Paperino|Early to Bed|1941
+Paperino|Paperino acchiappasomari|Truant Officer Donald|1941
+Paperino|Nella vecchia fattoria|Old MacDonald Duck|1941
+Paperino|Paperino e la Fotografia|Donald's Camera|1941
+Paperino|Disastri in cucina|Chef Donald|1941
+Paperino|Paperino fabbro del villaggio|The Village Smithy|1942
+Paperino|The New Spirit||1942
+Paperino|Paperino e le palle di neve|Donald's Snow Fight|1942
+Paperino|Paperino sotto le armi|Donald Gets Drafted|1942
+Paperino|Il giardino di Paperino|Donald's Garden|1942
+Paperino|La miniera d'oro di Paperino|Donald's Gold Mine|1942
+Paperino|Segreto svanito|The Vanishing Private|1942
+Paperino|Paperino paracadutista|Sky Trooper|1942
+Paperino|Paperino fattorino|Bellboy Donald|1942
+Paperino|Der Fuehrer's Face||1943
+Paperino|The Spirit of '43||1943
+Paperino|Paperino e la gomma bucata|Donald's Tire Trouble|1943
+Paperino|Il macinino volante|The Flying Jalopy|1943
+Paperino|Fall Out Fall In||1943
+Paperino|Vecchio gioco delle armi|The Old Army Game|1943
+Paperino|Paperino ammiraglio|Home Defense|1943
+Paperino|Guai al trombone|Trombone Trouble|1944
+Paperino|Paperino e il gorilla|Donald Duck and the Gorilla|1944
+Paperino|Un condor per amico|Contrary Condor|1944
+Paperino|Commando Duck||1944
+Paperino|Paperino inventore|The Plastics Inventor|1944
+Paperino|Una giornata sbagliata|Donald's Off Day|1944
+Paperino|Una lunga giornata di lavoro|The Clock Watcher|1945
+Paperino|Paperino ipnotizzatore|The Eyes Have It|1945
+Paperino|Il reato di Paperino|Donald's Crime|1945
+Paperino|I brividi della lettura|Duck Pimples|1945
+Paperino|Paperino e la pazienza|Cured Duck|1945
+Paperino|Paperino e la sequoia|Old Sequoia|1945
+Paperino|Il sosia di Paperino|Donald's Double Trouble|1946
+Paperino|Vernice fresca|Wet Paint|1946
+Paperino|Un regalo per Paperina|Dumb Bell of the Yukon|1946
+Paperino|Paperino guardiano del faro|Lighthouse Keeping|1946
+Paperino|Tiro al bersaglio|Straight Shooters|1947
+Paperino|Paperino sonnambulo|Sleepy Time Donald|1947
+Paperino|Il clown della giungla|Clown of the Jungle|1947
+Paperino|Il dilemma di Paperino|Donald's Dilemma|1947
+Paperino|Paperino collezionista d'insetti|Bootle Beetle|1947
+Paperino|Riposo, dolce riposo|Wide Open Spaces|1947
+Paperino|Cip & Ciop|Chip an' Dale|1947
+Paperino|Paperino e la goccia|Drip Dippy Donald|1948
+Paperino|Professione Papà|Daddy Duck|1948
+Paperino|La voce magica di Paperino|Donald's Dream Voice|1948
+Paperino|Paperino in tribunale|The Trial of Donald Duck|1948
+Paperino|Paperino pittore|Inferior Decorator|1948
+Paperino|Tutti a tavola|Soup's On|1948
+Paperino|Colazione per tre|Three for Breakfast|1948
+Paperino|Picnic con le formiche|Tea for Two Hundred|1948
+Paperino|Paperino compie gli anni|Donald's Happy Birthday|1949
+Paperino|Una pesca acrobatica|Sea Salts|1949
+Paperino|Provviste per l'inverno|Winter Storage|1949
+Paperino|Paperino e il miele della discordia|Honey Harvester|1949
+Paperino|Tutto in un guscio di noce|All in a Nutshell|1949
+Paperino|Il recinto verde|The Greener Yard|1949
+Paperino|Musica e baseball|Slide, Donald, Slide|1949
+Paperino|Paperino ancora nei guai|Toy Tinkers|1949
+Paperino|Il leone goloso|Lion Around|1950
+Paperino|Pazzo per Paperina|Crazy Over Daisy|1950
+Paperino|Paperino, i leoni la pesca|Hook, Lion and Sinker|1950
+Paperino|Paperino e la roulotte|Trailer Horn|1950
+Paperino|Ape dispettosa|Bee at the Beach|1950
+Paperino|Lassù tra i rami|Out on a Limb|1950
+Paperino|Paperino e il cavallo|Dude Duck|1951
+Paperino|La guerra dei popcorn|Corn Chips|1951
+Paperino|Paperino istruttore di volo|Test Pilot Donald|1951
+Paperino|Il numero fortunato|Lucky Number|1951
+Paperino|Fuori misura|Out of Scale|1951
+Paperino|Ape di guardia|Bee on Guard|1951
+Paperino|Il torsolo di mela di Paperino|Donald Applecore|1952
+Paperino|Paperino e il socio in affari|Let's Stick Together|1952
+Paperino|Paperino e le formiche|Uncle Donald's Ants|1952
+Paperino|La notte di Halloween|Trick or Treat|1952
+Paperino|Paperino e la fonte della giovinezza|Don's Fountain of Youth|1953
+Paperino|Il nuovo vicino|The New Neighbor|1953
+Paperino|Paperino a caccia|Rugged Bear|1953
+Paperino|Noccioline a volontà|Working for Peanuts|1953
+Paperino|Il grande scontro|Canvas Back Duck|1953
+Paperino|Paperino e la psicologia infantile|Spare the Rod|1954
+Paperino|Il diario di Paperino|Donald's Diary|1954
+Paperino|Il drago e i paladini|Dragon Around|1954
+Paperino|Operazione prosciutto|Grin and Bear It|1954
+Paperino|Lo scoiattolo goloso|The Flying Squirrel|1954
+Paperino|Gita al Grand Canyon|Grand Canyonscope|1954
+Paperino|La stagione della caccia|No Hunting|1955
+Paperino|Paperino, l'inverno e gli orsi|Bearly Asleep|1955
+Paperino|L'orso goloso|Beezy Bear|1955
+Paperino|In cima all'albero|Up a Tree|1955
+Paperino|Due scoiattoli in barca|Chips Ahoy|1956
+Paperino|Paperino e l'ecologia|The Litterbug|1961
+Paperino|D.I.Y. Duck||2024
+Pippo|Pippo e Wilbur|Goofy and Wilbur|1939
+Pippo|Pippo e l'aliante|Goofy's Glider|1940
+Pippo|Problemi di bagaglio|Baggage Buster|1941
+Pippo|L'arte di sciare|The Art of Skiing|1941
+Pippo|L'arte dell'autodifesa|The Art of Self Defense|1941
+Pippo|Come giocare a baseball|How to Play Baseball|1942
+Pippo|Il campione olimpico|The Olympic Champ|1942
+Pippo|Impariamo a nuotare|How to Swim|1942
+Pippo|Pippo e la pesca|How to Fish|1942
+Pippo|I mezzi per vincere|Victory Vehicles|1943
+Pippo|Pippo marinaio|How to Be a Sailor|1944
+Pippo|Lezioni di golf|How to Play Golf|1944
+Pippo|Il gioco del football|How to Play Football|1944
+Pippo|Caccia alla tigre|Tiger Trouble|1945
+Pippo|Caccia grossa|African Diary|1945
+Pippo|Partita al massacro|Hockey Homicide|1945
+Pippo|Cavaliere per un giorno|A Knight for a Day|1946
+Pippo|Pippo e la partita di basket|Double Dribble|1946
+Pippo|Caccia all'anatra|Foul Hunting|1947
+Pippo|All'ippodromo|They're Off|1948
+Pippo|Lavaggio difficile|The Big Wash|1948
+Pippo|Partita a tennis|Tennis Racquet|1949
+Pippo|Le esercitazioni di Pippo|Goofy Gymnastics|1949
+Pippo|Motormania|Motor Mania|1950
+Pippo|Pronti per la foto|Hold That Pose|1950
+Pippo|Pippo e il leone|Lion Down|1951
+Pippo|Casa dolce casa|Home Made Home|1951
+Pippo|Attenti al raffreddore|Cold War|1951
+Pippo|Domani a dieta!|Tomorrow We Diet!|1951
+Pippo|La fortuna viene e va|Get Rich Quick|1951
+Pippo|Il mestiere di papà|Fathers Are People|1951
+Pippo|Vietato Fumare|No Smoking|1951
+Pippo|Pippo e il leone|Father's Lion|1952
+Pippo|Hello Aloha||1952
+Pippo|Andiamo a scuola|Teachers Are People|1952
+Pippo|Pippo pistolero|Two-Gun Goofy|1952
+Pippo|Il migliore amico dell'uomo|Man's Best Friend|1952
+Pippo|Una bella vacanza|Two Weeks Vacation|1952
+Pippo|Pippo superdetective|How to Be a Detective|1952
+Pippo|Un papà tuttofare|Father's Day Off|1953
+Pippo|Pippo torero|For Whom the Bulls Toil|1953
+Pippo|Un weekend con papà|Father's Week-end|1953
+Pippo|Pippo e il ballo|How to Dance|1953
+Pippo|Pippo e il dormire|How to Sleep|1953
+Pippo|Pippo e l'Home Theater|How to Hook Up Your Home Theater|2007
+Pluto|La famiglia Pluto|Pluto's Quin-puplets|1937
+Pluto|Un problema di ossi|Bone Trouble|1940
+Pluto|Pluto e l'arrosto|Pantry Pirate|1940
+Pluto|Il compagno di giochi di Pluto|Pluto's Playmate|1941
+Pluto|Il Piccolo Pluto|Pluto Junior|1942
+Pluto|La mascotte dell'esercito|The Army Mascot|1942
+Pluto|Pluto sonnambulo|The Sleepwalker|1942
+Pluto|Un osso per due|T-Bone for Two|1942
+Pluto|Pluto allo zoo|Pluto at the Zoo|1942
+Pluto|La recluta Pluto|Private Pluto|1943
+Pluto|Pluto e la primavera|Springtime for Pluto|1944
+Pluto|Pronto Soccorso|First Aiders|1944
+Pluto|Pluto marinaio|Dog Watch|1945
+Pluto|Pluto il casanova|Canine Casanova|1945
+Pluto|La leggenda della Roccia del Coyote|The Legend of Coyote Rock|1945
+Pluto|Pluto babysitter|Canine Patrol|1945
+Pluto|Il fratellino di Pluto|Pluto's Kid Brother|1946
+Pluto|Pluto salva la città|In Dutch|1946
+Pluto|Il cucciolo rapito|The Purloined Pup|1946
+Pluto|Pluto trova un amico|Pluto's Housewarming|1947
+Pluto|Cane da salvataggio|Rescue Dog|1947
+Pluto|Pluto postino|Mail Dog|1947
+Pluto|Pluto canterino|Pluto's Blue Note|1947
+Pluto|Tutto per un osso|Bone Bandit|1948
+Pluto|Missione salsiccia|Pluto's Purchase|1948
+Pluto|Il sonnellino di Pluto|Cat Nap Pluto|1948
+Pluto|Pluto istruttore di volo|Pluto's Fledgling|1948
+Pluto|Gita al pueblo|Pueblo Pluto|1949
+Pluto|Pacchetto a sorpresa|Pluto's Surprise Package|1949
+Pluto|Il maglione di Pluto|Pluto's Sweater|1949
+Pluto|La gomma coi botti|Bubble Bee|1949
+Pluto|Il cane da pastore|Sheep Dog|1949
+Pluto|Le pene d'amore di Pluto|Pluto's Heart Throb|1950
+Pluto|Pluto e la talpa|Pluto and the Gopher|1950
+Pluto|Super Pluto|Wonder Dog|1950
+Pluto|Pluto e l'istinto primitivo|Primitive Pluto|1950
+Pluto|Gatti in agguato|Puss Cafe|1950
+Pluto|Che pesti quei coyote|Pests of the West|1950
+Pluto|Un motivo per bisticciare|Food for Feudin'|1950
+Pluto|Pluto al campeggio|Camp Dog|1950
+Pluto|Cold Storage||1951
+Pluto|Plutopia||1951
+Pluto|Il tacchino conteso|Cold Turkey|1951
+Paperino e Pippo|Caccia al polo|Polar Trappers|1938
+Paperino e Pippo|Caccia alla volpe|The Fox Hunt|1938
+Paperino e Pippo|Professione attacchino|Billposters|1940
+Paperino e Pippo|Una gita in barca|No Sail|1945
+Paperino e Pippo|Tarzan Pippo|Frank Duck Brings 'Em Back Alive|1946
+Paperino e Pippo|Paperino e Pippo nel deserto dei miraggi|Crazy with the Heat|1947
+Figaro|Figaro e Cleo|Figaro and Cleo|1943
+Figaro|Il giorno del bagno|Bath Day|1946
+Figaro|Figaro e Frankie|Figaro and Frankie|1947
+Cip e Ciop|Cip & Ciop e il pulcino|Chicken in the Rough|1951
+Cip e Ciop|Due scoiattoli e una miss|Two Chips and a Miss|1952
+Cip e Ciop|Il bandito dell'albero solitario|The Lone Chipmunks|1954
+Tre porcellini|I tre porcellini|Three Little Pigs|1933
+Tre porcellini|Cappuccetto Rosso|The Big Bad Wolf|1934
+Tre porcellini|I tre lupetti|Three Little Wolves|1936
+Tre porcellini|Jimmy porcellino inventore|The Practical Pig|1939
+Orso Humphrey|L'orso pescatore|Hooked Bear|1956
+Orso Humphrey|Ripuliamo il Parco|In the Bag|1956
+Roger Rabbit|Una grossa indigestione|Tummy Trouble|1989
+Roger Rabbit|Le montagne russe|Roller Coaster Rabbit|1990
+Roger Rabbit|Curve pericolose|Trail Mix-Up|1993`.split("\n").map((r, i) => { const [sec, t, o, y] = r.split("|"); return {id:"ds" + (i + 1), n:97 + i, k:i + 1, pf:"DS", sec, t, o:o || t, y:+y, st:"Disney"}; });
 const SHORTS = `Originali|Le avventure di André & Wally B.|The Adventures of André & Wally B.|1984
 Originali|Luxo Junior|Luxo Jr.|1986
 Originali|Il sogno di Red|Red's Dream|1987
@@ -4943,7 +5466,7 @@ Dug Days|Scoiattolo!|Squirrel!|2021
 Dug Days|Cuccioli|Puppies|2021
 Dug Days|L'odore|Smell|2021
 Dug Days|Fuochi d'artificio|Fireworks|2021
-Dug Days|Scienza|Science|2021`.split("\n").map((r, i) => { const [sec, t, o, y] = r.split("|"); return {id:"sh" + (i + 1), n:i + 1, sec, t, o:o || t, y:+y, st:"Pixar", img:`corti/sh${String(i + 1).padStart(2, "0")}.jpg`}; });
+Dug Days|Scienza|Science|2021`.split("\n").map((r, i) => { const [sec, t, o, y] = r.split("|"); return {id:"sh" + (i + 1), n:i + 1, k:i + 1, pf:"SH", sec, t, o:o || t, y:+y, st:"Pixar", img:`corti/sh${String(i + 1).padStart(2, "0")}.jpg`}; }).concat(DSHORTS);
 // retri scritti finora (gli altri mostrano solo la scheda tecnica)
 const SHBACK = {
  13:{reg:"Teddy Newton", con:"Toy Story 3", premi:"Candidatura all'Oscar", why:"Due personaggi disegnati a mano che sono finestre su un mondo in computer grafica: il corto Pixar che mescola il 2D e il 3D.",
@@ -4954,15 +5477,19 @@ try { const o = JSON.parse(localStorage.getItem("albumfilm.corti") || "{}"); Obj
 const saveSH = () => { try { localStorage.setItem("albumfilm.corti", JSON.stringify(Object.fromEntries(Object.entries(SHS).map(([k, v]) => [k, [...v]])))); } catch(e) {} };
 const shById = id => SHORTS.find(s => s.id === id);
 // 32 bustine da 3 carte, mescolate sempre nello stesso modo
-const SHPACKS = (() => { const a = SHORTS.slice(); let s = 11; const rnd = () => (s = (s*9301 + 49297) % 233280) / 233280;
+const shMix = (list, seed) => { const a = list.slice(); let s = seed; const rnd = () => (s = (s*9301 + 49297) % 233280) / 233280;
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  const p = []; for (let i = 0; i < a.length; i += 3) p.push(a.slice(i, i + 3)); return p; })();
+  const p = []; for (let i = 0; i < a.length; i += 3) p.push(a.slice(i, i + 3)); return p; };
+const SHPACKS = shMix(SHORTS.filter(s => s.st === "Pixar"), 11).concat(shMix(DSHORTS, 23));
 const shPacks = () => SHPACKS.map((p, i) => i).filter(i => !SHS.opened.has(i));
 { const cp = TEMI.find(a => a.id === "cortipixar"); if (cp) { cp.sh = true; cp.s = "Tutti i corti Pixar: originali, legati ai film, special, serie e SparkShorts";
-  cp.items = SHORTS.map((s, i) => ({n:s.n, t:s.t, y:s.y, f:null, shc:s, sec:i && SHORTS[i - 1].sec === s.sec ? null : (SHSEC[s.sec] || s.sec)})); } }
-const shCard = s => `<div class="shc"><div class="shin"><div class="shtop"><span class="shno">SH ${s.n}</span><span class="shsec">${esc(s.sec)}</span></div><div class="shpic"><i class="shsp" style="background-position:${(((s.n - 1) % 12) / 11 * 100).toFixed(3)}% ${(Math.floor((s.n - 1) / 12) / 7 * 100).toFixed(3)}%"></i></div><div class="shcap"><b>${esc(s.t)}</b>${s.o !== s.t ? `<i>${esc(s.o)}</i>` : ""}<span class="shy">${s.st} · ${s.y}</span></div></div></div>`;
+  const px = SHORTS.filter(s => s.st === "Pixar"); cp.items = px.map((s, i) => ({n:s.k, t:s.t, y:s.y, f:null, shc:s, sec:i && px[i - 1].sec === s.sec ? null : (SHSEC[s.sec] || s.sec)})); } }
+{ const cd = TEMI.find(a => a.id === "cortidisney"); if (cd) { cd.sh = true;
+  cd.items = DSHORTS.map((s, i) => ({n:s.k, t:s.t, y:s.y, f:null, shc:s, sec:i && DSHORTS[i - 1].sec === s.sec ? null : (SHSEC[s.sec] || s.sec)})); } }
+const shPos = s => { const q = Math.floor((s.n - 1) / 96), j = (s.n - 1) % 96; return `${q ? `background-image:url('corti/atlas${q}.jpg');` : ""}background-position:${((j % 12) / 11 * 100).toFixed(3)}% ${(Math.floor(j / 12) / 7 * 100).toFixed(3)}%`; };
+const shCard = s => `<div class="shc"><div class="shin"><div class="shtop"><span class="shno">${s.pf} ${s.k}</span><span class="shsec">${esc(s.sec)}</span></div><div class="shpic"><i class="shsp" style="${shPos(s)}"></i></div><div class="shcap"><b>${esc(s.t)}</b>${s.o !== s.t ? `<i>${esc(s.o)}</i>` : ""}<span class="shy">${s.st} · ${s.y}</span></div></div></div>`;
 const shBack = s => { const b = SHBACK[s.n] || {};
-  return `<div class="shc"><div class="shin"><div class="shtop"><span class="shno">SH ${s.n}</span><span class="shsec">${esc(s.sec)}</span></div><div class="shpan"><div class="bks"><h3>${esc(s.t)}</h3>${s.o !== s.t ? `<p class="bko">${esc(s.o)}</p>` : ""}
+  return `<div class="shc"><div class="shin"><div class="shtop"><span class="shno">${s.pf} ${s.k}</span><span class="shsec">${esc(s.sec)}</span></div><div class="shpan"><div class="bks"><h3>${esc(s.t)}</h3>${s.o !== s.t ? `<p class="bko">${esc(s.o)}</p>` : ""}
   <dl><dt>Anno</dt><dd>${s.y}</dd>${b.reg ? `<dt>Regia</dt><dd>${esc(b.reg)}</dd>` : ""}<dt>Studio</dt><dd>${s.st}</dd><dt>Serie</dt><dd>${esc(SHSEC[s.sec] || s.sec)}</dd>${b.con ? `<dt>Uscito con</dt><dd>${esc(b.con)}</dd>` : ""}${b.premi ? `<dt>Premi</dt><dd>${esc(b.premi)}</dd>` : ""}</dl>
   ${b.why ? `<p class="bkw">${esc(b.why)}</p>` : ""}${b.ctx ? `<p class="bkc">${esc(b.ctx)}</p>` : ""}</div></div></div></div>`; };
 const REEL = (() => { const C = "#e9e3d6", I = "#121316", D = "#1b2a35", S = "#9fe0ff";
@@ -5366,7 +5893,7 @@ async function openShPacks(idx){
       await fl.animate([{transform:"rotateY(0)"},{transform:"rotateY(180deg)"}], {duration:900, easing:"cubic-bezier(.3,.7,.2,1)", fill:"forwards"}).finished; }
     else fl.style.transform = "rotateY(180deg)";
     c.el.classList.add("rev");
-    txt.innerHTML = `<b>${esc(c.d.t)}</b><br>Inseriscila nel raccoglitore Cortometraggi Pixar, casella SH ${c.d.n}`;
+    txt.innerHTML = `<b>${esc(c.d.t)}</b><br>Inseriscila nel raccoglitore Cortometraggi ${c.d.st}, casella ${c.d.pf} ${c.d.k}`;
     await tap(); if (skipped) return; txt.textContent = "";
     const rest = cards.slice(s + 1);
     if (!RM()) { c.el.animate([{transform:c.t, opacity:1},{transform:`translate(0px,${vh*.55}px) scale(.32) rotate(7deg)`, opacity:0}], {duration:700, easing:"cubic-bezier(.55,0,.75,.3)", fill:"forwards"});
@@ -5508,11 +6035,11 @@ function renderTemi(){
 // nei raccoglitori sotto la carta: simbolo della rarità a sinistra, anno a destra (niente titolo)
 // casella dei corti: vuota, pronta (carta trovata) o con la carta SH
 const shSlot = it => { const s = it.shc;
-  if (SHS.placed.has(s.id)) return `<div class="slot tn shslot" id="ts${it.n}" data-tn="${pad(it.n)}"><button class="shbtn" type="button" data-sh="${s.id}" aria-label="${esc(s.t)}">${shCard(s)}</button><div class="cap capn"><span>SH ${s.n}</span><span class="cyr">${s.y}</span></div></div>`;
+  if (SHS.placed.has(s.id)) return `<div class="slot tn shslot" id="ts${it.n}" data-tn="${pad(it.n)}"><button class="shbtn" type="button" data-sh="${s.id}" aria-label="${esc(s.t)}">${shCard(s)}</button><div class="cap capn"><span>${s.pf} ${s.k}</span><span class="cyr">${s.y}</span></div></div>`;
   const rd = SHS.found.has(s.id);
-  return `<div class="slot tn shslot${rd ? " ready" : ""}" id="ts${it.n}" data-tn="${pad(it.n)}"><div class="empty tmiss shmiss" data-sh="${s.id}"><div class="pic"><b>SH ${s.n}</b><em>${rd ? "Carta trovata!<br>Tocca per inserirla" : esc(s.t)}</em></div></div><div class="cap"><span></span><span>${s.y}</span></div></div>`; };
+  return `<div class="slot tn shslot${rd ? " ready" : ""}" id="ts${it.n}" data-tn="${pad(it.n)}"><div class="empty tmiss shmiss" data-sh="${s.id}"><div class="pic"><b>${s.pf} ${s.k}</b><em>${rd ? "Carta trovata!<br>Tocca per inserirla" : esc(s.t)}</em></div></div><div class="cap"><span></span><span>${s.y}</span></div></div>`; };
 async function shInsert(s, slot, fast, fly){
-  const a = ALLB.find(x => x.sh); if (!a || SHS.placed.has(s.id) || !SHS.found.has(s.id)) return;
+  const a = ALLB.find(x => x.sh && x.items.some(it => it.shc === s)); if (!a || SHS.placed.has(s.id) || !SHS.found.has(s.id)) return;
   SHS.placed.add(s.id); saveSH();
   const it = a.items.find(x => x.shc === s); slot.outerHTML = shSlot(it);
   const ns = $("ts" + it.n), nc = ns && ns.querySelector(".shc");
@@ -5547,7 +6074,7 @@ async function shTrayInsert(s, ti, slot){
 // tutte le carte trovate, una dopo l'altra
 async function shInsertAll(){
   if (inserting) return; inserting = true;
-  try { const a = ALLB.find(x => x.sh);
+  try { const a = ALLB.find(x => x.sh && x.id === TEMA) || ALLB.find(x => x.sh);
     for (const it of temaNew(a)) { const sl = $("ts" + it.n); if (!sl) continue; sl.scrollIntoView({behavior: RM() ? "auto" : "smooth", block:"center"}); if (!RM()) await wait2(380); await shInsert(it.shc, sl, true); }
   } finally { inserting = false; }
 }
@@ -5563,7 +6090,7 @@ function temaHand(){
   const a = ALLB.find(x => x.id === TEMA); if (!a || inserting) return;
   const items = temaNew(a); if (!items.length) return;
   TRAYMODE = a.id; tray.classList.add("tmode");
-  titems.innerHTML = items.map(it => it.shc ? `<div class="ti" data-id="${esc(it.shc.id)}" data-tn="${it.n}"><div class="tcard sht">${shCard(it.shc)}<b>SH ${it.shc.n}</b></div></div>` : `<div class="ti" data-id="${esc(it.f.id)}" data-tn="${it.n}"><div class="tcard"><div class="card${rc(it.f)}">${pic(it.f)}</div><b>${pad(it.n)}</b></div></div>`).join("");
+  titems.innerHTML = items.map(it => it.shc ? `<div class="ti" data-id="${esc(it.shc.id)}" data-tn="${it.n}"><div class="tcard sht">${shCard(it.shc)}<b>${it.shc.pf} ${it.shc.k}</b></div></div>` : `<div class="ti" data-id="${esc(it.f.id)}" data-tn="${it.n}"><div class="tcard"><div class="card${rc(it.f)}">${pic(it.f)}</div><b>${pad(it.n)}</b></div></div>`).join("");
   temaMsg(); tray.style.display = ""; tray.hidden = false; document.body.classList.add("placing");
   anim(tray, [{transform:"translateY(105%)"},{transform:"translateY(0)"}], 650, "cubic-bezier(.2,.85,.25,1)");
   [...titems.children].forEach((el,k) => anim(el, [{transform:"translateY(50px) scale(.8)", opacity:0},{transform:"translateY(0) scale(1)", opacity:1}], 700, "cubic-bezier(.2,1.2,.3,1)", 200 + k*110));
