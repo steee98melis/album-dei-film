@@ -308,3 +308,19 @@ body.v2.v2mopen .nav{z-index:41;background:var(--surface);backdrop-filter:none;-
 body.v2 .sclose{margin:-18px -12px 0 12px}
 body.v2 .sbox .skind{min-height:20px}
 body.v2 .sbox h3{clear:right;margin-right:0}
+
+/* raccoglitori: niente freccia, niente percentuali */
+body.v2 .trow .chev{display:none!important}
+/* pagina sempre alta almeno quanto lo schermo: la barra in basso non sale */
+html{min-height:100%}
+body.v2 .wrap{min-height:100vh;min-height:100lvh;box-sizing:border-box}
+/* parte alta ferma */
+body.v2 .v2fix{position:sticky;top:0;z-index:12;background:var(--bg);margin:calc(-1 * max(env(safe-area-inset-top,0px),14px)) -18px 0;padding:max(env(safe-area-inset-top,0px),14px) 18px 0}
+body.v2 .v2fix .v2sub{margin-top:0}
+body.v2.hm-tiles .v2fix.hm{border-bottom:1px solid var(--line);margin-bottom:16px}
+body.v2 .v2fix.hm .shelf{margin:16px 0 14px}
+body.v2.hm-dec .v2fix.hm,body.v2.hm-reg .v2fix.hm{padding-bottom:10px;margin-bottom:6px}
+body.v2 .v2fix.tm .ttot{position:static;margin-bottom:0}
+body.v2 .v2fix.tm{margin-bottom:16px}
+body.v2:has(#tSet:not([hidden])) .v2fix.tm .ttot{display:none}
+body.v2 .shelf .pack.wait,body.v2 .shelf .wcap{display:none}
