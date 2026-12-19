@@ -304,3 +304,7 @@ body.v2 .rpfb.on{background:var(--ink);color:var(--bg)}
 body.v2 .tray{user-select:none;-webkit-user-select:none}
 /* il menù sale da dietro la barra in basso */
 body.v2.v2mopen .nav{z-index:41;background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* croce del pannello storia: più in alto a destra, lontana dal titolo */
+body.v2 .sclose{margin:-18px -12px 0 12px}
+body.v2 .sbox .skind{min-height:20px}
+body.v2 .sbox h3{clear:right;margin-right:0}
