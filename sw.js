@@ -1,10 +1,10 @@
 /* Service worker: l'app funziona anche senza connessione.
    Ad ogni pubblicazione cambia VERSION, così il telefono scarica i file nuovi. */
-const VERSION = "v7-2026-12-14";
+const VERSION = "v9-2026-12-20";
 const SHELL = `shell-${VERSION}`, MEDIA = "media-v1";
 // poster sostituiti in questa versione: la copia vecchia salvata sul telefono va buttata
 const PURGE = ["ponyo","lilo","donnie","sirenetta","totoro","standbyme","terminator","oz","frankenstein","monello","bugslife"].map(i => `posters/${i}.jpg`);
-const SHELL_FILES = ["./", "index.html", "css/app.css", "js/films.js", "js/app.js", "manifest.webmanifest",
+const SHELL_FILES = ["./", "index.html", "css/app.css", "css/v2.css", "js/films.js", "js/app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/apple-touch-icon.png", "corti/atlas.jpg",
   "atlas/a0.jpg", "atlas/a1.jpg", "atlas/a2.jpg", "atlas/a3.jpg", "atlas/a4.jpg", "atlas/a5.jpg", "atlas/a6.jpg"];
 
