@@ -324,3 +324,13 @@ body.v2 .v2fix.tm .ttot{position:static;margin-bottom:0}
 body.v2 .v2fix.tm{margin-bottom:16px}
 body.v2:has(#tSet:not([hidden])) .v2fix.tm .ttot{display:none}
 body.v2 .shelf .pack.wait,body.v2 .shelf .wcap{display:none}
+
+/* retro della carta: testo scuro anche nel tema Black */
+:root[data-theme="dark"] .back{--ink:#2C2B28;--muted:#8C877D;--line:#DCD7CE;--accent:#5E6E7C;color:#2C2B28}
+/* carta in primo piano: solo icone, nessun bordo storto e nessuna scritta */
+body.v2 #stage .ctrl button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;width:auto!important}
+body.v2 .v2il{display:none!important}
+/* la barra in basso resta visibile anche su collegamenti e cassetto */
+body.v2:has(.rpanel:not([hidden])):not(:has(#stage:not([hidden]))):not(:has(.story:not([hidden]))) .nav,
+body.v2:has(#drw:not([hidden])):not(:has(#stage:not([hidden]))) .nav{z-index:96;background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.v2 .rpanel{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}

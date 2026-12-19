@@ -6489,6 +6489,9 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
   document.querySelectorAll(".view").forEach(v => { if (v.id === "vTemi") return; const l = v.querySelector(":scope>.v2sub"); if (l) mk(v, [l]); });
   if (ROWOPEN.size > 1) { const k = [...ROWOPEN][0]; ROWOPEN.clear(); ROWOPEN.add(k); filterTemi(); } }
 
+// dalla barra si esce anche dai collegamenti
+["nTemi","nHome","nMenu"].forEach(id => $(id).addEventListener("click", () => { if (!rpanel.hidden) closeRarity(); }, true));
+
 /* ===/V2=== */
 }
 
