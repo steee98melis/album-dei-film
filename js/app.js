@@ -6272,10 +6272,10 @@ $("nHome").addEventListener("click", () => { if (VIEW === "home") showHome("tile
 const v2menu = $("v2menu"), v2pane = $("v2pane");
 function v2counts(){ try { $("mDrw").textContent = drawerFilms().length; $("mLinks").textContent = LINKS.filter(lkDone).length + " / " + LINKS.length; } catch(e) {} }
 function openMenu(){ if (S || inserting) return; v2counts(); v2pane.hidden = true; v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = false);
-  v2menu.hidden = false; requestAnimationFrame(() => v2menu.classList.add("on")); $("nMenu").setAttribute("aria-current", "page");
+  v2menu.hidden = false; document.body.classList.add("v2mopen"); requestAnimationFrame(() => v2menu.classList.add("on")); $("nMenu").setAttribute("aria-current", "page");
   anim(v2menu.querySelector(".v2sheet"), [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.85,.25,1)"); }
 async function closeMenu(){ if (v2menu.hidden) return; v2menu.classList.remove("on"); $("nMenu").removeAttribute("aria-current");
-  await anim(v2menu.querySelector(".v2sheet"), [{transform:"none"},{transform:"translateY(100%)"}], 300, "cubic-bezier(.4,0,.6,1)"); v2menu.hidden = true; }
+  await anim(v2menu.querySelector(".v2sheet"), [{transform:"none"},{transform:"translateY(100%)"}], 300, "cubic-bezier(.4,0,.6,1)"); v2menu.hidden = true; document.body.classList.remove("v2mopen"); }
 function v2paneShow(html){ v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = true); v2pane.innerHTML = html; v2pane.hidden = false;
   if (!RM()) anim(v2pane, [{opacity:0, transform:"translateX(16px)"},{opacity:1, transform:"none"}], 260, "ease-out"); }
 const V2BACK = `<button class="v2back" type="button" data-mm="back"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4 6.5 11l7 7"/></svg>Menù</button>`;
