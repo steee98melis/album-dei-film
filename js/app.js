@@ -3176,7 +3176,7 @@ Object.assign(FXC.lucciole, {
 });
 
 /* ---------- edicola ---------- */
-const KIOSK = `<svg class="kico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 22h52l-4-12H10z" fill="#c8352f"/><path d="M14 10l-2 12M22 10l-1 12M32 10v12M42 10l1 12M50 10l2 12" stroke="#fff" stroke-width="4"/><path d="M6 22q4 5 8.7 0 4.3 5 8.6 0 4.4 5 8.7 0 4.3 5 8.6 0 4.4 5 8.7 0 4.3 5 8.7 0" fill="#c8352f"/><rect x="10" y="26" width="44" height="30" rx="2" fill="#f4ead6"/><rect x="14" y="31" width="9" height="13" rx="1" fill="#2a2a2a"/><rect x="27.5" y="31" width="9" height="13" rx="1" fill="#2a2a2a"/><rect x="41" y="31" width="9" height="13" rx="1" fill="#2a2a2a"/><rect x="8" y="48" width="48" height="8" rx="2" fill="#7a4a24"/></svg>`;
+const KIOSK = `<svg class="kico" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="kw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5d3a1f"/></linearGradient></defs><path d="M14 8h36l4 6H10z" fill="#3a3631"/><rect x="24" y="2" width="16" height="7" rx="1.5" fill="#ffd23f"/><text x="32" y="7.6" font-family="Instrument Sans" font-weight="700" font-size="5" text-anchor="middle" fill="#1a1400">NEWS</text><path d="M8 14h48l-3 10H11z" fill="#f3eee4"/><path d="M8 14h8l-1.5 10H11zM24 14h8v10h-9zM40 14h8l1.5 10h-9z" fill="#c8392f"/><path d="M11 24q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0" fill="#f3eee4" stroke="#f3eee4" stroke-width="1"/><rect x="12" y="27" width="40" height="31" fill="url(#kw)"/><rect x="16" y="31" width="9" height="12" fill="#2f6f8f" transform="rotate(-6 20 37)"/><rect x="27.5" y="30" width="9" height="12" fill="#ffd23f"/><rect x="39" y="31" width="9" height="12" fill="#c8392f" transform="rotate(6 43 37)"/><rect x="29.5" y="32.5" width="5" height="2" fill="#1a1400" opacity=".6"/><rect x="18" y="33" width="5" height="1.6" fill="#fff" opacity=".7" transform="rotate(-6 20 37)"/><rect x="41" y="33" width="5" height="1.6" fill="#fff" opacity=".7" transform="rotate(6 43 37)"/><rect x="10" y="46" width="44" height="5" rx="1" fill="#f3eee4"/><rect x="12" y="51" width="40" height="7" fill="#4a2e18"/><rect x="6" y="58" width="52" height="3" rx="1.5" fill="#1a1714"/></svg>`;
 const kiosk = document.createElement("div"); kiosk.className = "kiosk"; kiosk.id = "kiosk"; kiosk.hidden = true; kiosk.setAttribute("role", "dialog"); kiosk.setAttribute("aria-modal", "true"); kiosk.setAttribute("aria-label", "Edicola");
 document.body.appendChild(kiosk);
 const availPacks = () => PACKS.map((p,i) => ({p,i})).filter(o => !o.p.some(f => seen.has(f.id)));
@@ -4662,7 +4662,7 @@ async function placeAll(){
         sl.scrollIntoView({behavior:"auto", block:"center"}); await wait2(60); if (SKIPALL) break; await tryInsert(f.n, sl); }
     }
     if (SKIPALL) { while (inserting) await wait2(30); await placeRest(); }
-  } finally { placingAll = false; FASTALL = false; SKIPALL = false; b.classList.remove("skip"); b.textContent = "Incolla tutte"; b.title = "Incolla tutte le carte in mano"; }
+  } finally { placingAll = false; FASTALL = false; SKIPALL = false; b.classList.remove("skip"); b.innerHTML = `Salta <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1v12l8-6zM10 1v12l8-6z" fill="currentColor"/></svg>`; b.title = "Incolla subito tutte le carte in mano"; }
 }
 async function placeRest(){
   if (TRAYMODE) { const a = ALLB.find(x => x.id === TRAYMODE);
@@ -4838,7 +4838,7 @@ const TEMI = [
  {id:"cortipixar", img:"pixarshort", t:"Cortometraggi Pixar", s:"I corti Pixar: originali, legati ai film, serie e SparkShorts", cls:"tpix", list:`§Cortometraggi originali;The Adventures of André & Wally B.|1984;Luxo Jr.|1986;Red's Dream|1987;Tin Toy|1988;Knick Knack|1989;Geri's Game|1997;For the Birds|2000;Boundin'|2003;One Man Band|2005;Lifted|2006;Presto|2008;Partly Cloudy|2009;Day & Night|2010;La Luna|2011;The Blue Umbrella|2013;Lava|2014;Sanjay's Super Team|2015;Piper|2016;Lou|2017;Bao|2018;Carl's Date|2023;§Legati ai film;Mike's New Car|2002;Exploring the Reef|2003;Jack-Jack Attack|2005;Mr. Incredible and Pals|2005;Mater and the Ghostlight|2006;Your Friend the Rat|2007;BURN-E|2008;Dug's Special Mission|2009;George and A.J.|2009;The Legend of Mor'du|2012;Party Central|2013;Riley's First Date?|2015;Marine Life Interviews|2016;Miss Fritter's Racing Skoool|2017;Dante's Lunch|2017;Auntie Edna|2018;Lamp Life|2020;22 vs. Earth|2021;Ciao Alberto|2021;§Toy Story Toons;Hawaiian Vacation|2011;Small Fry|2011;Partysaurus Rex|2012;§Cars Toons;Rescue Squad Mater|2008;Mater the Greater|2008;El Materdor|2008;Tokyo Mater|2008;Unidentified Flying Mater|2009;Monster Truck Mater|2010;Heavy Metal Mater|2010;Moon Mater|2010;Mater Private Eye|2010;Air Mater|2011;Time Travel Mater|2012;Hiccups|2013;Bugged|2013;Spinning|2013;The Radiator Springs 500½|2014;§SparkShorts;Purl|2019;Smash and Grab|2019;Kitbull|2019;Float|2019;Wind|2019;Loop|2020;Out|2020;Burrow|2020;Twenty Something|2021;Nona|2021;Self|2024;§Pixar Popcorn;To Fitness and Beyond|2021;Unparalleled Parking|2021;Dory Finding|2021;Soul of the City|2021;Fluffy Stuff with Ducky and Bunny: Love|2021;Chore Day the Incredibles Way|2021;A Day in the Life of the Dead|2021;Fluffy Stuff with Ducky and Bunny: Three Heads|2021;Dancing with the Cars|2021;Cookie Num Num|2021`},
  {id:"pixar", img:"pixar", t:"Pixar Animation", s:"Tutti i lungometraggi Pixar", cls:"tpix", list:`Toy Story|1995|toystory;A Bug's Life|1998|bugslife;Toy Story 2|1999|toystory2;Monsters & Co.|2001|monsters;Alla ricerca di Nemo|2003|nemo;Gli Incredibili|2004|incredibili;Cars|2006|cars;Ratatouille|2007|ratatouille;WALL•E|2008|walle;Up|2009|up;Toy Story 3|2010|toystory3;Cars 2|2011;Ribelle – The Brave|2012;Monsters University|2013;Inside Out|2015|insideout;Il viaggio di Arlo|2015;Alla ricerca di Dory|2016;Cars 3|2017;Coco|2017|coco;Gli Incredibili 2|2018;Toy Story 4|2019;Onward|2020;Soul|2020|soul;Luca|2021|luca;Red|2022|red;Lightyear|2022;Elemental|2023|elemental;Inside Out 2|2024|insideout2;Elio|2025;Hoppers|2026;Toy Story 5|2026`},
  {id:"db", img:"db", t:"Dragon Ball OAV", s:"Film e special di Dragon Ball, Z, GT e Super", cls:"tdb", list:`La leggenda delle sfere del drago|1986;La bella addormentata nel castello dei misteri|1987;Il torneo di Miifan|1988|miifan;Z – La vendetta divina|1989;Z – Il più forte del mondo|1990|dbzforte;Z – La super battaglia|1990;Z – Le origini del mito (special Bardock)|1990|bardock;Z – Il super Saiyan|1991;Z – Il destino dei Saiyan|1991|cooler;Z – Il ritorno di Cooler|1992|coolerritorno;Z – Il diabolico Cyborg 13|1992|android13;Z – Il leggendario Super Saiyan|1993|ssj;Z – La storia di Trunks (special)|1993|trunks;Z – Sfida alla leggenda|1993|bojack;Z – Il secondo avvento|1994;Z – Il guerriero di metallo|1994|biobroly;Z – Il diabolico guerriero degli inferi|1995|dbz;Z – L'eroe del pianeta Conuts|1995|conuts;Il cammino dell'eroe|1996|cammino;GT – 100 anni dopo (special)|1997|gt100;Super – La battaglia degli dei|2013|battagliadei;Super – La resurrezione di 'F'|2015|resurrezionef;Super – Broly|2018|broly;Super – Super Hero|2022|superhero`},
- {id:"ghibli", img:"ghibli", t:"Film Ghibli", s:"I lungometraggi dello Studio Ghibli, da Nausicaä in poi", cls:"tghi", list:`Nausicaä della Valle del vento|1984|nausicaa;Laputa – Castello nel cielo|1986|laputa;Il mio vicino Totoro|1988|totoro;Una tomba per le lucciole|1988|lucciole;Kiki – Consegne a domicilio|1989|kiki;Pioggia di ricordi|1991|pioggia;Porco Rosso|1992|porco;Si sente il mare|1993;Pom Poko|1994|pompoko;I sospiri del mio cuore|1995;Principessa Mononoke|1997|mononoke;I miei vicini Yamada|1999|yamada;La città incantata|2001|spirited;La ricompensa del gatto|2002;Il castello errante di Howl|2004|howl;I racconti di Terramare|2006;Ponyo sulla scogliera|2008|ponyo;Arrietty|2010;La collina dei papaveri|2011;Si alza il vento|2013|sialzailvento;La storia della principessa splendente|2013|kaguya;Quando c'era Marnie|2014;La tartaruga rossa|2016;Earwig e la strega|2020;Il ragazzo e l'airone|2023|airone`},
+ {id:"ghibli", img:"ghibli", t:"Film Ghibli", s:"Nato nel 1985 dopo il successo di Nausicaä, lo studio di Miyazaki e Takahata prende il nome dal ghibli, il vento caldo del Sahara.", cls:"tghi", list:`Nausicaä della Valle del vento|1984|nausicaa;Laputa – Castello nel cielo|1986|laputa;Il mio vicino Totoro|1988|totoro;Una tomba per le lucciole|1988|lucciole;Kiki – Consegne a domicilio|1989|kiki;Pioggia di ricordi|1991|pioggia;Porco Rosso|1992|porco;Si sente il mare|1993;Pom Poko|1994|pompoko;I sospiri del mio cuore|1995;Principessa Mononoke|1997|mononoke;I miei vicini Yamada|1999|yamada;La città incantata|2001|spirited;La ricompensa del gatto|2002;Il castello errante di Howl|2004|howl;I racconti di Terramare|2006;Ponyo sulla scogliera|2008|ponyo;Arrietty|2010;La collina dei papaveri|2011;Si alza il vento|2013|sialzailvento;La storia della principessa splendente|2013|kaguya;Quando c'era Marnie|2014;La tartaruga rossa|2016;Earwig e la strega|2020;Il ragazzo e l'airone|2023|airone`},
  {id:"mcu", img:"mcu", t:"Marvel Cinematic Universe", s:"Film, serie e special dei Marvel Studios, in ordine di uscita", cls:"tmcu", list:`Iron Man|2008|ironman;L'incredibile Hulk|2008;Iron Man 2|2010;Thor|2011|thor;Captain America – Il primo vendicatore|2011|capamerica;The Avengers|2012|avengers;Iron Man 3|2013;Thor: The Dark World|2013|thor2;Captain America: The Winter Soldier|2014;Guardiani della Galassia|2014|guardiani;Avengers: Age of Ultron|2015;Ant-Man|2015|antman;Captain America: Civil War|2016;Doctor Strange|2016;Guardiani della Galassia Vol. 2|2017;Spider-Man: Homecoming|2017|homecoming;Thor: Ragnarok|2017|thor3;Black Panther|2018|blackpanther;Avengers: Infinity War|2018|infinitywar;Ant-Man and the Wasp|2018;Captain Marvel|2019;Avengers: Endgame|2019|endgame;Spider-Man: Far from Home|2019|farfromhome;WandaVision (serie)|2021;The Falcon and the Winter Soldier (serie)|2021;Loki (serie)|2021;Black Widow|2021;What If...? (serie)|2021;Shang-Chi e la leggenda dei Dieci Anelli|2021;Eternals|2021;Hawkeye (serie)|2021;Spider-Man: No Way Home|2021|nowayhome;Moon Knight (serie)|2022;Doctor Strange nel Multiverso della Follia|2022;Ms. Marvel (serie)|2022;Thor: Love and Thunder|2022|thor4;She-Hulk: Attorney at Law (serie)|2022;Werewolf by Night (special)|2022;Black Panther: Wakanda Forever|2022;Guardiani della Galassia: Holiday Special (special)|2022;Ant-Man and the Wasp: Quantumania|2023;Guardiani della Galassia Vol. 3|2023;Secret Invasion (serie)|2023;The Marvels|2023;Echo (serie)|2024;Deadpool & Wolverine|2024|deadpoolwolverine;Agatha All Along (serie)|2024;Captain America: Brave New World|2025;Daredevil: Born Again (serie)|2025;Thunderbolts*|2025;Ironheart (serie)|2025;I Fantastici Quattro – Gli inizi|2025;Eyes of Wakanda (serie)|2025;Marvel Zombies (serie)|2025;Wonder Man (serie)|2026;The Punisher: One Last Kill (special)|2026;Spider-Man: Brand New Day|2026|brandnewday;VisionQuest (serie)|2026;Avengers: Doomsday|2026`},
  {id:"dw", img:"dreamworks", t:"DreamWorks Animation", s:"I lungometraggi DreamWorks Animation", cls:"tdw", list:`Z la formica|1998|antz;Il principe d'Egitto|1998|principeegitto;La strada per El Dorado|2000;Galline in fuga|2000|galline;Shrek|2001|shrek;Spirit – Cavallo selvaggio|2002|spirit;Sinbad – La leggenda dei sette mari|2003;Shrek 2|2004|shrek2;Shark Tale|2004|sharktale;Madagascar|2005|madagascar;Wallace & Gromit – La maledizione del coniglio mannaro|2005;La gang del bosco|2006;Giù per il tubo|2006;Shrek terzo|2007;Bee Movie|2007;Kung Fu Panda|2008|kungfupanda;Madagascar 2|2008;Mostri contro alieni|2009;Dragon Trainer|2010|dragontrainer;Shrek e vissero felici e contenti|2010;Megamind|2010;Kung Fu Panda 2|2011|kungfupanda2;Il gatto con gli stivali|2011;Madagascar 3 – Ricercati in Europa|2012;Le 5 leggende|2012|5leggende;I Croods|2013;Turbo|2013;Mr. Peabody e Sherman|2014;Dragon Trainer 2|2014|dragontrainer2;I pinguini di Madagascar|2014;Home – A casa|2015;Kung Fu Panda 3|2016|kungfupanda3;Trolls|2016;Baby Boss|2017;Capitan Mutanda|2017;Dragon Trainer – Il mondo nascosto|2019;Il piccolo yeti|2019;Trolls World Tour|2020;I Croods 2 – Una nuova era|2020;Spirit – Il ribelle|2021;Baby Boss 2 – Affari di famiglia|2021;Troppo cattivi|2022|troppocattivi;Il gatto con gli stivali 2 – L'ultimo desiderio|2022|gatto2;Trolls 3 – Tutti insieme|2023;Ruby Gillman – La ragazza con i tentacoli|2023;Kung Fu Panda 4|2024|kungfupanda4;Il robot selvaggio|2024|wildrobot;Dog Man|2025;Troppo cattivi 2|2025|troppocattivi2`}
 ].map(a => { let sec = null, n = 0; const items = [];
@@ -6226,6 +6226,263 @@ $("tq").addEventListener("input", filterTemi);
 const refreshView = () => { if (VIEW === "filter") renderFilter(); if (VIEW === "search") renderSearch(); if (VIEW === "temi") renderTemi(); };
 function renderAll(){ renderAlbum(); renderSpine(); renderShelf(); stats(false); showTray(false); refreshView(); if (AMODE === "reg") renderReg(); }
 renderAll();
+/* ===V2=== */
+/* ---------- nuova grafica (v2) ---------- */
+const V2C = {light:{1900:"#8a7d68",1910:"#7d6a55",1920:"#9a7b4f",1930:"#6f6152",1940:"#5c6f68",1950:"#a0604e",1960:"#c08a3e",1970:"#7a5a8c",1980:"#3f7a9a",1990:"#4f8a5f",2000:"#5e6e7c",2010:"#9a4f6a",2020:"#3c6e8f"},
+  dark:{1900:"#c9b48a",1910:"#b89a73",1920:"#d4a35a",1930:"#a8957e",1940:"#7fb0a3",1950:"#e0816a",1960:"#f0b44f",1970:"#b38ad0",1980:"#5fb3dc",1990:"#6fcb86",2000:"#9fb0bf",2010:"#e07fa3",2020:"#5aa6d6"}};
+const v2theme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+const v2col = d => V2C[v2theme()][d];
+function v2setTheme(t){ document.documentElement.dataset.theme = t; try { localStorage.setItem("albumfilm.tema", t); } catch(e) {} v2decorate(); v2banner(); }
+function v2toast(t){ let e = $("v2toast"); if (!e) { e = document.createElement("div"); e.id = "v2toast"; e.className = "v2toast"; document.body.appendChild(e); }
+  e.textContent = t; e.classList.add("on"); clearTimeout(v2toast.t); v2toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
+
+// la home: tessere dei decenni, pagina di un decennio, pagina dei registi
+let HM = "tiles", HDEC = null;
+const v2bar = (c, n) => `<div class="row"><div class="bar"><i style="width:${n ? (c/n*100).toFixed(1) : 0}%"></i></div><div class="ct"><b>${c}</b> / ${n}</div></div>`;
+function v2banner(){
+  const hd = $("v2hd");
+  if (HM === "dec" && HDEC) { const c = byDec[HDEC].filter(placed).length;
+    hd.innerHTML = `<div class="v2card" style="--c:${v2col(HDEC)}"><h1>${NAMES[HDEC]}<span>${HDEC}–${HDEC + 9}</span></h1>${v2bar(c, CAP[HDEC])}</div>`; }
+  else if (HM === "reg") { const c = DIRS.filter(d => RG.placed.has(d.id)).length;
+    hd.innerHTML = `<div class="v2card" style="--c:#c9a24a"><h1>Registi<span>carte autore</span></h1>${v2bar(c, DIRS.length)}</div>`; }
+  else hd.innerHTML = "";
+}
+function showHome(m, d){
+  HM = m; HDEC = d || null;
+  document.body.classList.toggle("hm-tiles", m === "tiles"); document.body.classList.toggle("hm-dec", m === "dec"); document.body.classList.toggle("hm-reg", m === "reg");
+  $("v2top").hidden = m !== "tiles"; $("v2sub").hidden = m === "tiles"; $("v2hd").hidden = m === "tiles";
+  document.querySelectorAll("#album section.page").forEach(s => s.classList.toggle("cur", m === "dec" && s.id === "d" + d));
+  if (m === "reg") setAMode("reg"); else if (AMODE !== "film") setAMode("film");
+  v2banner(); scrollTo({top:0, behavior:"auto"});
+  if (!RM()) anim($("vHome"), [{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none"}], 300, "ease-out");
+}
+// le tessere: nome del decennio e colore della costola
+function v2decorate(){
+  $("spine").querySelectorAll(".dec").forEach(b => { const d = +b.dataset.d; b.style.setProperty("--c", v2col(d));
+    if (!b.querySelector(".nm")) b.querySelector(".lab").insertAdjacentHTML("afterend", `<span class="nm">${NAMES[d]}</span>`); });
+}
+{ const _rs = renderSpine; renderSpine = function(){ _rs(); v2decorate(); if (HM !== "tiles") v2banner(); }; }
+$("spine").addEventListener("click", e => { const b = e.target.closest(".dec"); if (!b) return; e.stopImmediatePropagation(); showHome("dec", +b.dataset.d); }, true);
+$("bRegisti").addEventListener("click", () => showHome("reg"));
+$("bProfilo").addEventListener("click", () => v2toast("Il profilo arriva presto"));
+$("nHome").addEventListener("click", () => { if (VIEW === "home") showHome("tiles"); });
+{ const _go = go; go = function(v){ _go(v); if (v === "home") showHome("tiles"); document.body.dataset.view = v; }; }
+
+// il menù con le tre lineette
+const v2menu = $("v2menu"), v2pane = $("v2pane");
+function v2counts(){ try { $("mDrw").textContent = drawerFilms().length; $("mLinks").textContent = LINKS.filter(lkDone).length + " / " + LINKS.length; } catch(e) {} }
+function openMenu(){ if (S || inserting) return; v2counts(); v2pane.hidden = true; v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = false);
+  v2menu.hidden = false; requestAnimationFrame(() => v2menu.classList.add("on")); $("nMenu").setAttribute("aria-current", "page");
+  anim(v2menu.querySelector(".v2sheet"), [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.85,.25,1)"); }
+async function closeMenu(){ if (v2menu.hidden) return; v2menu.classList.remove("on"); $("nMenu").removeAttribute("aria-current");
+  await anim(v2menu.querySelector(".v2sheet"), [{transform:"none"},{transform:"translateY(100%)"}], 300, "cubic-bezier(.4,0,.6,1)"); v2menu.hidden = true; }
+function v2paneShow(html){ v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = true); v2pane.innerHTML = html; v2pane.hidden = false;
+  if (!RM()) anim(v2pane, [{opacity:0, transform:"translateX(16px)"},{opacity:1, transform:"none"}], 260, "ease-out"); }
+const V2BACK = `<button class="v2back" type="button" data-mm="back"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4 6.5 11l7 7"/></svg>Menù</button>`;
+function v2opt(){ const t = v2theme();
+  v2paneShow(`${V2BACK}<h2>Opzioni</h2><p class="v2ps">Per ora c'è solo il tema dell'app.</p><p class="v2lbl">Tema</p>
+    <div class="v2themes"><button type="button" data-th="light" class="${t === "light" ? "on" : ""}"><i></i>White</button><button type="button" data-th="dark" class="${t === "dark" ? "on" : ""}"><i class="b"></i>Black</button></div>`); }
+v2menu.addEventListener("click", e => {
+  if (e.target.classList.contains("v2veil")) return closeMenu();
+  const th = e.target.closest("[data-th]"); if (th) { v2setTheme(th.dataset.th); return v2opt(); }
+  const b = e.target.closest("[data-mm]"); if (!b) return;
+  const m = b.dataset.mm;
+  if (m === "back") { v2pane.hidden = true; v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = false); return; }
+  if (m === "opt") return v2opt();
+  if (m === "news") return v2paneShow(`${V2BACK}<h2>Comunicazioni</h2><p class="v2ps">Qui arriveranno gli aggiornamenti dell'album e le novità. Per ora non c'è niente di nuovo.</p>`);
+  closeMenu().then(() => { if (m === "drawer") openDrawer(); else if (m === "links") openRarity("links"); else go(m); });
+});
+$("nMenu").addEventListener("click", () => v2menu.hidden ? openMenu() : closeMenu());
+$("nTemi").addEventListener("click", () => closeMenu(), true);
+$("nHome").addEventListener("click", () => closeMenu(), true);
+{ const _st = stats; stats = function(b){ _st(b); v2counts(); if (HM !== "tiles") v2banner(); }; }
+
+// edicola: scelta del numero di bustine e pulsante per aprirle
+{ const _ok = openKiosk; openKiosk = function(mode){ _ok(mode);
+  kiosk.querySelectorAll(".kbtns button").forEach(b => { const sm = b.querySelector("small"); if (sm) b.innerHTML = "+" + sm.textContent; });
+  const bt = kiosk.querySelector(".kbtns"); if (bt && !kiosk.querySelector(".kgo")) { const first = bt.querySelector("button");
+    bt.insertAdjacentHTML("afterend", `<button type="button" class="kgo" hidden></button>`); if (first) v2ksel(first); } }; }
+function v2ksel(b){ kiosk.querySelectorAll(".kbtns button").forEach(x => x.classList.toggle("sel", x === b)); const g = kiosk.querySelector(".kgo"); if (!g) return;
+  const n = +(b.dataset.n || b.dataset.sn || b.dataset.shn); g.hidden = false; g.textContent = n === 1 ? "Apri 1 bustina" : `Apri ${n} bustine`; g._b = b;
+  const minis = [...kiosk.querySelectorAll(".kp")]; minis.forEach((m, i) => m.classList.toggle("sel", i < n)); }
+kiosk.addEventListener("click", e => {
+  const g = e.target.closest(".kgo"); if (g) { e.stopImmediatePropagation(); if (g._b) { v2ksel.go = true; g._b.click(); v2ksel.go = false; } return; }
+  const b = e.target.closest(".kbtns button"); if (b && !v2ksel.go) { e.stopImmediatePropagation(); v2ksel(b); }
+}, true);
+
+// icona dell'edicola
+document.querySelectorAll(".kico").forEach(() => {});
+v2decorate(); showHome("tiles"); document.body.dataset.view = "home";
+
+// ---------- apertura delle bustine ----------
+// lo strappo si fa trascinando il dito lungo la linea in alto (un tocco funziona ancora)
+const V2UNSEEN = new Set(); let V2SESSION = [];
+{ let dn = null;
+  area.addEventListener("pointerdown", e => { if (!S || S.state !== "intro" || !e.target.closest(".opk")) return; dn = {x:e.clientX, y:e.clientY}; });
+  addEventListener("pointermove", e => { if (!dn || !S || S.state !== "intro") return; const o = $("opk"); if (o) o.style.setProperty("--tp", Math.min(1, Math.abs(e.clientX - dn.x)/120));
+    if (Math.abs(e.clientX - dn.x) > 90 && !S.busy) { dn = null; area._drag = true; tearAll(); setTimeout(() => area._drag = false, 400); } });
+  addEventListener("pointerup", () => { dn = null; const o = $("opk"); if (o) o.style.removeProperty("--tp"); });
+  area.addEventListener("click", e => { if (area._drag) { e.stopImmediatePropagation(); } }, true);
+}
+const pkTitle = document.createElement("div"); pkTitle.className = "v2pt"; pk.appendChild(pkTitle);
+const pkSeen = document.createElement("div"); pkSeen.className = "v2seen"; pkSeen.hidden = true;
+pkSeen.innerHTML = `<button type="button" data-v="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visto</button><button type="button" data-v="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M3 3l18 18"/></svg>Non visto</button>`;
+pk.appendChild(pkSeen);
+const v2cur = () => S && !S.demo && !S.replay && S.cards && S.cards[S.step] && S.state !== "intro" ? S.cards[S.step].f : null;
+function v2pkSync(){
+  const f = v2cur();
+  if (!f || f.base) { pkTitle.style.opacity = 0; pkSeen.hidden = true; return; }
+  const g = S.g; pkTitle.innerHTML = `${esc(f.t)}<small>${f.y}</small>`; pkTitle.style.top = Math.max(60, g.cy - g.H/2 - 26) + "px"; pkTitle.style.opacity = 1;
+  pkSeen.hidden = false; pkSeen.style.top = (g.cy + g.H/2 + 78) + "px";
+  pkSeen.querySelectorAll("button").forEach(b => b.classList.toggle("on", (b.dataset.v === "0") === V2UNSEEN.has(f.id)));
+  const c = $("pkDots"); if (c && S.cards.length > 1) { pkTitle.dataset.n = `Carta ${S.step + 1} di ${S.cards.length}`; } else pkTitle.dataset.n = "";
+}
+new MutationObserver(v2pkSync).observe(hint, {childList:true, subtree:true, characterData:true});
+new MutationObserver(() => { if (pk.hidden) { pkTitle.style.opacity = 0; pkSeen.hidden = true; } }).observe(pk, {attributes:true, attributeFilter:["hidden","class"]});
+pkSeen.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("button"); const f = v2cur(); if (!b || !f) return;
+  if (b.dataset.v === "0") V2UNSEEN.add(f.id); else V2UNSEEN.delete(f.id); v2pkSync(); });
+["pointerdown","pointerup"].forEach(t => pkSeen.addEventListener(t, e => e.stopPropagation()));
+{ const _op = openPacks; openPacks = function(list){ V2UNSEEN.clear(); _op(list); if (S) { V2SESSION = S.cards.map(c => c.f); } }; }
+
+// nell'album principale la mano non serve più: le carte vanno da sole al loro posto
+let V2HOLD = false;
+{ showTray = function(){ if (TRAYMODE) return; tray.hidden = true; document.body.classList.remove("placing"); if (!V2HOLD && !S && !inserting && trayFilms().length) setTimeout(() => { if (!S && trayFilms().length) v2autoPlace(); }, 0); }; }
+// fine apertura: le carte viste vanno da sole nell'album, le non viste nel cassetto, e si mostra il riepilogo
+function v2autoPlace(){ const t = trayFilms(); if (!t.length) return [];
+  t.forEach(f => placedS.add(f.id)); save(); titems.innerHTML = ""; tray.hidden = true; document.body.classList.remove("placing");
+  renderAlbum(); renderSpine(); stats(true); showHome(HM, HDEC); return t; }
+{ const _fr = finishReveal; finishReveal = async function(){
+  const plain = S && !S.demo && !S.replay, list = plain ? V2SESSION.filter(f => !f.base) : [];
+  if (plain) list.forEach(f => { if (V2UNSEEN.has(f.id)) drawer.add(f.id); });
+  if (plain) save();
+  V2HOLD = true; try { await _fr(); } finally { V2HOLD = false; }
+  if (!plain || !list.length) return;
+  const placedNow = v2autoPlace();
+  v2found(list, placedNow);
+}; }
+function v2found(list, placedNow){
+  let o = $("v2found"); if (!o) { o = document.createElement("div"); o.id = "v2found"; o.className = "v2found"; document.body.appendChild(o); }
+  const nd = list.filter(f => V2UNSEEN.has(f.id)).length, na = list.length - nd, nb = Math.round(list.length/3) || 1;
+  o.innerHTML = `<div class="v2fin"><h1>Carte trovate</h1><p class="v2fs">${nb === 1 ? "1 bustina" : nb + " bustine"} · ${list.length === 1 ? "1 carta" : list.length + " carte"}</p>
+    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span></div>
+    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2UNSEEN.has(f.id) ? " drw" : ""}"><div class="card${rc(f)}">${pic(f)}</div><span>${esc(f.t)}</span></div>`).join("")}</div></div>
+    <button type="button" class="v2go">Continua</button>`;
+  o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
+  if (!RM()) o.querySelectorAll(".v2fc").forEach((c, i) => anim(c, [{opacity:0, transform:"translateY(14px) scale(.9)"},{opacity:1, transform:"none"}], 380, "cubic-bezier(.2,1.2,.3,1)", 80 + i*40));
+  o.querySelector(".v2go").onclick = () => { o.classList.remove("on"); setTimeout(() => { o.hidden = true; o.innerHTML = ""; }, 300); v2settle(placedNow, nd); };
+}
+// le carte volano verso i loro decenni: le tessere si illuminano con quante ne sono arrivate
+function v2settle(pl, nd){
+  if (VIEW !== "home") go("home"); else if (HM !== "tiles") showHome("tiles");
+  const per = {}; pl.forEach(f => { const d = Math.floor(f.y/10)*10; per[d] = (per[d] || 0) + 1; });
+  setTimeout(() => { Object.entries(per).forEach(([d, n], i) => { const b = $("spine").querySelector(`.dec[data-d="${d}"]`); if (!b) return;
+    b.classList.add("v2hit"); b.insertAdjacentHTML("beforeend", `<span class="v2plus">+${n}</span>`);
+    if (!RM()) anim(b, [{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}], 500, "cubic-bezier(.2,1.4,.3,1)", i*70);
+    setTimeout(() => { b.classList.remove("v2hit"); b.querySelector(".v2plus")?.remove(); }, 3200); });
+    v2toast(`${pl.length === 1 ? "1 carta incollata" : pl.length + " carte incollate"} nell'album${nd ? ` · ${nd} nel cassetto` : ""}`); }, 260);
+}
+// dal cassetto: quando un film è visto la carta va da sola nell'album
+{ const _bh = backToHand; backToHand = async function(id){ V2HOLD = true; try { await _bh(id); } finally { V2HOLD = false; } if (!TRAYMODE) { const p = v2autoPlace(); if (p.length) v2toast("Carta incollata nell'album"); } }; }
+
+// ---------- carta in primo piano: solo icone ----------
+{ const I = (p, l) => `<span class="v2ic">${p}</span><span class="v2il">${l}</span>`;
+  const EYE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  const EYEOFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M3 3l18 18"/></svg>`;
+  const REINS = `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14" width="18" height="11" rx="1" stroke-dasharray="2.5 2.5"/><rect x="9" y="3" width="10" height="13" rx="1" fill="var(--surface)"/><path d="M14 18.5v4M12 20.5l2 2 2-2"/></svg>`;
+  const PLAY = `<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
+  $("breplay").innerHTML = I(REINS, "Rivedi inserimento"); $("bplay").innerHTML = I(PLAY, "Animazione"); $("bplay").classList.add("v2big");
+  $("bunseen").innerHTML = I(EYE, "Visto"); $("badd").innerHTML = I(EYEOFF, "Non visto");
+  $("bunseen").title = "Segna come non visto: la carta torna nel cassetto"; $("badd").title = "Segna come visto: la carta va nell'album";
+  const ctrl = $("breplay").parentElement; [$("breplay"), $("bplay"), $("bunseen"), $("badd")].forEach(b => ctrl.appendChild(b));
+  const _oc = openCard; openCard = function(btn){ _oc(btn); try { const f = byId(btn.dataset.id || src?.dataset.id); if (f && placed(f) && !FXC[f.id]) $("bplay").hidden = true; } catch(e) {} };
+}
+
+// ---------- collezione: i filtri in un foglio ----------
+{ const vf = $("vFilter"), vh = vf.querySelector(".vh");
+  vh.insertAdjacentHTML("afterend", `<div class="v2hd2"><div class="v2card" style="--c:var(--accent)"><h1>Collezione</h1><div class="row"><div class="ct" id="v2fc"></div></div><div class="v2chips" id="v2chips"></div></div><button type="button" class="v2fbt" id="v2fbt" aria-label="Filtri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="v2n" id="v2fn" hidden></span></button></div>
+    <div class="v2fsh" id="v2fsh" hidden><div class="v2veil"></div><div class="v2sheet"><div class="v2grab"></div><h2>Filtri</h2><div class="v2frows"></div><div class="v2okrow"><button type="button" class="v2reset">Azzera</button><button type="button" class="v2ok">OK</button></div></div></div>`);
+  const rows = vf.querySelector(".v2frows"); vf.querySelectorAll(".frow").forEach(r => rows.appendChild(r));
+  document.body.appendChild($("v2fsh"));
+  const fsh = $("v2fsh"), DEF = {by:"none", sort:"year", type:"all", rar:"all"};
+  const lbl = (g, v) => { const c = $("v2fsh").querySelector(`.chip[data-g="${g}"][data-v="${v}"]`); return c ? c.textContent : v; };
+  const sync = () => { const act = Object.keys(DEF).filter(k => FS[k] && FS[k] !== DEF[k]);
+    $("v2fn").hidden = !act.length; $("v2fn").textContent = act.length; $("v2chips").innerHTML = act.map(k => `<span>${lbl(k, FS[k])}</span>`).join("");
+    const n = $("fRes").querySelectorAll(".card").length; $("v2fc").innerHTML = act.length ? `<b>${n}</b> carte con questi filtri` : ($("fCount").textContent || "");
+    fsh.querySelector(".v2ok").textContent = act.length ? `OK · ${n} carte` : "OK"; };
+  const _rf = renderFilter; renderFilter = function(){ _rf(); sync(); };
+  const open = () => { fsh.hidden = false; requestAnimationFrame(() => fsh.classList.add("on")); anim(fsh.querySelector(".v2sheet"), [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.85,.25,1)"); };
+  const close = async () => { fsh.classList.remove("on"); await anim(fsh.querySelector(".v2sheet"), [{transform:"none"},{transform:"translateY(100%)"}], 300, "cubic-bezier(.4,0,.6,1)"); fsh.hidden = true; };
+  $("v2fbt").addEventListener("click", open);
+  fsh.addEventListener("click", e => { const c = e.target.closest(".chip");
+    if (c) { if (c.dataset.g === "single") { FS.single = !FS.single; c.setAttribute("aria-pressed", FS.single); } else { FS[c.dataset.g] = c.dataset.v; fsh.querySelectorAll(`.chip[data-g="${c.dataset.g}"]`).forEach(x => x.setAttribute("aria-pressed", x === c)); } renderFilter(); return; }
+    if (e.target.classList.contains("v2veil") || e.target.closest(".v2ok")) { e.stopPropagation(); close(); }
+    if (e.target.closest(".v2reset")) { e.stopPropagation(); Object.assign(FS, DEF); fsh.querySelectorAll(".chip[data-g]").forEach(c => { if (c.dataset.g !== "single") c.setAttribute("aria-pressed", c.dataset.v === DEF[c.dataset.g]); }); renderFilter(); } });
+}
+
+// ---------- cassetto: una pagina con la testata ----------
+{ const shd = $("drwSheet").querySelector(".shd"), ss = $("drwSheet").querySelector(".ssub");
+  shd.insertAdjacentHTML("beforebegin", `<div class="v2sub">${$("v2sub").innerHTML}</div><div class="v2card" style="--c:var(--muted)"><h1>Cassetto</h1><div class="row"><div class="ct" id="v2dc"></div></div><p class="v2cp">Quando vedi un film, apri la sua carta e tocca l'occhio: va da sola nell'album.</p></div>`);
+  if (ss) ss.hidden = true;
+  const _rd = renderDrawer; renderDrawer = function(){ _rd(); const n = drawerFilms().length; $("v2dc").innerHTML = n ? `<b>${n}</b> ${n === 1 ? "film ancora da vedere" : "film ancora da vedere"}` : "Nessun film da vedere"; };
+  ["nTemi","nHome","nMenu"].forEach(id => $(id).addEventListener("click", () => { if (!drw.hidden) closeDrawer(); }, true));
+}
+
+// ---------- raccoglitori ----------
+const V2MOV = {espr:"posters/caligari.jpg", neo:"posters/roma.jpg", nv:"posters/400colpi.jpg"};
+const V2REG = new Set(["cameron","chaplin","fellini","hitchcock","kon","kubrick","kurosawa","leone","miyazaki","nolan","scorsese","spielberg","takahata","wilder"]);
+const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
+{ const _rt = renderTemi; renderTemi = function(){ _rt();
+  document.querySelectorAll("#tList .tgrp").forEach(g => g.style.setProperty("--c", V2RCOL[g.dataset.row]));
+  document.querySelectorAll("#tList .tcov").forEach(c => { const a = ALLB.find(x => x.id === c.dataset.t); if (!a) return; const im = c.querySelector(".timg");
+    const src = a.mov ? V2MOV[a.id] : a.aut && V2REG.has(a.id) ? `registi/${a.id}.jpg` : null;
+    if (src) { im.style.backgroundImage = `url('${src}')`; im.classList.add("v2im"); } c.classList.toggle("v2txt", !a.img && !src); });
+  const th = document.querySelector("#tBody .thd"); if (th) { const a = ALLB.find(x => x.id === TEMA);
+    const cov = a && (a.img ? `temi/${a.img}.jpg` : a.mov ? V2MOV[a.id] : a.aut && V2REG.has(a.id) ? `registi/${a.id}.jpg` : null);
+    th.style.setProperty("--c", a ? V2RCOL[a.aut ? "aut" : a.mov ? "mov" : "studi"] : "var(--acc)");
+    if (cov && !th.querySelector(".v2cov")) th.insertAdjacentHTML("afterbegin", `<img class="v2cov" src="${cov}" alt="">`); }
+}; }
+{ const t = $("tTot").querySelector("b"); if (t) t.textContent = "Raccoglitori"; }
+// salta: in fondo alla mano
+{ const b = $("bAll"); b.innerHTML = `Salta <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1v12l8-6zM10 1v12l8-6z" fill="currentColor"/></svg>`; tray.querySelector(".twrap").appendChild(b); }
+// le carte della mano si trascinano col dito fino alla loro casella
+{ let D = null;
+  const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest(".slot.tn"); };
+  titems.addEventListener("pointerdown", e => { if (!TRAYMODE || inserting || placingAll) return; const ti = e.target.closest(".ti"); if (!ti) return;
+    D = {ti, x:e.clientX, y:e.clientY, on:false, id:e.pointerId}; });
+  addEventListener("pointermove", e => { if (!D) return;
+    const dx = e.clientX - D.x, dy = e.clientY - D.y;
+    if (!D.on) { if (dy > -8 || Math.abs(dx) > 2*Math.abs(dy)) { if (Math.abs(dx) > 24 && Math.abs(dx) > 2*Math.abs(dy)) D = null; return; }
+      const tc = D.ti.querySelector(".tcard"), r = tc.getBoundingClientRect();
+      D.on = true; D.r = r; D.g = tc.cloneNode(true); D.g.className = "tcard v2drag"; Object.assign(D.g.style, {left:r.left + "px", top:r.top + "px", width:r.width + "px"});
+      document.body.appendChild(D.g); tc.style.visibility = "hidden"; document.body.classList.add("v2dragging");
+      const sl = $("ts" + D.ti.dataset.tn); if (sl) { sl.classList.add("target"); D.sl = sl; } }
+    e.preventDefault();
+    D.g.style.transform = `translate(${dx}px,${dy}px) scale(1.35) rotate(-3deg)`;
+    const s = slotAt(e.clientX, e.clientY); document.querySelectorAll(".slot.v2over").forEach(x => x !== s && x.classList.remove("v2over")); if (s) s.classList.add("v2over");
+    if (e.clientY < 90) scrollBy(0, -12); else if (e.clientY > innerHeight - 250 && e.clientY < innerHeight - 150) scrollBy(0, 10);
+  }, {passive:false});
+  const end = async e => { if (!D) return; const d = D; D = null; if (!d.on) return;
+    document.body.classList.remove("v2dragging"); document.querySelectorAll(".slot.v2over").forEach(x => x.classList.remove("v2over")); if (d.sl) d.sl.classList.remove("target");
+    const s = slotAt(e.clientX, e.clientY), tc = d.ti.querySelector(".tcard"), gr = d.g.getBoundingClientRect();
+    if (s && s.id === "ts" + d.ti.dataset.tn) {
+      // la carta parte da dove l'hai lasciata
+      tc.style.visibility = ""; tc.style.transform = `translate(${gr.left - d.r.left + (gr.width - d.r.width)/2}px,${gr.top - d.r.top + (gr.height - d.r.height)/2}px)`;
+      d.g.remove(); await temaInsert(+d.ti.dataset.tn, s); tc.style.transform = "";
+    } else {
+      await anim(d.g, [{transform:d.g.style.transform},{transform:"translate(0,0) scale(1)"}], 320, "cubic-bezier(.3,.7,.3,1)");
+      d.g.remove(); tc.style.visibility = "";
+      if (s) { anim(s.firstElementChild, [{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}], 380, "ease-out"); v2toast("Non è la casella giusta"); }
+    }
+    const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; titems.addEventListener("click", stop, {capture:true, once:true}); setTimeout(() => titems.removeEventListener("click", stop, {capture:true}), 300);
+  };
+  addEventListener("pointerup", end); addEventListener("pointercancel", end);
+}
+
+// opzioni: anche esporta, importa e azzera
+{ const _o = v2opt; v2opt = function(){ _o(); v2pane.insertAdjacentHTML("beforeend", `<p class="v2lbl" style="margin-top:20px">I tuoi progressi</p><div class="v2tools"><button type="button" data-tool="bExport">Esporta</button><button type="button" data-tool="bImport">Importa</button><button type="button" data-tool="bUndo">Rimetti l'ultima bustina</button><button type="button" data-tool="bReset">Azzera la collezione</button></div>`); };
+  v2pane.addEventListener("click", e => { const t = e.target.closest("[data-tool]"); if (t) { closeMenu(); $(t.dataset.tool).click(); } }); }
+
+/* ===/V2=== */
 }
 
 /* niente zoom con due dita né doppio tocco */

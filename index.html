@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Album dei film</title>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/v2.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("albumfilm.tema")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1c1a17">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=VT323&family=Special+Elite&family=Instrument+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="v2">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".45" stop-color="#d9a945"/><stop offset="1" stop-color="#8c5e18"/></linearGradient><radialGradient id="rgP" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f6c3bb"/><stop offset="1" stop-color="#d98a82"/></radialGradient></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -34,6 +36,9 @@
 </svg>
 <div class="wrap">
 <div id="vHome">
+<div class="v2top" id="v2top"><button class="v2ib" id="bRegisti" type="button" aria-label="Registi"><svg width="22" height="32" viewBox="0 0 22 32" aria-hidden="true"><defs><linearGradient id="v2g" x1="0" x2="1"><stop offset="0" stop-color="#a87512"/><stop offset=".5" stop-color="#f0c45a"/><stop offset="1" stop-color="#a87512"/></linearGradient></defs><circle cx="11" cy="4" r="3.2" fill="url(#v2g)"/><path d="M8 8h6l-1 5 1 9h-6l1-9z" fill="url(#v2g)"/><rect class="v2base" x="5" y="23" width="12" height="3" rx="1"/><rect class="v2base" x="3" y="26.5" width="16" height="4" rx="1"/></svg></button><div class="v2logo" aria-hidden="true">Album<small>dei film</small></div><button class="v2av" id="bProfilo" type="button" aria-label="Profilo"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="22" r="10"/><path d="M10 52c3-11 10-16 19-16s16 5 19 16z"/></svg></button></div>
+<div class="v2sub" id="v2sub" hidden><div class="v2logo" aria-hidden="true">Album<small>dei film</small></div></div>
+<div class="v2hd" id="v2hd" hidden></div>
 
 <header class="top">
   <div>
@@ -78,6 +83,7 @@
 </div>
 
 <section class="view" id="vFilter" hidden aria-label="Collezione">
+  <div class="v2sub"><div class="v2logo" aria-hidden="true">Album<small>dei film</small></div></div>
   <div class="vh"><h2>Collezione</h2><p id="fCount"></p></div>
   <div class="frow" role="group" aria-label="Raggruppa"><span class="fl">Raggruppa</span><button class="chip" data-g="by" data-v="none" aria-pressed="true">Nessuno</button><button class="chip" data-g="by" data-v="studio" aria-pressed="false">Casa di produzione</button><button class="chip" data-g="by" data-v="dir" aria-pressed="false">Regista</button><button class="chip" data-g="by" data-v="genre" aria-pressed="false">Genere</button><button class="chip" data-g="by" data-v="country" aria-pressed="false">Paese</button><button class="chip" data-g="by" data-v="format" aria-pressed="false">Formato</button></div>
   <div class="frow" role="group" aria-label="Ordina"><span class="fl">Ordina</span><button class="chip" data-g="sort" data-v="year" aria-pressed="true">Anno di uscita</button><button class="chip" data-g="sort" data-v="az" aria-pressed="false">Alfabetico</button><button class="chip gonly" data-g="sort" data-v="done" aria-pressed="false" hidden>Set più completi</button></div>
@@ -88,6 +94,7 @@
   <div id="cSets"></div>
 </section>
 <section class="view" id="vTemi" hidden aria-label="Album a tema">
+  <div class="v2sub"><div class="v2logo" aria-hidden="true">Album<small>dei film</small></div></div>
   <div id="tList"><div class="vh"><h2>Raccoglitori</h2><p>Set completi per chi colleziona con metodo: ogni raccoglitore ha una casella per ogni film della serie.</p></div>
   <label class="tsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="tq" type="search" placeholder="Cerca un raccoglitore o un film" autocomplete="off" aria-label="Cerca un raccoglitore o un film"></label>
   <div class="ttot" id="tTot"><div><b>Tutti i raccoglitori</b><span class="ttn"></span></div><span class="ttbar"><i></i></span></div>
@@ -98,12 +105,24 @@
   <div id="tSet" hidden><button class="tsback" type="button">‹ Raccoglitori</button><div id="tBody"></div></div>
 </section>
 <section class="view" id="vSearch" hidden aria-label="Cerca">
+  <div class="v2sub"><div class="v2logo" aria-hidden="true">Album<small>dei film</small></div></div>
   <div class="vh"><h2>Cerca</h2><p>Tra le figurine che hai trovato: incollate, in mano o nel cassetto da vedere.</p></div>
   <label class="qbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Titolo, regista o anno" autocomplete="off" aria-label="Cerca un film"></label>
   <div class="res grid" id="sRes"></div>
 </section>
 </div>
 
+<div class="v2menu" id="v2menu" hidden role="dialog" aria-modal="true" aria-label="Menù"><div class="v2veil"></div><div class="v2sheet"><div class="v2grab"></div>
+  <button class="v2drw" type="button" data-mm="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 11.5h17M9.5 15h5" stroke-linecap="round"/></svg><span><b>Cassetto</b><small>Film ancora da vedere</small></span><em id="mDrw">0</em></button>
+  <button class="v2mb wide" type="button" data-mm="links"><svg class="v2lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Collegamenti<em id="mLinks"></em></button>
+  <div class="v2mg">
+   <button class="v2mb" type="button" data-mm="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Cerca</button>
+   <button class="v2mb" type="button" data-mm="filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Collezione</button>
+   <button class="v2mb" type="button" data-mm="news"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="6.5" width="21" height="15" rx="2"/><path d="m4 8 10 7 10-7"/></svg><span class="v2dot" id="mNews" hidden></span>Comunicazioni</button>
+   <button class="v2mb" type="button" data-mm="opt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Opzioni</button>
+  </div>
+  <div class="v2pane" id="v2pane" hidden></div>
+</div></div>
 <div class="stage drw" id="drw" hidden role="dialog" aria-modal="true" aria-label="Cassetto">
   <div class="veil" id="drwVeil"></div>
   <div class="sheet" id="drwSheet">
@@ -113,11 +132,10 @@
   </div>
 </div>
 <nav class="nav" aria-label="Navigazione">
-  <button class="nb" id="nHome" type="button" aria-label="Album" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg></button>
-  <button class="nb" id="nFilter" type="button" aria-label="Collezione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   <button class="nb" id="nTemi" type="button" aria-label="Raccoglitori"><span class="badge new" id="tBadge" hidden>NEW</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20h18"/><rect x="5" y="6" width="3.2" height="14" rx=".6"/><rect x="9.4" y="4" width="3.2" height="16" rx=".6"/><path d="M14.6 7.6l3-.8 3.4 12.6-3 .8z"/></svg></button>
-  <button class="nb" id="nSearch" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
-  <button class="nb" id="nDrawer" type="button" aria-label="Cassetto dei film da vedere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 11.5h17M9.5 15h5" stroke-linecap="round"/></svg><span class="badge" id="nBadge" hidden>0</span></button>
+  <button class="nb" id="nHome" type="button" aria-label="Album" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg></button>
+  <button class="nb" id="nMenu" type="button" aria-label="Menù"><span class="badge v2dot" id="mBadge" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="nb v2hide" hidden id="nFilter" type="button" aria-label="Collezione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><button class="nb v2hide" hidden id="nSearch" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button class="nb v2hide" hidden id="nDrawer" type="button" aria-label="Cassetto dei film da vedere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 11.5h17M9.5 15h5" stroke-linecap="round"/></svg><span class="badge" id="nBadge" hidden>0</span></button>
 </nav>
 <div class="tray" id="tray" hidden>
   <div class="thead"><p class="tlabel" id="tlabel"></p><button class="tbtn" id="bSort" type="button" aria-pressed="false" title="Ordina per numero">Ordina</button><button class="tbtn" id="bAll" type="button" title="Incolla tutte le carte in mano, una dopo l'altra">Incolla tutte</button></div>
