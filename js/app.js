@@ -5481,7 +5481,9 @@ const shMix = (list, seed) => { const a = list.slice(); let s = seed; const rnd 
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   const p = []; for (let i = 0; i < a.length; i += 3) p.push(a.slice(i, i + 3)); return p; };
 const SHPACKS = shMix(SHORTS.filter(s => s.st === "Pixar"), 11).concat(shMix(DSHORTS, 23));
-const shPacks = () => SHPACKS.map((p, i) => i).filter(i => !SHS.opened.has(i));
+// corti Pixar e Disney messi da parte: dati, carte e atlanti restano nel codice, basta CORTI_ON = true per riattivarli
+const CORTI_ON = false;
+const shPacks = () => CORTI_ON ? SHPACKS.map((p, i) => i).filter(i => !SHS.opened.has(i)) : [];
 { const cp = TEMI.find(a => a.id === "cortipixar"); if (cp) { cp.sh = true; cp.s = "Tutti i corti Pixar: originali, legati ai film, special, serie e SparkShorts";
   const px = SHORTS.filter(s => s.st === "Pixar"); cp.items = px.map((s, i) => ({n:s.k, t:s.t, y:s.y, f:null, shc:s, sec:i && px[i - 1].sec === s.sec ? null : (SHSEC[s.sec] || s.sec)})); } }
 { const cd = TEMI.find(a => a.id === "cortidisney"); if (cd) { cd.sh = true;
@@ -5525,9 +5527,10 @@ const AUTH = [
   // "§Nome" apre una sezione del raccoglitore (es. i corti Disney divisi per serie)
   a.list.split(";").forEach(x => { if (x[0] === "§") { sec = x.slice(1); return; } const [t, y, id] = x.split("|"); items.push({n:++n, t, y:+y, f:id ? FILMS.find(f => f.id === id) : null, sec}); sec = null; });
   return {...a, items}; });
-const ALLB = [...TEMI, ...MOVS, ...AUTH];
+const TEMIV = TEMI.filter(a => CORTI_ON || !a.sh);
+const ALLB = [...TEMIV, ...MOVS, ...AUTH];
 // ordine delle righe: studi e saghe e autori in ordine alfabetico (gli autori per cognome), i movimenti per anno
-const ROWS = {studi:[...TEMI].sort((a, b) => a.t.localeCompare(b.t, "it")), mov:[...MOVS].sort((a, b) => a.items[0].y - b.items[0].y), aut:[...AUTH].sort((a, b) => a.t.split(" ").pop().localeCompare(b.t.split(" ").pop(), "it"))};
+const ROWS = {studi:[...TEMIV].sort((a, b) => a.t.localeCompare(b.t, "it")), mov:[...MOVS].sort((a, b) => a.items[0].y - b.items[0].y), aut:[...AUTH].sort((a, b) => a.t.split(" ").pop().localeCompare(b.t.split(" ").pop(), "it"))};
 const ROWOPEN = new Set(); try { JSON.parse(localStorage.getItem("albumfilm.rows") || "[]").forEach(k => ROWOPEN.add(k)); } catch(e) {}
 const MS = new Set(); try { JSON.parse(localStorage.getItem("albumfilm.mov") || "[]").forEach(k => MS.add(k)); } catch(e) {}
 const saveMS = () => { try { localStorage.setItem("albumfilm.mov", JSON.stringify([...MS])); } catch(e) {} };
