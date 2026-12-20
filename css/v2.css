@@ -366,3 +366,11 @@ body .v2go{left:50%;right:auto;width:68px;height:68px;border-radius:50%!importan
 @keyframes v2glow{0%,100%{text-shadow:0 0 0 transparent;color:var(--ink)}35%{text-shadow:0 0 10px var(--acc),0 0 18px var(--acc);color:var(--acc)}}
 body.v2 .dec .cnt.v2glow{animation:v2glow 1.4s ease-in-out 2}
 .v2fly{position:fixed;z-index:3;margin:0!important;pointer-events:none}
+/* in orizzontale sul telefono la pagina si copre e chiede di tornare in verticale */
+.v2rot{display:none}
+@media (orientation:landscape) and (max-height:500px){
+  .v2rot{display:flex;position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .v2rot svg{width:64px;height:64px}
+  .v2rot p{margin:0;font:400 20px 'Spectral',Georgia,serif}
+  body.v2{overflow:hidden}
+}
