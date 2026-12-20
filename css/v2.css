@@ -350,3 +350,12 @@ body.v2 .pkskip svg{width:17px;height:12px}
 body.v2 .v2fix[hidden]{display:none!important}
 body.v2 .tray .ti,body.v2 .tray .ti img{-webkit-touch-callout:none;-webkit-user-drag:none}
 body.v2 .pk .opk.v2torn::after{display:none}
+
+/* carte trovate: mini carte in scala e tasto tondo del raccoglitore */
+.v2fg{gap:16px 12px}
+.v2fc .lkmini{width:100%;margin:0 auto}
+.v2fc .lkmini .card{box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.v2fc.drw .lkmini .card{filter:grayscale(1) brightness(.7)}
+body .v2go{left:50%;right:auto;width:68px;height:68px;border-radius:50%!important;padding:0;margin:0;transform:translateX(-50%);background:var(--acc);color:var(--acct);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35);max-width:none}
+.v2go svg{width:32px;height:32px}
+.v2fin{padding-bottom:150px}
