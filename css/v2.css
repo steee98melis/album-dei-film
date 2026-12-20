@@ -397,3 +397,7 @@ body.v2 #bAll{position:absolute;right:4px;top:-34px;width:46px;height:46px;paddi
 body.v2 #bAll svg{width:20px;height:14px}
 body.v2 .tray .tarr{display:none!important}
 body.v2 #bAll{border-radius:50%!important}
+
+/* bustine pulite: niente linea tratteggiata e nessun titolo sopra la carta, nemmeno nelle animazioni */
+body.v2 .pk .opk::after{display:none!important}
+body.v2 .ftitle{display:none!important}
