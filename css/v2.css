@@ -694,3 +694,4 @@ body.v2 .tgrid .tsec small{font:500 12px/1 'Instrument Sans',sans-serif;color:va
 body.v2 .tgrid .tsecp{grid-column:1/-1;margin:8px 0 6px;color:var(--muted);font:400 13px/1.45 'Instrument Sans',sans-serif}
 /* copertina provvisoria di Godzilla, finché non arriva l'immagine */
 .tgod{background:radial-gradient(120% 80% at 50% 110%,#3a6a8a 0,#14243a 45%,#070b12 80%);color:#fff}
+.tbond{background:radial-gradient(circle at 50% 45%,#f4f1ea 0 7%,#111 7.6% 12%,transparent 12.5%),radial-gradient(130% 90% at 50% 120%,#3a3a3a 0,#121212 55%,#050505 85%);color:#fff}
