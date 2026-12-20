@@ -6369,11 +6369,22 @@ function v2found(list, placedNow){
   const nd = list.filter(f => V2UNSEEN.has(f.id)).length, na = list.length - nd, nb = Math.round(list.length/3) || 1;
   o.innerHTML = `<div class="v2fin"><h1>Carte trovate</h1><p class="v2fs">${nb === 1 ? "1 bustina" : nb + " bustine"} · ${list.length === 1 ? "1 carta" : list.length + " carte"}</p>
     <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span></div>
-    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2UNSEEN.has(f.id) ? " drw" : ""}"><div class="card${rc(f)}">${pic(f)}</div><span>${esc(f.t)}</span></div>`).join("")}</div></div>
-    <button type="button" class="v2go">Continua</button>`;
+    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
+    <button type="button" class="v2go" aria-label="Metti le carte nell'album">${$("nTemi").querySelector("svg") ? $("nTemi").querySelector("svg").outerHTML : ""}</button>`;
   o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
   if (!RM()) o.querySelectorAll(".v2fc").forEach((c, i) => anim(c, [{opacity:0, transform:"translateY(14px) scale(.9)"},{opacity:1, transform:"none"}], 380, "cubic-bezier(.2,1.2,.3,1)", 80 + i*40));
-  o.querySelector(".v2go").onclick = () => { o.classList.remove("on"); setTimeout(() => { o.hidden = true; o.innerHTML = ""; }, 300); v2settle(placedNow, nd); };
+  o.querySelector(".v2go").onclick = async e => { const bt = e.currentTarget; if (bt.disabled) return; bt.disabled = true; FAST = false;
+    const br = bt.getBoundingClientRect(), bx = br.left + br.width/2, by = br.top + br.height/2;
+    if (!RM()) {
+      anim(o.querySelector(".v2fin>h1"), [{opacity:1},{opacity:0}], 300, "ease-out"); o.querySelectorAll(".v2fs,.v2fst,.v2fc>span").forEach(x => anim(x, [{opacity:1},{opacity:0}], 250, "ease-out"));
+      // le carte si raggruppano e volano nel tasto del raccoglitore
+      const cs = [...o.querySelectorAll(".v2fc .lkmini")], vis = cs.filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+      cs.forEach(c => { if (!vis.includes(c)) c.style.opacity = 0; });
+      const jobs = vis.map((c, i) => { const r = c.getBoundingClientRect(), dx = bx - (r.left + r.width/2), dy = by - (r.top + r.height/2);
+        return anim(c, [{transform:"none", opacity:1},{transform:`translate(${dx*.45}px,${dy*.45 - 30}px) scale(.8) rotate(${(i%2 ? 6 : -6)}deg)`, opacity:1, offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.15)`, opacity:.2}], 720, "cubic-bezier(.5,0,.4,1)", i*35)
+          .then(() => { c.style.opacity = 0; anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.12)"},{transform:"translateX(-50%) scale(1)"}], 180, "ease-out"); }); });
+      await Promise.all(jobs); await anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.25)", offset:.4},{transform:"translateX(-50%) scale(0)", opacity:0}], 420, "cubic-bezier(.4,0,.6,1)"); }
+    o.classList.remove("on"); setTimeout(() => { o.hidden = true; o.innerHTML = ""; }, 300); v2settle(placedNow, nd); };
 }
 // le carte volano verso i loro decenni: le tessere si illuminano con quante ne sono arrivate
 function v2settle(pl, nd){
