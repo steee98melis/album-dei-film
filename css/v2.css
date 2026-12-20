@@ -136,8 +136,8 @@ body.hm-reg #regPage .rpage>.hd{display:none}
 body.hm-reg #regPage .rgintro{font-size:13px;color:var(--muted);margin:-6px 0 18px}
 
 /* apertura delle bustine */
-body.v2 .pk .veil{background:radial-gradient(circle at 50% 46%,#4a453d,#1f1d1a 72%)}
-:root[data-theme="dark"] body.v2 .pk .veil{background:radial-gradient(circle at 50% 46%,#2a2a2a,#050505 72%)}
+body.v2 .pk:not([class*="fx-"]) .veil{background:radial-gradient(circle at 50% 46%,#4a453d,#1f1d1a 72%)}
+:root[data-theme="dark"] body.v2 .pk:not([class*="fx-"]) .veil{background:radial-gradient(circle at 50% 46%,#2a2a2a,#050505 72%)}
 body.v2 .pkskip{top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));right:auto;left:50%;transform:translateX(-50%);background:rgba(243,238,228,.1);border:1px solid rgba(243,238,228,.35);color:#f3eee4;border-radius:99px;padding:10px 22px;font:600 15px 'Instrument Sans';backdrop-filter:blur(6px)}
 body.v2 .pkskip:hover{transform:translateX(-50%) translateY(-1px)}
 body.v2 .pk .ctrl{display:none}
@@ -315,11 +315,11 @@ body.v2 .trow .chev{display:none!important}
 html{min-height:100%}
 body.v2 .wrap{min-height:100vh;min-height:100lvh;box-sizing:border-box}
 /* parte alta ferma */
-body.v2 .v2fix{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;z-index:12;background:var(--bg);margin:0;padding:max(env(safe-area-inset-top,0px),14px) 18px 0}
+body.v2 .v2fix{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;z-index:12;background:var(--bg);margin:0;padding:calc(max(env(safe-area-inset-top,0px),14px) + 22px) 18px 0}
 body.v2 .v2fixsp{margin-top:calc(-1 * max(env(safe-area-inset-top,0px),14px))}
 html,body{overscroll-behavior-y:none}
 body.v2 .drw .sheet{overscroll-behavior:contain;padding-top:0}
-body.v2 .v2dfix{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(env(safe-area-inset-top,0px),14px) 0 12px;margin-bottom:6px}
+body.v2 .v2dfix{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(max(env(safe-area-inset-top,0px),14px) + 22px) 0 12px;margin-bottom:6px}
 body.v2 .v2fix .v2sub{margin-top:0}
 body.v2.hm-tiles .v2fix.hm{border-bottom:1px solid var(--line);margin-bottom:16px}
 body.v2 .v2fix.hm .shelf{margin:16px 0 14px}
@@ -359,3 +359,10 @@ body.v2 .pk .opk.v2torn::after{display:none}
 body .v2go{left:50%;right:auto;width:68px;height:68px;border-radius:50%!important;padding:0;margin:0;transform:translateX(-50%);background:var(--acc);color:var(--acct);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35);max-width:none}
 .v2go svg{width:32px;height:32px}
 .v2fin{padding-bottom:150px}
+
+/* niente titolo sopra la carta: si legge sul retro */
+.v2pt{display:none!important}
+/* home: il numero delle carte arrivate si illumina */
+@keyframes v2glow{0%,100%{text-shadow:0 0 0 transparent;color:var(--ink)}35%{text-shadow:0 0 10px var(--acc),0 0 18px var(--acc);color:var(--acc)}}
+body.v2 .dec .cnt.v2glow{animation:v2glow 1.4s ease-in-out 2}
+.v2fly{position:fixed;z-index:3;margin:0!important;pointer-events:none}
