@@ -681,3 +681,4 @@ body.v2 .rgtrow{gap:14px;padding-bottom:14px}
 body.v2 .rgtray .rghc{position:relative}
 body.v2 .rgtray .rghc b{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);height:22px;min-width:34px;padding:0 8px;border-radius:11px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:var(--ink);color:var(--bg);font:700 11px/1 'Instrument Sans',sans-serif;text-shadow:none}
 body.v2.regmode:has(.rgtray:not([hidden])) .wrap{padding-bottom:260px!important}
+body.v2 .rgtray .rghc .rgplate,body.v2 .rgtray .rghc .rgcard>i.rgshine~*{display:none!important}
