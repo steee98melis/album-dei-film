@@ -6012,7 +6012,7 @@ async function checkPin(a){
   if (first || again) await pinShow(a, again);
 }
 async function pinShow(a, again){
-  const hp = $("tBody").querySelector(".tpin");
+  const hp = document.querySelector(".v2tpin .tpin") || $("tBody").querySelector(".tpin");
   const o = document.createElement("div"); o.className = "pinfx";
   o.innerHTML = `<div class="pinbig" style="--pm:${pinMask(a.id)}"><div class="rays"></div>${PINSVG[a.id]}<div class="glint"></div>${[[8,12],[84,6],[92,70],[4,78],[50,-8],[70,96]].map(([x,y],k) => `<i class="spk" style="left:${x}%;top:${y}%;animation-delay:${k*.21}s"></i>`).join("")}</div><p class="ptxt">${again ? "La spilla torna a brillare" : "Spilla ottenuta!"}<small>${esc(a.t)} · raccoglitore completo</small></p>`;
   document.body.appendChild(o);
@@ -6893,6 +6893,15 @@ v2rgCount();
     th.style.height = h + "px"; th.style.transform = `translateY(${y}px)`;
     if (show) { sb.classList.add("on"); clearTimeout(hideT); hideT = setTimeout(() => sb.classList.remove("on"), 900); } };
   addEventListener("scroll", () => draw(true), {passive:true}); addEventListener("resize", () => draw(false)); }
+
+// la spilla del raccoglitore aperto sta in alto, a destra della scritta Album dei film
+{ const sub = document.querySelector(".v2fix.tm .v2sub");
+  if (sub) { sub.insertAdjacentHTML("beforeend", `<span class="v2tpin" hidden></span>`); const slot = sub.querySelector(".v2tpin");
+    const hide = h => { if (slot.hidden !== h) slot.hidden = h; };
+    const sync = () => { const p = $("tBody").querySelector(".thd .tpin"); if (p) { slot.replaceChildren(p); $("tBody").querySelector(".thd").classList.add("v2pinout"); }
+      else if (!$("tBody").firstChild) slot.replaceChildren(); hide(!slot.firstChild || $("tSet").hidden); };
+    new MutationObserver(sync).observe($("tBody"), {childList:true});
+    new MutationObserver(sync).observe($("tSet"), {attributes:true, attributeFilter:["hidden"]}); sync(); } }
 
 /* ===/V2=== */
 }
