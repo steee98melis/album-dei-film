@@ -387,3 +387,4 @@ body.v2 .tgrp .tcov::before{border-radius:var(--rad) 0 0 var(--rad)}
 body.v2 .tcov .tnew,body.v2 .tcov .tdir{top:-8px!important;right:-7px!important;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:flex;align-items:center;justify-content:center;font:700 12px/1 'Instrument Sans';border:2px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.3)!important}
 body.v2 .tcov .tdir{right:20px!important}
 body.v2 .tcov .timg{overflow:visible!important}
+body.v2 #tSet .thd .tpin~div p{padding-right:40px}
