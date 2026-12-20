@@ -6669,7 +6669,10 @@ function pfPick(b){
   draw();
   if (!RM()) anim(o, [{opacity:0, transform:"translateY(30px)"},{opacity:1, transform:"none"}], 360, "cubic-bezier(.2,.85,.25,1)");
   o.querySelector(".pfsearch input").addEventListener("input", e => { qv = e.target.value; draw(); });
-  o.addEventListener("click", async e => { const c = e.target.closest(".pfpc"); if (c) { const id = c.dataset.id, i = sel.indexOf(id); if (i >= 0) sel.splice(i, 1); else sel.push(id); draw(); return; }
+  // toccare una carta aggiorna solo i numerini: la griglia non si ridisegna (niente lampeggio)
+  const mark = () => { o.querySelectorAll(".pfpc").forEach(b => { const k = sel.indexOf(b.dataset.id) + 1; b.classList.toggle("on", !!k); let i = b.querySelector(":scope > i"); if (k) { if (!i) { i = document.createElement("i"); b.querySelector("em").before(i); if (!RM()) anim(i, [{transform:"scale(0)"},{transform:"scale(1.2)", offset:.7},{transform:"scale(1)"}], 260, "ease-out"); } i.textContent = k; } else if (i) i.remove(); });
+    o.querySelector(".pfcount").textContent = sel.length === 1 ? "1 carta scelta" : sel.length + " carte scelte"; };
+  o.addEventListener("click", async e => { const c = e.target.closest(".pfpc"); if (c) { const id = c.dataset.id, i = sel.indexOf(id); if (i >= 0) sel.splice(i, 1); else sel.push(id); mark(); return; }
     const a = e.target.closest("[data-a]"); if (!a) return;
     if (a.dataset.a === "ok") { b.cards = sel; pfSave(); }
     if (!RM()) await anim(o, [{opacity:1},{opacity:0, transform:"translateY(30px)"}], 260, "ease-in"); o.remove();
@@ -6819,6 +6822,12 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
   addEventListener("keydown", e => { if (stage.hidden || vbusy || !src || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return; const list = sibs(), nx = list[list.indexOf(src) + (e.key === "ArrowRight" ? 1 : -1)]; if (nx) show(nx); }); }
 
 window.V2FIT = () => (window.V2FITS || []).forEach(f => f());
+
+// tastiera del telefono: i fogli dal basso salgono sopra la tastiera, così il campo in cui scrivi resta sempre visibile
+{ const vv = window.visualViewport; if (vv) { const de = document.documentElement;
+  const fit = () => { const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); de.style.setProperty("--kb", kb + "px"); de.style.setProperty("--vvh", vv.height + "px"); };
+  vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
+  document.addEventListener("focusin", e => { const t = e.target; if (!t.matches || !t.matches("input:not([type=range]):not([type=file]), textarea")) return; setTimeout(() => t.scrollIntoView({block:"center", behavior:"smooth"}), 320); }); } }
 
 /* ===/V2=== */
 }
