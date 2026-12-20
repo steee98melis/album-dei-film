@@ -6451,9 +6451,15 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 // le carte della mano si trascinano col dito fino alla loro casella
 { let D = null;
   const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest(".slot.tn"); };
-  titems.addEventListener("pointerdown", e => { if (!TRAYMODE || inserting || placingAll) return; const ti = e.target.closest(".ti"); if (!ti) return;
-    D = {ti, x:e.clientX, y:e.clientY, on:false, id:e.pointerId}; });
-  addEventListener("pointermove", e => { if (!D) return;
+  const start = (t, x, y) => { if (!TRAYMODE || inserting || placingAll) return; const ti = t.closest && t.closest(".ti"); if (!ti) return; D = {ti, x, y, on:false}; };
+  // sul telefono si usano i tocchi (i pointer su iPhone si interrompono), col mouse i pointer
+  titems.addEventListener("touchstart", e => { if (e.touches.length !== 1) { D = null; return; } const t = e.touches[0]; start(e.target, t.clientX, t.clientY); }, {passive:true});
+  titems.addEventListener("touchmove", e => { if (!D) return; const t = e.touches[0]; move({clientX:t.clientX, clientY:t.clientY, preventDefault:() => e.preventDefault()}); }, {passive:false});
+  titems.addEventListener("touchend", e => { const t = e.changedTouches[0]; end({clientX:t.clientX, clientY:t.clientY}); });
+  titems.addEventListener("touchcancel", e => { const t = e.changedTouches[0]; end({clientX:t ? t.clientX : -1, clientY:t ? t.clientY : -1}); });
+  titems.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; start(e.target, e.clientX, e.clientY); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") move(e); }, {passive:false});
+  function move(e){ if (!D) return;
     const dx = e.clientX - D.x, dy = e.clientY - D.y;
     if (!D.on) { if (dy > -8 || Math.abs(dx) > 2*Math.abs(dy)) { if (Math.abs(dx) > 24 && Math.abs(dx) > 2*Math.abs(dy)) D = null; return; }
       const tc = D.ti.querySelector(".tcard"), r = tc.getBoundingClientRect();
@@ -6463,8 +6469,8 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
     e.preventDefault();
     D.g.style.transform = `translate(${dx}px,${dy}px) scale(1.35) rotate(-3deg)`;
     const s = slotAt(e.clientX, e.clientY); document.querySelectorAll(".slot.v2over").forEach(x => x !== s && x.classList.remove("v2over")); if (s) s.classList.add("v2over");
-    if (e.clientY < 90) scrollBy(0, -12); else if (e.clientY > innerHeight - 250 && e.clientY < innerHeight - 150) scrollBy(0, 10);
-  }, {passive:false});
+    if (e.clientY < 200) scrollBy(0, -12); else if (e.clientY > innerHeight - 250 && e.clientY < innerHeight - 150) scrollBy(0, 10);
+  }
   const end = async e => { if (!D) return; const d = D; D = null; if (!d.on) return;
     document.body.classList.remove("v2dragging"); document.querySelectorAll(".slot.v2over").forEach(x => x.classList.remove("v2over")); if (d.sl) d.sl.classList.remove("target");
     const s = slotAt(e.clientX, e.clientY), tc = d.ti.querySelector(".tcard"), gr = d.g.getBoundingClientRect();
@@ -6479,7 +6485,7 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
     }
     const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; titems.addEventListener("click", stop, {capture:true, once:true}); setTimeout(() => titems.removeEventListener("click", stop, {capture:true}), 300);
   };
-  addEventListener("pointerup", end); addEventListener("pointercancel", end);
+  addEventListener("pointerup", e => { if (e.pointerType === "mouse") end(e); }); addEventListener("pointercancel", e => { if (e.pointerType === "mouse") end(e); });
 }
 
 // opzioni: anche esporta, importa e azzera
@@ -6502,6 +6508,9 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 // cassetto: logo e scheda fermi in alto, scorrono solo le carte
 { const sh = drw.querySelector(".sheet"), lg = sh && sh.querySelector(":scope>.v2sub"), cd = sh && sh.querySelector(":scope>.v2card");
   if (sh && lg) { const f = document.createElement("div"); f.className = "v2dfix"; sh.prepend(f); f.appendChild(lg); if (cd) f.appendChild(cd); } }
+
+// la linea tratteggiata sparisce appena la bustina si apre
+{ const _t = tearAll; tearAll = function(...a){ const o = $("opk"); if (o) o.classList.add("v2torn"); return _t.apply(this, a); }; }
 
 /* ===/V2=== */
 }
