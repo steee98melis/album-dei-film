@@ -6774,7 +6774,7 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
 { const de = document.documentElement, nav = document.querySelector(".nav");
   const fit = () => { const v = [...document.querySelectorAll("#vHome, .view")].find(x => !x.hidden && x.getClientRects().length); if (!v) return;
     let b = 0; for (const c of v.children) { if (c.hidden || !c.getClientRects().length) continue; const r = c.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }
-    const tr = document.body.classList.contains("placing") && !tray.hidden ? tray.offsetHeight : 0, need = b + scrollY + Math.max(nav ? nav.offsetHeight : 0, tr + (nav ? nav.offsetHeight : 0)) + 12, lock = need <= innerHeight + 1;
+    const rgt = document.querySelector(".rgtray"), tr = Math.max(document.body.classList.contains("placing") && !tray.hidden ? tray.offsetHeight : 0, rgt && !rgt.hidden && document.body.classList.contains("regmode") ? rgt.offsetHeight + 200 : 0), need = b + scrollY + Math.max(nav ? nav.offsetHeight : 0, tr + (nav ? nav.offsetHeight : 0)) + 12, lock = need <= innerHeight + 1;
     if (lock !== de.classList.contains("v2nos")) { de.classList.toggle("v2nos", lock); if (lock) scrollTo(0, 0); } };
   let q = 0; const later = () => { cancelAnimationFrame(q); q = requestAnimationFrame(fit); };
   new ResizeObserver(later).observe(document.querySelector(".wrap")); addEventListener("resize", later);
@@ -6906,6 +6906,9 @@ v2rgCount();
       else if (!$("tBody").firstChild) slot.replaceChildren(); hide(!slot.firstChild || $("tSet").hidden); };
     new MutationObserver(sync).observe($("tBody"), {childList:true});
     new MutationObserver(sync).observe($("tSet"), {attributes:true, attributeFilter:["hidden"]}); sync(); } }
+
+// incollando una carta autore la pagina resta dove sei (prima saltava in cima)
+{ const _rr = renderReg; renderReg = function(...a){ const y = scrollY; const r = _rr.apply(this, a); if (Math.abs(scrollY - y) > 2) scrollTo(0, y); requestAnimationFrame(() => { if (Math.abs(scrollY - y) > 2) scrollTo(0, y); }); return r; }; }
 
 /* ===/V2=== */
 }
