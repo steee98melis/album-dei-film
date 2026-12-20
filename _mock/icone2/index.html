@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:F;src:url(fraunces-latin-600-italic.woff2);font-style:italic;font-weight:600}
+@font-face{font-family:S;src:url(spectral-latin-400-normal.woff2)}
+body{margin:0}svg{display:block}
+text{font-family:F;font-style:italic;font-weight:600}
+</style></head><body><div id="r"></div><script>
+const k = new URLSearchParams(location.search).get("k");
+const W = (bg, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>${bg}</defs><rect width="1024" height="1024" fill="url(#bg)"/>${inner}</svg>`;
+const G = (a, b, c) => `<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>${c || ""}`;
+const gold = `<linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc97"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6a26"/></linearGradient>`;
+const holes = (x, n, y0, gap, w, h, fill) => Array.from({length:n}, (_, i) => `<rect x="${x}" y="${y0 + i * gap}" width="${w}" height="${h}" rx="${w * .28}" fill="${fill}"/>`).join("");
+const L = (c1, c2, y = 0, extra = "") => `<g transform="translate(0 ${y})"><text x="512" y="530" font-size="232" text-anchor="middle" fill="${c1}" letter-spacing="-4">Album</text><text x="512" y="640" font-size="96" text-anchor="middle" fill="${c2}">dei film</text>${extra}</g>`;
+const strip = (y, c) => `<g transform="translate(512 ${y})">${[-2,-1,0,1,2].map(i => `<path d="M${i * 46 - 18} -12 h30 l-12 24 h-30 z" fill="${c}"/>`).join("")}</g>`;
+const holes2 = y => Array.from({length:8}, (_, i) => `<rect x="${132 + i * 104}" y="${y}" width="56" height="40" rx="11" fill="#f3eee4" opacity=".13"/>`).join("");
+const IC = {
+  // 1. scuro caldo, solo il logo e la righina del ciak
+  s1: W(G("#3b3631", "#141210", gold), L("#f3eee4", "#d8c08a", 0, strip(712, "url(#au)"))),
+  // 2. come il tema Black: nero, oro e un alone di luce dall'alto
+  s2: W(`<radialGradient id="bg" cx=".5" cy=".18" r=".95"><stop offset="0" stop-color="#4a4237"/><stop offset=".55" stop-color="#17150f"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>` + gold, L("#f3eee4", "url(#au)", 0, `<rect x="432" y="700" width="160" height="6" rx="3" fill="url(#au)"/>`)),
+  // 3. pellicola appena accennata in alto e in basso
+  s3: W(G("#34302b", "#121110", gold), `${holes2(118)}${holes2(862)}` + L("#f3eee4", "#d8c08a", 0, strip(712, "url(#au)"))),
+  // 4. chiaro come il tema White
+  s4: W(G("#fbf9f5", "#e6dfd3", gold), L("#2c2b28", "#a8823a", 0, strip(712, "#2c2b28"))),
+  // 5. sipario: velluto rosso scuro con le pieghe
+  s5: W(`<linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">${Array.from({length:9}, (_, i) => `<stop offset="${i / 8}" stop-color="${i % 2 ? "#5a1418" : "#7a1f24"}"/>`).join("")}</linearGradient><radialGradient id="vg" cx=".5" cy=".45" r=".7"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>` + gold, `<rect width="1024" height="1024" fill="url(#vg)"/>` + L("#f6eedd", "url(#au)", 0, strip(712, "url(#au)"))),
+  // 6. nero con cornice dorata interna arrotondata
+  s6: W(G("#25221e", "#0d0c0b", gold), `<rect x="96" y="96" width="832" height="832" rx="150" fill="none" stroke="url(#au)" stroke-width="8" opacity=".85"/>` + L("#f3eee4", "#d8c08a", 0, strip(712, "url(#au)"))),
+};
+
+document.getElementById("r").innerHTML = IC[k];
+</script></body></html>

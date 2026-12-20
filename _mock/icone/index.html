@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ic{width:1024px;height:1024px;position:relative;overflow:hidden}
+.f{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600}
+/* A: carte a ventaglio su beige */
+.a{background:radial-gradient(circle at 50% 38%,#f7f4ee,#e3ddd2 75%)}
+.a .cd{position:absolute;left:50%;top:50%;width:440px;height:620px;margin:-330px 0 0 -220px;border-radius:14px;box-shadow:0 30px 60px rgba(60,45,25,.28)}
+.a .c1{background:#fbfaf7;transform:translate(-150px,30px) rotate(-14deg)}
+.a .c1 i,.a .c2 i{position:absolute;inset:24px;border-radius:4px}
+.a .c1 i{background:linear-gradient(160deg,#5e7f9e,#2f4d68)}
+.a .c2{background:#fbfaf7;transform:translate(150px,30px) rotate(14deg)}
+.a .c2 i{background:linear-gradient(160deg,#c0703f,#7a3420)}
+.a .c3{background:linear-gradient(135deg,#f6e2a0,#b8892f 50%,#f3d98c);padding:24px}
+.a .c3 b{position:absolute;inset:24px;border-radius:4px;background:#1c1a17;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3eee4}
+.a .c3 b span{font-size:250px;line-height:.8;color:#e7c35d}
+.a .c3 b small{font-size:58px;margin-top:40px;letter-spacing:.01em}
+/* B: nero e oro */
+.b{background:radial-gradient(circle at 50% 30%,#2a2620,#0b0b0b 70%)}
+.b .ring{position:absolute;inset:92px;border-radius:50%;border:6px solid rgba(201,162,74,.35)}
+.b .cd{position:absolute;left:50%;top:50%;width:430px;height:610px;margin:-305px 0 0 -215px;transform:rotate(-6deg);border-radius:12px;background:linear-gradient(135deg,#fff0c2,#d9a945 45%,#8c5e18);padding:22px;box-shadow:0 0 90px rgba(201,162,74,.45),0 30px 60px rgba(0,0,0,.6)}
+.b .cd b{position:absolute;inset:22px;border-radius:4px;background:#0f0e0c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.b .cd b span{font-size:138px;color:#f3eee4;line-height:.85}
+.b .cd b small{font-size:64px;color:#c9a24a;margin-top:6px}
+.b .cd b em{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:200px;height:20px;background:repeating-linear-gradient(90deg,#c9a24a 0 26px,transparent 26px 40px);opacity:.7}
+.b .sp{position:absolute;width:14px;height:14px;border-radius:50%;background:#f3d98c;box-shadow:0 0 18px #f3d98c}
+/* C: edicola */
+.c{background:linear-gradient(180deg,#efeae2,#e2dbcf)}
+.c .aw{position:absolute;left:-20px;right:-20px;top:0;height:230px;background:repeating-linear-gradient(90deg,#c0392b 0 85px,#f6f1e7 85px 170px);border-radius:0 0 50% 50%/0 0 60px 60px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.c .cd{position:absolute;left:50%;top:310px;width:400px;height:570px;margin-left:-200px;border-radius:12px;background:#fbfaf7;padding:22px;box-shadow:0 30px 60px rgba(60,45,25,.3);transform:rotate(-4deg)}
+.c .cd b{position:absolute;inset:22px;border-radius:4px;background:#1c1a17;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3eee4}
+.c .cd b span{font-size:124px;line-height:.85}
+.c .cd b small{font-size:56px;color:#d6b35e;margin-top:8px}
+.c .cd.back{transform:rotate(7deg) translate(60px,-20px);background:#fbfaf7}
+.c .cd.back b{background:linear-gradient(160deg,#4f8a5f,#244a33)}
+/* home */
+.home{width:780px;padding:70px 46px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:46px 30px;font-family:-apple-system,system-ui,sans-serif}
+.home.l{background:linear-gradient(160deg,#c9d6e6,#e9dccb)}.home.d{background:linear-gradient(160deg,#1d2433,#3a2b2b)}
+.home div{text-align:center;font-size:21px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.home img,.home .g{display:block;width:132px;height:132px;border-radius:30px;margin:0 auto 10px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.home .g{background:rgba(255,255,255,.35)}.home.d .g{background:rgba(255,255,255,.12)}
+</style></head><body><div id="r"></div>
+<script>
+const s = new URLSearchParams(location.search).get("s");
+const A = `<div class="ic a"><div class="cd c1"><i></i></div><div class="cd c2"><i></i></div><div class="cd c3"><b><span class="f">A</span><small class="f">dei film</small></b></div></div>`;
+const B = `<div class="ic b"><div class="ring"></div><div class="cd"><b><span class="f">Album</span><small class="f">dei film</small><em></em></b></div>${[[160,250],[850,210],[880,760],[140,800],[520,120]].map(([x,y])=>`<i class="sp" style="left:${x}px;top:${y}px"></i>`).join("")}</div>`;
+const C = `<div class="ic c"><div class="cd back"><b></b></div><div class="cd"><b><span class="f">Album</span><small class="f">dei film</small></b></div><div class="aw"></div></div>`;
+if (s === "home") { const t = new URLSearchParams(location.search).get("t"), k = new URLSearchParams(location.search).get("k");
+  document.getElementById("r").innerHTML = `<div class="home ${t}">${["Meteo","Foto","Musica"].map(n=>`<div><span class="g"></span>${n}</div>`).join("")}<div><img src="${k}.png">Album</div>${["Note","Mappe","Orologio","Libri"].map(n=>`<div><span class="g"></span>${n}</div>`).join("")}</div>`; }
+else document.getElementById("r").innerHTML = {a:A, b:B, c:C}[s];
+</script></body></html>
