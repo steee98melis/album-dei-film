@@ -316,7 +316,7 @@ html{min-height:100%}
 body.v2 .wrap{min-height:100vh;min-height:100svh;box-sizing:border-box}
 /* parte alta ferma */
 body.v2 .v2fix{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;z-index:12;background:var(--bg);margin:0;padding:calc(max(env(safe-area-inset-top,0px),14px) + 22px) 18px 0}
-body.v2 .v2fixsp{margin-top:calc(-1 * max(env(safe-area-inset-top,0px),14px))}
+body.v2 .v2fixsp{margin:0;padding:0}
 html,body{overscroll-behavior-y:none}
 body.v2 .drw .sheet{overscroll-behavior:contain;padding-top:0}
 body.v2 .v2dfix{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(max(env(safe-area-inset-top,0px),14px) + 22px) 0 12px;margin-bottom:6px}

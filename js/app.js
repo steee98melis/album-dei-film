@@ -6176,7 +6176,7 @@ async function closeTema(){
   const a = ALLB.find(x => x.id === TEMA); if (!a) return;
   if (TRAYMODE) { TRAYMODE = null; tray.classList.remove("tmode"); tray.hidden = true; tray.style.display = "none"; document.body.classList.remove("placing"); }
   // chiudendo, si torna al raccoglitore appena chiuso, centrato nello schermo
-  const backTo = id => { if (typeof window.V2SCR === "number") { scrollTo({top:window.V2SCR, behavior:"instant"}); return; } const c = $("tList").querySelector(`.tcov[data-t="${id}"]`); if (c) c.scrollIntoView({block:"center", inline:"center", behavior:"instant"}); else scrollTo({top:0}); };
+  const backTo = id => { try { window.V2FIT && window.V2FIT(); } catch(e) {} if (typeof window.V2SCR === "number") { scrollTo({top:window.V2SCR, behavior:"instant"}); return; } const c = $("tList").querySelector(`.tcov[data-t="${id}"]`); if (c) c.scrollIntoView({block:"center", inline:"center", behavior:"instant"}); else scrollTo({top:0}); };
   if (RM()) { TEMA = null; renderTemi(); backTo(a.id); return; }
   bbusy = true;
   const b = document.createElement("div"); b.className = "bnd"; b.innerHTML = bndHTML(a); Object.assign(b.style, rectKF(FULLR()), {borderRadius:"0px"}); document.body.appendChild(b);
@@ -6521,7 +6521,11 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 // parte alta sempre ferma: in home logo, registi, profilo ed edicola; nelle altre pagine il logo
 { const mk = (host, els, cls) => { const f = document.createElement("div"); f.className = "v2fix " + (cls || ""); host.prepend(f); els.filter(Boolean).forEach(e => f.appendChild(e));
     const sp = document.createElement("div"); sp.className = "v2fixsp"; f.after(sp); document.body.appendChild(f);
-    const fit = () => { const on = host.getClientRects().length > 0 && !host.closest("[hidden]"); f.hidden = !on; if (on) sp.style.height = (f.offsetHeight + (parseFloat(getComputedStyle(f).marginBottom) || 0)) + "px"; };
+    // la lista parte esattamente sotto la parte alta: l'altezza del distanziatore si misura, non si stima
+    const fit = () => { const on = host.getClientRects().length > 0 && !host.closest("[hidden]"); f.hidden = !on; if (!on) return;
+      sp.style.height = "0px"; const top = sp.getBoundingClientRect().top + scrollY, want = f.offsetHeight + (parseFloat(getComputedStyle(f).marginBottom) || 0);
+      sp.style.height = Math.max(0, want - top) + "px"; };
+    (window.V2FITS = window.V2FITS || []).push(fit);
     const ro = new ResizeObserver(fit); ro.observe(f); ro.observe(host); new MutationObserver(fit).observe(host, {attributes:true, attributeFilter:["hidden"]}); fit(); return f; };
   mk($("vHome"), [$("v2top"), $("v2sub"), $("v2hd"), $("shelf")], "hm");
   mk($("vTemi"), [$("vTemi").querySelector(":scope>.v2sub"), $("tTot")], "tm");
@@ -6607,6 +6611,8 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
   stage.addEventListener("click", e => { if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); } }, true);
   // con le frecce della tastiera
   addEventListener("keydown", e => { if (stage.hidden || vbusy || !src || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return; const list = sibs(), nx = list[list.indexOf(src) + (e.key === "ArrowRight" ? 1 : -1)]; if (nx) show(nx); }); }
+
+window.V2FIT = () => (window.V2FITS || []).forEach(f => f());
 
 /* ===/V2=== */
 }
