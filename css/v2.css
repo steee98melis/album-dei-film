@@ -563,3 +563,6 @@ body.v2 .tray.tmode .tcard b{bottom:-10px;height:22px;min-width:34px;padding:0 8
 .v2sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,.7,.3,1)}
 .v2sw[aria-checked="true"] i{background:var(--acc)}.v2sw[aria-checked="true"] i::after{transform:translateX(18px)}
 .pfhd{margin-top:18px}
+/* fogli sopra la tastiera */
+.pfsheet{bottom:var(--kb,0px);max-height:calc(var(--vvh,100vh) - 16px);overflow:auto;transition:bottom .25s ease}
+.pfpick .pfbar{bottom:var(--kb,0px)}
