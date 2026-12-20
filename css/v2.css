@@ -401,3 +401,4 @@ body.v2 #bAll{border-radius:50%!important}
 /* bustine pulite: niente linea tratteggiata e nessun titolo sopra la carta, nemmeno nelle animazioni */
 body.v2 .pk .opk::after{display:none!important}
 body.v2 .ftitle{display:none!important}
+html.v2nos,html.v2nos body{overflow:hidden;overscroll-behavior:none}
