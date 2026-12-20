@@ -3536,7 +3536,10 @@ let lkQueue = [];
 function checkFirstFilms(){
   try { const nw = DIRS.filter(d => { const f = rgFF(d); return f && placed(f) && !RG.ffnoted.has(d.id); }); if (!nw.length) return;
     nw.forEach(d => RG.ffnoted.add(d.id)); saveRG();
-    (async () => { for (const d of nw) { while (lkBusy() || !lkNote.hidden) await new Promise(r => setTimeout(r, 400)); await new Promise(r => setTimeout(r, 300)); await rgFFNote(d, rgFF(d)); } })(); } catch(e) {}
+    // un avviso alla volta: aspetta che i collegamenti abbiano finito, poi prende il turno e lo tiene fino alla chiusura
+    (async () => { for (const d of nw) { while (lkBusy() || !lkNote.hidden || lkQueue.length || NOTEFF) await new Promise(r => setTimeout(r, 400));
+      NOTEFF = true; try { await new Promise(r => setTimeout(r, 300)); await rgFFNote(d, rgFF(d)); } finally { NOTEFF = false; } }
+      lkTry(); })(); } catch(e) {}
 }
 async function rgFFNote(d, f){
   const o = document.createElement("div"); o.className = "rgnote";
@@ -3560,10 +3563,11 @@ function lkBusy(){
   if (inserting || placingAll || !pk.hidden || !story.hidden || document.querySelector(".rpanel:not([hidden])")) return true;
   return [...document.querySelectorAll(".kiosk, .dpo, .rgnote, .pinfx, .rginfo, .b0veil, .ffx, .v2found")].some(el => !el.hidden && getComputedStyle(el).display !== "none");
 }
+let NOTEFF = false;
 function lkTry(){
   clearTimeout(lkWait);
   if (!lkQueue.length || !lkNote.hidden) return;
-  if (lkBusy()) { lkWait = setTimeout(lkTry, 700); return; }
+  if (lkBusy() || NOTEFF) { lkWait = setTimeout(lkTry, 700); return; }
   nextNote();
 }
 function nextNote(){
