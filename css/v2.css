@@ -388,3 +388,16 @@ body.v2 .tcov .tnew,body.v2 .tcov .tdir{top:-8px!important;right:-7px!important;
 body.v2 .tcov .tdir{right:20px!important}
 body.v2 .tcov .timg{overflow:visible!important}
 body.v2 #tSet .thd .tpin~div p{padding-right:40px}
+
+/* mano nei raccoglitori: carte da un bordo all'altro, niente frecce, Salta tondo e piccolo */
+body.v2 .tray .twrap{position:relative;display:block}
+body.v2 .tray .titems{width:100%}
+body.v2 #tPrev,body.v2 #tNext,body.v2 .tray .tnav{display:none!important}
+body.v2 #bAll{position:absolute;right:4px;top:-34px;width:46px;height:46px;padding:0;border-radius:50%;justify-content:center;font-size:0;gap:0;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:3}
+body.v2 #bAll svg{width:20px;height:14px}
+body.v2 .tray .tarr{display:none!important}
+body.v2 #bAll{border-radius:50%!important}
+
+/* bustine pulite: niente linea tratteggiata e nessun titolo sopra la carta, nemmeno nelle animazioni */
+body.v2 .pk .opk::after{display:none!important}
+body.v2 .ftitle{display:none!important}
