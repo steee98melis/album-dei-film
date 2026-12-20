@@ -705,5 +705,5 @@ body.v2 #tSet .thd.v2pinout .tpin~div h3,body.v2 #tSet .thd.v2pinout .tpin~div p
 .pfhd{padding-top:26px}
 /* registi: il pavimento sale sfumando sotto il banner, più respiro prima della prima fila */
 body.regmode .v2fix{border-bottom:0!important}
-body.regmode .v2fix::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+body.regmode .v2fix{background:linear-gradient(var(--bg) calc(100% - 26px),transparent)!important}
 body.regmode .rpage{padding-top:22px!important}
