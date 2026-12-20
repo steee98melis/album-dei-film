@@ -6481,7 +6481,6 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
     e.preventDefault();
     D.g.style.transform = `translate(${dx}px,${dy}px) scale(1.35) rotate(-3deg)`;
     const s = slotAt(e.clientX, e.clientY); document.querySelectorAll(".slot.v2over").forEach(x => x !== s && x.classList.remove("v2over")); if (s) s.classList.add("v2over");
-    if (e.clientY < 200) scrollBy(0, -12); else if (e.clientY > innerHeight - 250 && e.clientY < innerHeight - 150) scrollBy(0, 10);
   }
   const end = async e => { if (!D) return; const d = D; D = null; if (!d.on) return;
     document.body.classList.remove("v2dragging"); document.querySelectorAll(".slot.v2over").forEach(x => x.classList.remove("v2over")); if (d.sl) d.sl.classList.remove("target");
@@ -6523,6 +6522,10 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 
 // la linea tratteggiata sparisce appena la bustina si apre
 { const _t = tearAll; tearAll = function(...a){ const o = $("opk"); if (o) o.classList.add("v2torn"); return _t.apply(this, a); }; }
+
+// l'app si usa solo in verticale: se il telefono è girato chiede di raddrizzarlo
+{ const r = document.createElement("div"); r.className = "v2rot"; r.innerHTML = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="6" width="18" height="34" rx="3"/><path d="M22 35h4"/><path d="M38 16a14 14 0 0 1 2 8"/><path d="M41 21l-1 3-3-1"/></svg><p>Gira il telefono in verticale</p>`; document.body.appendChild(r);
+  try { screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {}); } catch(e) {} }
 
 /* ===/V2=== */
 }
