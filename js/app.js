@@ -5635,7 +5635,9 @@ const dirById = id => DIRS.find(d => d.id === id);
 const dirBinder = d => AUTH.find(a => a.id === d.id);
 const DIRNEED = 5;
 const dirUnlocked = d => { const a = dirBinder(d); return !!a && temaGot(a) >= DIRNEED; };
-const specialPacks = () => DIRS.filter(d => dirUnlocked(d) && !RG.opened.has(d.id));
+// le bustine dei registi non stanno più nell'edicola: si aprono dal raccoglitore dell'autore
+const specialPacks = () => [];
+const dirPacksLeft = () => DIRS.filter(d => dirUnlocked(d) && !RG.opened.has(d.id));
 const CLAP = `<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 16h40v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M3 7.5L41 2l1.6 9.6L4.6 17z" fill="currentColor"/><path d="M10 6.5l5 8M18 5.4l5 8M26 4.2l5 8M34 3l5 8" stroke="#1c1712" stroke-width="2.6"/><path d="M8 24h32M8 30h22" stroke="#1c1712" stroke-width="1.6" opacity=".55"/></svg>`;
 const CLAP2 = `<svg viewBox="0 -8 60 58" overflow="visible" aria-hidden="true"><defs><linearGradient id="cgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#e2b23a"/><stop offset="1" stop-color="#9a6a12"/></linearGradient></defs><g transform="rotate(-14 8 18)"><rect x="5" y="9" width="50" height="9" rx="1.5" fill="#111"/><path d="M11 9h6l-4 9H7zM23 9h6l-4 9h-6zM35 9h6l-4 9h-6zM47 9h6l-4 9h-6z" fill="#f4efe4"/><rect x="5" y="9" width="50" height="9" rx="1.5" fill="none" stroke="url(#cgG)" stroke-width="1.2"/></g><rect x="5" y="20" width="50" height="9" rx="1" fill="#111"/><path d="M11 20h6l-4 9H7zM23 20h6l-4 9h-6zM35 20h6l-4 9h-6zM47 20h6l-4 9h-6z" fill="#f4efe4"/><rect x="5" y="29" width="50" height="19" rx="1.5" fill="#141414"/><rect x="5" y="20" width="50" height="28" rx="1.5" fill="none" stroke="url(#cgG)" stroke-width="1.4"/><path d="M9 34h42M9 40h42M30 34v12" stroke="url(#cgG)" stroke-width=".9" opacity=".85"/><path d="M11 37.4h7M33 37.4h9M11 43.4h10M33 43.4h6" stroke="#f4efe4" stroke-width="1.4" stroke-linecap="round" opacity=".75"/><circle cx="8" cy="19" r="2.6" fill="url(#cgG)" stroke="#111" stroke-width=".8"/></svg>`;
 const rgCard = d => `<div class="rgcard"><div class="rgph"><img src="${d.img}" alt="Ritratto di ${esc(d.t)}" loading="lazy" onerror="this.parentNode.classList.add('nofoto');this.remove()"></div><div class="rgplate" style="--nl:${d.t.length}"><b>${esc(d.t)}</b><span>${d.b}</span></div><svg class="rgstar" viewBox="0 0 100 96" aria-hidden="true"><path d="M50 3l13.6 29.6 32.4 3.8-24 22.2 6.4 32L50 74.6 21.6 90.6l6.4-32L4 36.4l32.4-3.8z" fill="url(#rgP)" stroke="url(#rgB)" stroke-width="5" stroke-linejoin="round"/><path d="M36 30l4-9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg><i class="rgshine"></i></div>`;
@@ -5650,7 +5652,7 @@ const rgHand = () => DIRS.filter(d => RG.found.has(d.id) && !RG.placed.has(d.id)
 function renderReg(){
   const h = rgHand(), np = DIRS.filter(d => RG.placed.has(d.id)).length;
   $("regPage").innerHTML = `<section class="page rpage"><div class="hd"><h2>Registi</h2><span class="yrs">in ordine di primo film · ${np} / ${DIRS.length}</span></div>
-    <p class="rgintro">Sistema almeno ${DIRNEED} film nel raccoglitore di un regista per sbloccare la sua bustina speciale nell'edicola.</p>
+    <p class="rgintro">Sistema almeno ${DIRNEED} film nel raccoglitore di un regista: la sua bustina speciale si apre lì.</p>
     <div class="grid rggrid">${DIRS.map(d => `<div class="slot rgslot" id="rg-${d.id}">${RG.placed.has(d.id) ? `<button class="rgbtn" type="button" data-dir="${d.id}" aria-label="${esc(d.t)}">${rgCard(d)}</button>${rgCap(d)}` : `<div class="empty rgemp" data-dir="${d.id}"><div class="pic"><b>R${d.r}</b></div></div><div class="cap"><span></span><span>${d.f}</span></div>`}</div>`).join("")}</div></section>`;
   rgTrayUpdate();
 }
@@ -5719,7 +5721,7 @@ rgInfoEl.addEventListener("click", e => {
 async function rgUnlockNote(d){
   if (!RM()) await wait2(450);
   const o = document.createElement("div"); o.className = "rgnote";
-  o.innerHTML = `<div class="rgnbox"><div class="rgnbag">${dbagHTML()}${[0,1,2,3,4,5].map(k => `<i class="rgsp" style="--x:${[8,88,20,76,46,62][k]}%;--d:${k*.45}s"></i>`).join("")}</div><p class="rgnk">Bustina speciale sbloccata</p><h4>${esc(d.t)}</h4><p>Hai sistemato ${DIRNEED} film del regista. Torna alla home e aprila dall'edicola.</p></div>`;
+  o.innerHTML = `<div class="rgnbox"><div class="rgnbag">${dbagHTML()}${[0,1,2,3,4,5].map(k => `<i class="rgsp" style="--x:${[8,88,20,76,46,62][k]}%;--d:${k*.45}s"></i>`).join("")}</div><p class="rgnk">Bustina speciale sbloccata</p><h4>${esc(d.t)}</h4><p>Hai sistemato ${DIRNEED} film del regista. Tocca per aprire la sua bustina.</p></div>`;
   document.body.appendChild(o);
   const bx = o.querySelector(".rgnbox"), bag = o.querySelector(".dbag"), parts = [...bx.querySelectorAll(".rgnk, h4, p")];
   if (!RM()) {
@@ -5733,9 +5735,11 @@ async function rgUnlockNote(d){
     o.remove(); r(); }));
 }
 async function checkDirUnlock(a){
-  const d = a.aut && dirById(a.id); if (!d || RG.noted.has(d.id) || RG.opened.has(d.id) || RG.found.has(d.id) || !dirUnlocked(d)) { if (d && dirUnlocked(d) && !RG.noted.has(d.id)) { RG.noted.add(d.id); saveRG(); } return; }
-  RG.noted.add(d.id); saveRG(); try { renderShelf(); } catch(e) {}
-  await rgUnlockNote(d);
+  const d = a.aut && dirById(a.id); if (!d || RG.opened.has(d.id) || RG.found.has(d.id) || !dirUnlocked(d)) return;
+  if (checkDirUnlock.busy) return; checkDirUnlock.busy = true;
+  try { RG.noted.add(d.id); saveRG();
+    // l'avviso propone subito la bustina: toccandolo si apre qui, nel raccoglitore
+    await rgUnlockNote(d); await openDirPack(d, true); } finally { checkDirUnlock.busy = false; }
 }
 // più bustine speciali aperte insieme, come le bustine normali
 async function openDirPacks(list){
@@ -5805,7 +5809,7 @@ async function openDirPacks(list){
   renderShelf(); stats(); try { temiBadge(); if (VIEW === "temi") renderTemi(); } catch(e) {} if (AMODE === "reg") renderReg();
 }
 // apertura della bustina speciale
-async function openDirPack(d){
+async function openDirPack(d, here){
   const o = document.createElement("div"); o.className = "dpo";
   o.innerHTML = `<div class="dpst"><div class="dpcard"><div class="dpflip"><div class="dpback">${CLAP}</div><div class="dpfront">${rgCard(d)}</div></div></div><div class="dptop">${dbagHTML()}</div><div class="dpbody">${dbagHTML()}</div></div><p class="dptxt">Tocca la bustina per aprirla</p>`;
   document.body.appendChild(o); requestAnimationFrame(() => o.classList.add("on"));
@@ -5825,7 +5829,7 @@ async function openDirPack(d){
     await flip.animate([{transform:"rotateY(0)"},{transform:"rotateY(180deg)"}], {duration:800, easing:"cubic-bezier(.45,.05,.25,1)", fill:"forwards"}).finished;
     o.classList.add("rev");
   } else { top.remove(); body.remove(); flip.style.transform = "rotateY(180deg)"; o.classList.add("rev"); }
-  txt.innerHTML = `<b>${esc(d.t)}</b><br>Incollala nella pagina Registi dell'album, casella R${d.r}`;
+  txt.innerHTML = here ? `<b>${esc(d.t)}</b><br>Incollala nella casella del regista, in cima al raccoglitore` : `<b>${esc(d.t)}</b><br>Incollala nella pagina Registi dell'album, casella R${d.r}`;
   await tap(); o.classList.remove("on"); await wait2(250); o.remove();
   renderShelf(); stats(); try { temiBadge(); if (VIEW === "temi") renderTemi(); } catch(e) {} if (AMODE === "reg") renderReg();
 }
@@ -6532,6 +6536,10 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 
 // chiudendo un raccoglitore si torna esattamente dove eri quando l'hai aperto
 $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) window.V2SCR = scrollY; }, true);
+
+// aprendo il raccoglitore di un autore con la bustina già sbloccata, la propone subito
+{ const _ot = openTema; openTema = async function(id, img){ await _ot(id, img); const a = ALLB.find(x => x.id === id);
+  if (a && a.aut && TEMA === id) { const d = dirById(a.id); if (d && dirUnlocked(d) && !RG.opened.has(d.id) && !RG.found.has(d.id)) { await new Promise(r => setTimeout(r, 400)); await checkDirUnlock(a); } } }; }
 
 /* ===/V2=== */
 }
