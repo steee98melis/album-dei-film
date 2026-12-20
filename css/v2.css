@@ -695,3 +695,9 @@ body.v2 .tgrid .tsecp{grid-column:1/-1;margin:8px 0 6px;color:var(--muted);font:
 /* copertina provvisoria di Godzilla, finché non arriva l'immagine */
 .tgod{background:radial-gradient(120% 80% at 50% 110%,#3a6a8a 0,#14243a 45%,#070b12 80%);color:#fff}
 .tbond{background:radial-gradient(circle at 50% 45%,#f4f1ea 0 7%,#111 7.6% 12%,transparent 12.5%),radial-gradient(130% 90% at 50% 120%,#3a3a3a 0,#121212 55%,#050505 85%);color:#fff}
+/* spilla del raccoglitore nella testata in alto, a destra del logo */
+.v2tpin{position:absolute;right:18px;top:50%;transform:translateY(calc(-50% - 6px));width:44px;height:44px;display:block}
+.v2tpin[hidden]{display:none}
+body.v2 .v2tpin .tpin{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;top:0!important;right:0!important}
+body.v2 #tSet .thd.v2pinout .tpin~div h3,body.v2 #tSet .thd.v2pinout .tpin~div p,body.v2 #tSet .thd.v2pinout div h3,body.v2 #tSet .thd.v2pinout div p{padding-right:0}
+:root[data-theme="dark"] .v2tpin .tpin.lock svg{filter:brightness(0) invert(1);opacity:.28}
