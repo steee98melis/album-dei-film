@@ -6487,7 +6487,10 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
   v2pane.addEventListener("click", e => { const t = e.target.closest("[data-tool]"); if (t) { closeMenu(); $(t.dataset.tool).click(); } }); }
 
 // parte alta sempre ferma: in home logo, registi, profilo ed edicola; nelle altre pagine il logo
-{ const mk = (host, els, cls) => { const f = document.createElement("div"); f.className = "v2fix " + (cls || ""); host.prepend(f); els.filter(Boolean).forEach(e => f.appendChild(e)); return f; };
+{ const mk = (host, els, cls) => { const f = document.createElement("div"); f.className = "v2fix " + (cls || ""); host.prepend(f); els.filter(Boolean).forEach(e => f.appendChild(e));
+    const sp = document.createElement("div"); sp.className = "v2fixsp"; f.after(sp); document.body.appendChild(f);
+    const fit = () => { const on = host.getClientRects().length > 0 && !host.closest("[hidden]"); f.hidden = !on; if (on) sp.style.height = (f.offsetHeight + (parseFloat(getComputedStyle(f).marginBottom) || 0)) + "px"; };
+    const ro = new ResizeObserver(fit); ro.observe(f); ro.observe(host); new MutationObserver(fit).observe(host, {attributes:true, attributeFilter:["hidden"]}); fit(); return f; };
   mk($("vHome"), [$("v2top"), $("v2sub"), $("v2hd"), $("shelf")], "hm");
   mk($("vTemi"), [$("vTemi").querySelector(":scope>.v2sub"), $("tTot")], "tm");
   document.querySelectorAll(".view").forEach(v => { if (v.id === "vTemi") return; const l = v.querySelector(":scope>.v2sub"); if (l) mk(v, [l]); });
@@ -6495,6 +6498,10 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 
 // dalla barra si esce anche dai collegamenti
 ["nTemi","nHome","nMenu"].forEach(id => $(id).addEventListener("click", () => { if (!rpanel.hidden) closeRarity(); }, true));
+
+// cassetto: logo e scheda fermi in alto, scorrono solo le carte
+{ const sh = drw.querySelector(".sheet"), lg = sh && sh.querySelector(":scope>.v2sub"), cd = sh && sh.querySelector(":scope>.v2card");
+  if (sh && lg) { const f = document.createElement("div"); f.className = "v2dfix"; sh.prepend(f); f.appendChild(lg); if (cd) f.appendChild(cd); } }
 
 /* ===/V2=== */
 }

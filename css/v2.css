@@ -315,7 +315,11 @@ body.v2 .trow .chev{display:none!important}
 html{min-height:100%}
 body.v2 .wrap{min-height:100vh;min-height:100lvh;box-sizing:border-box}
 /* parte alta ferma */
-body.v2 .v2fix{position:sticky;top:0;z-index:12;background:var(--bg);margin:calc(-1 * max(env(safe-area-inset-top,0px),14px)) -18px 0;padding:max(env(safe-area-inset-top,0px),14px) 18px 0}
+body.v2 .v2fix{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;z-index:12;background:var(--bg);margin:0;padding:max(env(safe-area-inset-top,0px),14px) 18px 0}
+body.v2 .v2fixsp{margin-top:calc(-1 * max(env(safe-area-inset-top,0px),14px))}
+html,body{overscroll-behavior-y:none}
+body.v2 .drw .sheet{overscroll-behavior:contain;padding-top:0}
+body.v2 .v2dfix{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(env(safe-area-inset-top,0px),14px) 0 12px;margin-bottom:6px}
 body.v2 .v2fix .v2sub{margin-top:0}
 body.v2.hm-tiles .v2fix.hm{border-bottom:1px solid var(--line);margin-bottom:16px}
 body.v2 .v2fix.hm .shelf{margin:16px 0 14px}
@@ -343,3 +347,4 @@ body.v2 .pk .hint.v2row .rtag{margin-top:10px}
 body.v2 .pkskip{left:auto;right:20px;transform:none;background:var(--acc);color:var(--acct);border:0;display:flex;align-items:center;gap:7px;font:700 15px 'Instrument Sans';padding:10px 16px;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.v2 .pkskip:hover{transform:translateY(-1px)}
 body.v2 .pkskip svg{width:17px;height:12px}
+body.v2 .v2fix[hidden]{display:none!important}
