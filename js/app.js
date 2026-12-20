@@ -6877,6 +6877,21 @@ function v2rgCount(){ let n = 0; try { n = rgHand().length; } catch(e) {}
 new MutationObserver(v2rgCount).observe($("rgBadge"), {attributes:true, childList:true, characterData:true, subtree:true});
 v2rgCount();
 
+// barra di scorrimento disegnata dall'app: sta tra la testata fissa e la mano (o la barra in basso), mai sopra
+{ const sb = document.createElement("div"); sb.className = "v2sbar"; sb.innerHTML = "<i></i>"; document.body.appendChild(sb);
+  const th = sb.firstElementChild; let hideT = 0;
+  const vis = el => el && !el.hidden && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden" && el.getClientRects().length;
+  const draw = show => {
+    const de = document.documentElement, H = innerHeight, S = de.scrollHeight, max = S - H;
+    if (max < 4) { sb.classList.remove("on"); return; }
+    const fx = document.querySelector(".v2fix"), top = vis(fx) ? Math.max(0, fx.getBoundingClientRect().bottom) + 6 : 10;
+    let bot = H; for (const el of [document.querySelector(".nav"), $("tray"), document.querySelector(".rgtray")]) if (vis(el)) bot = Math.min(bot, el.getBoundingClientRect().top);
+    bot -= 6; const tr = bot - top; if (tr < 40) { sb.classList.remove("on"); return; }
+    const h = Math.max(32, tr * H / S), y = top + (tr - h) * Math.min(1, Math.max(0, scrollY / max));
+    th.style.height = h + "px"; th.style.transform = `translateY(${y}px)`;
+    if (show) { sb.classList.add("on"); clearTimeout(hideT); hideT = setTimeout(() => sb.classList.remove("on"), 900); } };
+  addEventListener("scroll", () => draw(true), {passive:true}); addEventListener("resize", () => draw(false)); }
+
 /* ===/V2=== */
 }
 
