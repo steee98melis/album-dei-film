@@ -313,7 +313,7 @@ body.v2 .sbox h3{clear:right;margin-right:0}
 body.v2 .trow .chev{display:none!important}
 /* pagina sempre alta almeno quanto lo schermo: la barra in basso non sale */
 html{min-height:100%}
-body.v2 .wrap{min-height:100vh;min-height:100lvh;box-sizing:border-box}
+body.v2 .wrap{min-height:100vh;min-height:100svh;box-sizing:border-box}
 /* parte alta ferma */
 body.v2 .v2fix{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;z-index:12;background:var(--bg);margin:0;padding:calc(max(env(safe-area-inset-top,0px),14px) + 22px) 18px 0}
 body.v2 .v2fixsp{margin-top:calc(-1 * max(env(safe-area-inset-top,0px),14px))}
@@ -374,3 +374,16 @@ body.v2 .dec .cnt.v2glow{animation:v2glow 1.4s ease-in-out 2}
   .v2rot p{margin:0;font:400 20px 'Spectral',Georgia,serif}
   body.v2{overflow:hidden}
 }
+
+/* numerino giallo: fuori dall'angolo in alto a destra, come le notifiche delle app */
+body.v2 .trow{overflow:visible!important}
+body.v2 .trow::before{border-radius:var(--rad) 0 0 var(--rad)}
+body.v2 .trow .rnew,body.v2 .trow .rdir{position:absolute!important;top:-9px!important;right:-7px!important;left:auto!important;margin:0!important;z-index:4;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:flex;align-items:center;justify-content:center;font:700 12px/1 'Instrument Sans';box-shadow:0 2px 6px rgba(0,0,0,.3)!important;border:2px solid var(--bg)}
+body.v2 .trow .rdir{right:22px!important}
+body.v2 .trow .rnew[hidden],body.v2 .trow .rdir[hidden],body.v2 .tcov .tnew[hidden],body.v2 .tcov .tdir[hidden]{display:none!important}
+body.v2 .tcov{overflow:visible!important}
+body.v2 .tcov .timg,body.v2 .tcov::after{border-radius:var(--rad)}
+body.v2 .tgrp .tcov::before{border-radius:var(--rad) 0 0 var(--rad)}
+body.v2 .tcov .tnew,body.v2 .tcov .tdir{top:-8px!important;right:-7px!important;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:flex;align-items:center;justify-content:center;font:700 12px/1 'Instrument Sans';border:2px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.3)!important}
+body.v2 .tcov .tdir{right:20px!important}
+body.v2 .tcov .timg{overflow:visible!important}
