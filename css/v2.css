@@ -522,3 +522,44 @@ body.v2 .tray.tmode .tcard b{bottom:-10px;height:22px;min-width:34px;padding:0 8
 .pfpc .lkmini{width:100%;margin:0}
 .pfpc.on .lkmini{outline:2px solid var(--acc);outline-offset:2px}
 .pfyr small{margin-left:2px}
+
+/* ---------- profilo, seconda versione ---------- */
+.pfhd{flex-direction:column;align-items:center;text-align:center;gap:0;margin-top:8px}
+.pfav{width:112px;height:112px;overflow:visible;background:var(--surface)}
+.pfav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pfname{text-align:center;margin-top:14px;font-size:28px}
+.pfst{margin-top:4px}
+.pfyr{margin-top:12px;padding:6px 6px 6px 10px;gap:8px;flex-wrap:nowrap}
+.pfyn{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:30px;height:28px;padding:0 9px;border-radius:99px;border:1.5px solid var(--c);color:var(--ink);font:700 12px 'Instrument Sans';background:var(--bg)}
+.pfyn svg{width:8px;height:11px;color:var(--c)}
+.pffav,.pfmbox{position:relative}
+.pffav .pfed,.pfmbox .pfed{position:absolute;top:12px;right:12px;z-index:2;background:var(--bg)}
+.pffc{width:96px}
+.pffc .lkmini{width:100%;margin:0}
+.pft{padding-right:34px}
+.pfmbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 44px 14px 14px}
+:root[data-theme="dark"] .pfmbox{border-radius:6px}
+.pfback{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);padding:0;margin:0 0 12px}
+.pfback svg{width:18px;height:18px}
+.pfsub{color:var(--muted);font-size:13.5px;margin:4px 0 14px;text-align:center}
+.pfmg{grid-template-columns:repeat(3,1fr)!important;gap:18px 8px!important}
+.pfmc{position:relative;border:0;background:none;padding:6px 0;text-align:center;cursor:pointer;border-radius:14px}
+.pfmc .c{display:block;width:70px;height:70px;margin:0 auto 8px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.pfmc .c svg{width:100%;height:100%;display:block;overflow:visible}
+.pfmc.lock{cursor:default}.pfmc.lock .c{filter:brightness(0) opacity(.22)}:root[data-theme="dark"] .pfmc.lock .c{filter:brightness(0) invert(1) opacity(.13)}
+.pfmc b{display:block;color:var(--ink);font:600 12px 'Instrument Sans'}
+.pfmc em{display:block;font:400 11px 'Instrument Sans';font-style:normal;color:var(--muted);margin-top:2px}
+.pfmc.on{background:var(--surface);box-shadow:0 0 0 2px var(--acc) inset}
+.pfmc>i{position:absolute;top:2px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--acct);font:700 12px/22px 'Instrument Sans';font-style:normal}
+.pfmiss{display:block;margin:22px auto 0;border:1px solid var(--line);background:none;color:var(--ink);font:600 13px 'Instrument Sans';padding:8px 16px;border-radius:99px;cursor:pointer}
+.pfcrop{position:fixed;inset:0;z-index:120;background:var(--bg);padding:calc(max(env(safe-area-inset-top,0px),14px) + 10px) 22px 30px;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+.pfcw{display:grid;place-items:center;margin:20px 0 6px}
+.pfcc{position:relative;width:min(78vw,320px);aspect-ratio:1;border-radius:50%;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 0 0 4px var(--surface),0 0 0 5px var(--line),0 10px 30px var(--sh);background:#000}
+.pfcc img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.pfzoom{width:100%;max-width:320px;margin:6px auto 0;accent-color:var(--acc)}
+.pfcrop .pfgo{max-width:320px;margin:22px auto 0}
+.v2sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px 'Instrument Sans';padding:12px 14px;border-radius:14px;cursor:pointer;text-align:left}
+.v2sw i{position:relative;flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);transition:background .2s}
+.v2sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,.7,.3,1)}
+.v2sw[aria-checked="true"] i{background:var(--acc)}.v2sw[aria-checked="true"] i::after{transform:translateX(18px)}
+.pfhd{margin-top:18px}
