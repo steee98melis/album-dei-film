@@ -628,3 +628,7 @@ body.v2 .rphead.v2lk::before{inset:0!important;width:auto!important;height:auto!
 .v2card,body.v2 #tSet .thd{--stw:9px}body.v2 .dec{--stw:8px}.pftile{--stw:5px}.pfthd,body.v2 .rphead.v2lk{--stw:7px}
 :root[data-theme="dark"] :is(.v2card,body.v2 .dec,body.v2 .trow,body.v2 .tgrp .tcov,body.v2 #tSet .thd){--stw:4px}
 body.v2 .tcov .timg::before{content:none!important}
+/* incollo omogeneo: niente anello che salta, la casella resta nascosta finché la carta non è atterrata */
+body.v2 .slot.stick::after{content:none}
+/* mentre si incolla, anche l'ultima fila può salire sopra alla mano */
+body.v2.placing .wrap{padding-bottom:calc(var(--trh,190px) + 90px)!important}
