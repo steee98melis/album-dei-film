@@ -571,3 +571,21 @@ body.v2 .v2mg .v2mb{justify-content:center;gap:10px;padding:14px 10px;font-size:
 body.v2 .v2mg .v2mb svg{width:24px;height:24px}
 body.v2 .v2mg .v2mb .v2dot{left:auto;right:10px;top:10px}
 body.v2 .v2mb.wide{padding:14px 18px}
+
+/* avvisi (collegamenti e primi film) nel nuovo stile, chiaro e scuro */
+body.v2 .lnbox,body.v2 .rgnbox{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -18px rgba(0,0,0,.45);padding:24px 20px 20px}
+:root[data-theme="dark"] body.v2 .lnbox,:root[data-theme="dark"] body.v2 .rgnbox{background:#161616;border-color:#2c2a26;border-radius:10px;box-shadow:0 0 0 1px rgba(201,162,74,.18),0 30px 60px -18px rgba(0,0,0,.8)}
+body.v2 .lnnew{background:var(--acc);color:var(--acct);box-shadow:none;font-size:.62rem;padding:5px 11px 4px}
+body.v2 .lnhead,body.v2 .rgnk{color:var(--acc);font-weight:700;letter-spacing:.16em}
+body.v2 .lnbox h4{font:600 italic 1.3rem/1.2 'Fraunces',Georgia,serif;color:var(--ink);margin:16px 0 18px}
+body.v2 .rgnbox h4{color:var(--ink)}
+body.v2 .rgnbox p{color:var(--muted);opacity:1}
+body.v2 .lnm{gap:14px}
+body.v2 .lns{display:flex;align-items:center;justify-content:center;width:52px;min-width:52px;flex:none;color:var(--acc)}
+body.v2 .lnico{margin:0 auto}
+body.v2 .lnico svg{filter:none}
+body.v2 .lnm .lkmini{box-shadow:0 8px 18px -6px rgba(0,0,0,.4)}
+body.v2 .lnb{gap:10px}
+body.v2 .lnb button{padding:12px 20px;font-weight:700}
+body.v2 .lnread{background:var(--acc);color:var(--acct)}
+body.v2 .lnlater{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
