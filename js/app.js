@@ -6860,6 +6860,23 @@ function v2lkHead(){ const box = rpanel.querySelector(".rpbox"), hd = box && box
     mo.observe(document.body, {childList:true});
     try { await _gi.call(this, f, ti, slot); } finally { mo.disconnect(); } }; }
 
+// pagina dei registi: tasto info accanto al logo (spiega la pagina) e conteggio delle carte autore da incollare
+$("v2sub").insertAdjacentHTML("beforeend", `<button type="button" class="v2info" id="v2info" aria-label="Come funziona"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.2" r="1.4" fill="currentColor"/><path d="M12 10.8v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`);
+$("v2info").addEventListener("click", async () => {
+  const o = document.createElement("div"); o.className = "lknote v2inf";
+  o.innerHTML = `<div class="lnbox"><span class="lnnew">Come funziona</span><h4>La Walk of Fame dei registi</h4><p class="v2fnp">Sistema almeno ${DIRNEED} film nel raccoglitore di un regista: la sua bustina speciale si apre lì. La carta autore che trovi va incollata qui, sulla sua stella.</p><div class="lnb"><button type="button" class="lnread" data-a="ok">Ho capito</button></div></div>`;
+  document.body.appendChild(o); const bx = o.firstElementChild; requestAnimationFrame(() => o.classList.add("on"));
+  if (!RM()) anim(bx, [{transform:"scale(.2)", opacity:0},{transform:"scale(1.04)", opacity:1, offset:.7},{transform:"scale(1)", opacity:1}], 460, "cubic-bezier(.2,.9,.3,1)");
+  o.addEventListener("click", async e => { if (!e.target.closest("[data-a]") && e.target !== o) return; o.classList.remove("on");
+    if (!RM()) await anim(bx, [{transform:"scale(1)", opacity:1},{transform:"scale(.2)", opacity:0}], 300, "cubic-bezier(.5,0,.75,0)"); o.remove(); }); });
+function v2rgCount(){ let n = 0; try { n = rgHand().length; } catch(e) {}
+  const b = $("bRegisti"); let e = b.querySelector(".v2rgn"); if (!e) { b.insertAdjacentHTML("beforeend", `<em class="v2rgn" hidden></em>`); e = b.querySelector(".v2rgn"); }
+  e.hidden = !n; e.textContent = n || "";
+  const c = document.querySelector("#v2hd .v2card"); if (c && HM === "reg") { let h = c.querySelector(".v2rgn"); if (!h) { c.insertAdjacentHTML("beforeend", `<em class="v2rgn" hidden></em>`); h = c.querySelector(".v2rgn"); } h.hidden = !n; h.textContent = n || ""; } }
+{ const _vb = v2banner; v2banner = function(){ _vb(); v2rgCount(); }; }
+new MutationObserver(v2rgCount).observe($("rgBadge"), {attributes:true, childList:true, characterData:true, subtree:true});
+v2rgCount();
+
 /* ===/V2=== */
 }
 
