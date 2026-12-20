@@ -6276,7 +6276,6 @@ function v2decorate(){
 { const _rs = renderSpine; renderSpine = function(){ _rs(); v2decorate(); if (HM !== "tiles") v2banner(); }; }
 $("spine").addEventListener("click", e => { const b = e.target.closest(".dec"); if (!b) return; e.stopImmediatePropagation(); showHome("dec", +b.dataset.d); }, true);
 $("bRegisti").addEventListener("click", () => showHome("reg"));
-$("bProfilo").addEventListener("click", () => v2toast("Il profilo arriva presto"));
 $("nHome").addEventListener("click", () => { if (VIEW === "home") showHome("tiles"); });
 { const _go = go; go = function(v){ _go(v); if (v === "home") showHome("tiles"); document.body.dataset.view = v; }; }
 
@@ -6387,6 +6386,11 @@ function v2found(list, placedNow){
     <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
     <button type="button" class="v2go" aria-label="Metti le carte nell'album">${$("nTemi").querySelector("svg") ? $("nTemi").querySelector("svg").outerHTML : ""}</button>`;
   o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
+  // la carta preferita trovata: segnata nella griglia e annunciata con un avviso tutto suo
+  { const fh = window.V2FAVHIT && window.V2FAVHIT(list); if (fh) { const i = list.indexOf(fh), cc = o.querySelectorAll(".v2fc")[i]; if (cc) cc.classList.add("v2fav");
+    const bn = document.createElement("div"); bn.className = "v2favb"; bn.innerHTML = `<div class="bx"><div class="rays"></div><div class="card${rc(fh)}">${pic(fh, true)}</div><div class="k">La tua carta preferita</div><div class="n">${esc(fh.t)}</div><p>L'hai appena trovata in una bustina: ora ha il suo posto nel profilo.</p></div>`; o.appendChild(bn);
+    const bx = bn.firstElementChild; if (!RM()) { anim(bn, [{opacity:0},{opacity:1}], 300, "ease-out", 500); anim(bx, [{transform:"scale(.2)", opacity:0},{transform:"scale(1.05)", opacity:1, offset:.7},{transform:"scale(1)", opacity:1}], 620, "cubic-bezier(.2,.9,.3,1)", 500); }
+    bn.addEventListener("click", async () => { if (!RM()) { anim(bn, [{opacity:1},{opacity:0}], 340, "ease-in"); await anim(bx, [{transform:"scale(1)", opacity:1},{transform:"scale(.2)", opacity:0}], 340, "cubic-bezier(.5,0,.75,0)"); } bn.remove(); }); } }
   if (!RM()) o.querySelectorAll(".v2fc").forEach((c, i) => anim(c, [{opacity:0, transform:"translateY(14px) scale(.9)"},{opacity:1, transform:"none"}], 380, "cubic-bezier(.2,1.2,.3,1)", 80 + i*40));
   o.querySelector(".v2go").onclick = async e => { const bt = e.currentTarget; if (bt.disabled) return; bt.disabled = true; FAST = false;
     const br = bt.getBoundingClientRect(), bx = br.left + br.width/2, by = br.top + br.height/2;
@@ -6517,6 +6521,141 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 // opzioni: anche esporta, importa e azzera
 { const _o = v2opt; v2opt = function(){ _o(); v2pane.insertAdjacentHTML("beforeend", `<p class="v2lbl" style="margin-top:20px">I tuoi progressi</p><div class="v2tools"><button type="button" data-tool="bExport">Esporta</button><button type="button" data-tool="bImport">Importa</button><button type="button" data-tool="bUndo">Rimetti l'ultima bustina</button><button type="button" data-tool="bReset">Azzera la collezione</button></div>`); };
   v2pane.addEventListener("click", e => { const t = e.target.closest("[data-tool]"); if (t) { closeMenu(); $(t.dataset.tool).click(); } }); }
+
+
+// ---------- profilo: foto, nome, anni, carta preferita, medaglie, raccoglitori personali ----------
+const PFK = "albumfilm.profilo";
+const PF = (() => { try { return Object.assign({name:"", photo:"", fav:"", myb:[]}, JSON.parse(localStorage.getItem(PFK) || "{}")); } catch(e) { return {name:"", photo:"", fav:"", myb:[]}; } })();
+const pfSave = () => { try { localStorage.setItem(PFK, JSON.stringify(PF)); } catch(e) { v2toast("Spazio pieno: la foto è troppo grande"); } };
+const PFCOL = ["#5d7fa8","#7a2f3a","#a8823a","#3f8f5a","#7b5ea8","#8c877d"];
+const pfOwned = id => { const f = byId(id); return !!f && (placed(f) || seen.has(f.id)); };
+let PV = "main";
+const vP = document.createElement("section"); vP.className = "view"; vP.id = "vProfilo"; vP.hidden = true; vP.setAttribute("aria-label", "Profilo");
+vP.innerHTML = `<div class="v2sub">${$("v2sub").innerHTML}</div><div id="pfBody"></div>`;
+$("vSearch").after(vP); VIEWS.profilo = "vProfilo";
+const pfFile = document.createElement("input"); pfFile.type = "file"; pfFile.accept = "image/*"; pfFile.hidden = true; document.body.appendChild(pfFile);
+const pfAvatar = () => { const b = $("bProfilo"); if (!b) return; b.style.backgroundImage = PF.photo ? `url(${PF.photo})` : ""; b.style.backgroundSize = "cover"; b.style.backgroundPosition = "center"; b.classList.toggle("pfhas", !!PF.photo); };
+pfAvatar();
+const pfYears = () => { const cnt = {}; FILMS.forEach(f => { if (f.n && placed(f)) cnt[f.dec] = (cnt[f.dec] || 0) + 1; }); let best = null; Object.entries(cnt).forEach(([d, n]) => { if (!best || n > best[1]) best = [+d, n]; }); return best; };
+const pfCardHTML = (f, cls = "") => `<div class="card${rc(f)} ${cls}" data-id="${esc(f.id)}">${pic(f)}</div>`;
+const pfEmptyHTML = f => `<div class="pfslot"><b>${pad(f.n)}</b><span>${esc(f.t)}</span><em>${f.y}</em></div>`;
+function pfMain(){
+  const yr = pfYears(), got = FILMS.filter(f => f.n && placed(f)).length, done = ALLB.filter(a => a.items.length && temaGot(a) === a.items.length).length;
+  const fav = PF.fav && byId(PF.fav), favOwn = fav && pfOwned(fav.id);
+  const meds = ALLB.filter(a => PINSVG[a.id]);
+  const mg = meds.filter(a => PINS[a.id] === 1).length;
+  return `<div class="pfhd"><button type="button" class="pfav${PF.photo ? "" : " empty"}" id="pfPhoto" style="${PF.photo ? `background-image:url(${PF.photo})` : ""}" aria-label="Cambia la foto del profilo">${PF.photo ? "" : `<svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12"/><path d="M8 60c2-14 12-20 24-20s22 6 24 20z"/></svg>`}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+    <div class="pfid"><input id="pfName" class="pfname" maxlength="24" placeholder="Il tuo nome" value="${esc(PF.name)}" aria-label="Il tuo nome" enterkeyhint="done"><div class="pfst">${got} ${got === 1 ? "carta" : "carte"} · ${done} ${done === 1 ? "raccoglitore completato" : "raccoglitori completati"}</div>
+    ${yr ? `<div class="pfyr" style="--c:${v2col(yr[0])}"><i></i>Sei un tipo da <b>${NAMES[yr[0]]}</b><small>${yr[1]} ${yr[1] === 1 ? "carta" : "carte"}</small></div>` : ""}</div></div>
+  <h2 class="pfh">La mia carta</h2>
+  ${fav ? `<div class="pffav${favOwn ? "" : " miss"}"><div class="pffc">${favOwn ? pfCardHTML(fav) : pfEmptyHTML(fav)}</div><div class="pft"><div class="k">Il mio film</div><div class="n">${esc(fav.t)}</div><div class="m">${esc(fav.d || "")}${fav.d ? " · " : ""}${fav.y}</div>${favOwn ? "" : `<div class="m2">Non l'hai ancora trovata: quando esce da una bustina avrà un posto d'onore.</div>`}<button type="button" class="pfbtn" data-pf="fav">Cambia</button></div></div>`
+    : `<button type="button" class="pffe" data-pf="fav"><b>Il film che ti rappresenta</b>Tocca qui e scegli un solo film, anche uno che non hai ancora.</button>`}
+  <h2 class="pfh">Medaglie <small>${mg} / ${meds.length}</small></h2>
+  <div class="pfmed">${meds.map(a => { const ok = PINS[a.id] === 1, g = temaGot(a), N = a.items.length; return `<div class="pfm${ok ? "" : " lock"}"><div class="c">${PINSVG[a.id]}</div><b>${esc(a.t.replace(" Animation", "").replace(" Cinematic Universe", ""))}</b>${ok ? "completato" : `${g} / ${N}`}</div>`; }).join("")}</div>
+  <h2 class="pfh">I miei raccoglitori <small>${PF.myb.length || ""}</small></h2>
+  <div class="pfgrid">${PF.myb.map(b => { const c = b.cards.map(byId).filter(Boolean)[0]; return `<button type="button" class="pftile" data-b="${esc(b.id)}" style="--c:${b.c}"><span class="im" style="${c ? `background-image:url('${esc(c.img)}')` : ""}"></span><span class="nm">${esc(b.t)}</span><span class="cn">${b.cards.length} ${b.cards.length === 1 ? "carta" : "carte"}</span></button>`; }).join("")}<button type="button" class="pftile new" data-pf="new"><span>+</span>Nuovo</button></div>`;
+}
+function pfBinder(b){
+  const cards = b.cards.map(byId).filter(Boolean);
+  return `<button type="button" class="pfback" data-pf="back">‹ Profilo</button>
+  <div class="pfthd" style="--c:${b.c}"><h3>${esc(b.t)}</h3>${b.s ? `<p>${esc(b.s)}</p>` : ""}<button type="button" class="pfed" data-pf="edit" aria-label="Modifica il raccoglitore"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><div class="cnt"><b>${cards.length}</b> ${cards.length === 1 ? "carta" : "carte"}</div></div>
+  <div class="pfslots" id="pfSlots">${cards.map((f, i) => `<div class="pfsl" data-id="${esc(f.id)}"><div class="slot">${`<button class="card${rc(f)}" type="button" data-id="${esc(f.id)}" aria-label="${esc(f.t)}: apri la figurina">${pic(f)}</button>`}</div><div class="no"><span>${i + 1}</span><span>${f.y}</span></div></div>`).join("")}<button type="button" class="pfadd" data-pf="pick">+<br>Aggiungi<br>carte</button></div>
+  ${cards.length > 1 ? `<p class="pfhint">Tieni premuta una carta e trascinala per cambiarne l'ordine</p>` : ""}`;
+}
+function pfRender(){ const b = PV.startsWith("b:") && PF.myb.find(x => x.id === PV.slice(2)); if (PV.startsWith("b:") && !b) PV = "main"; $("pfBody").innerHTML = b ? pfBinder(b) : pfMain(); }
+const pfOpen = (v = "main") => { PV = v; pfRender(); if (VIEW !== "profilo") go("profilo"); else scrollTo({top:0}); };
+$("bProfilo").addEventListener("click", e => { e.stopImmediatePropagation(); pfOpen("main"); }, true);
+// foto: ritaglio quadrato al centro, 320 px, salvata sul telefono
+pfFile.addEventListener("change", async () => { const file = pfFile.files && pfFile.files[0]; pfFile.value = ""; if (!file) return;
+  try { const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode();
+    const s = Math.min(img.naturalWidth, img.naturalHeight), cv = document.createElement("canvas"); cv.width = cv.height = 320;
+    cv.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 320, 320); URL.revokeObjectURL(url);
+    PF.photo = cv.toDataURL("image/jpeg", .85); pfSave(); pfAvatar(); pfRender();
+  } catch(e) { v2toast("Non riesco ad aprire questa immagine"); } });
+// fogli dal basso
+function pfSheet(html, onReady){ const o = document.createElement("div"); o.className = "pfveil"; o.innerHTML = `<div class="pfsheet"><div class="grab"></div>${html}</div>`; document.body.appendChild(o);
+  const sh = o.firstElementChild, close = async () => { if (!RM()) { anim(o, [{opacity:1},{opacity:0}], 260, "ease-in"); await anim(sh, [{transform:"none"},{transform:"translateY(100%)"}], 280, "cubic-bezier(.5,0,.75,0)"); } o.remove(); };
+  o.addEventListener("click", e => { if (e.target === o) close(); });
+  if (!RM()) { anim(o, [{opacity:0},{opacity:1}], 240, "ease-out"); anim(sh, [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.85,.25,1)"); }
+  onReady && onReady(sh, close); return close; }
+function pfEdit(b){
+  const isNew = !b; b = b || {id:"m" + Date.now().toString(36), t:"", s:"", c:PFCOL[0], cards:[]}; let col = b.c;
+  pfSheet(`<h3>${isNew ? "Nuovo raccoglitore" : "Modifica raccoglitore"}</h3><label for="pfT">Titolo</label><input id="pfT" class="pfin" maxlength="40" placeholder="Per esempio: Film per la pioggia" value="${esc(b.t)}">
+    <label for="pfS">Didascalia</label><textarea id="pfS" class="pfin ta" maxlength="240" placeholder="Racconta il senso di questo raccoglitore">${esc(b.s)}</textarea>
+    <label>Colore</label><div class="pfcols">${PFCOL.map(c => `<button type="button" style="--c:${c}" data-c="${c}"${c === col ? ' class="on"' : ""} aria-label="Colore"></button>`).join("")}</div>
+    <button type="button" class="pfgo" id="pfOk">${isNew ? "Scegli le carte" : "Salva"}</button>${isNew ? "" : `<button type="button" class="pfgo del" id="pfDel">Elimina raccoglitore</button>`}`, (sh, close) => {
+    sh.querySelector(".pfcols").addEventListener("click", e => { const k = e.target.closest("[data-c]"); if (!k) return; col = k.dataset.c; sh.querySelectorAll(".pfcols button").forEach(x => x.classList.toggle("on", x === k)); });
+    sh.querySelector("#pfOk").onclick = async () => { const t = sh.querySelector("#pfT").value.trim(); if (!t) { sh.querySelector("#pfT").focus(); v2toast("Scrivi un titolo"); return; }
+      b.t = t; b.s = sh.querySelector("#pfS").value.trim(); b.c = col; if (isNew) PF.myb.push(b); pfSave(); await close(); if (isNew) pfPick(b); else { PV = "b:" + b.id; pfRender(); } };
+    const d = sh.querySelector("#pfDel"); if (d) d.onclick = async () => { if (d.dataset.sure) { PF.myb = PF.myb.filter(x => x.id !== b.id); pfSave(); await close(); PV = "main"; pfRender(); } else { d.dataset.sure = 1; d.textContent = "Tocca di nuovo per eliminarlo"; } };
+  });
+}
+// scelta delle carte: solo quelle già trovate, numerate nell'ordine in cui le tocchi
+function pfPick(b){
+  const sel = [...b.cards]; let qv = "";
+  const o = document.createElement("div"); o.className = "pfpick"; document.body.appendChild(o);
+  const all = found().sort((x, y) => x.y - y.y || x.n - y.n);
+  const draw = () => { const qq = norm(qv), list = qq ? all.filter(f => norm([f.t, f.o, f.d, f.y].join(" ")).includes(qq)) : all;
+    o.querySelector(".pfpg").innerHTML = list.length ? list.map(f => { const k = sel.indexOf(f.id) + 1; return `<button type="button" class="pfpc${k ? " on" : ""}" data-id="${esc(f.id)}">${miniHTML(f, true)}${k ? `<i>${k}</i>` : ""}<em>${esc(f.t)}</em></button>`; }).join("") : `<p class="pfnone">Nessuna carta trovata</p>`; o.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; });
+    o.querySelector(".pfcount").textContent = sel.length === 1 ? "1 carta scelta" : sel.length + " carte scelte"; };
+  o.innerHTML = `<div class="pfph"><button type="button" class="pfx" data-a="no">Annulla</button><b>${esc(b.t)}</b><span></span></div><div class="pfsearch"><input class="pfin" placeholder="Cerca tra le tue carte" aria-label="Cerca tra le tue carte"></div><div class="pfpg"></div><div class="pfbar"><b class="pfcount"></b><button type="button" class="pfgo" data-a="ok">Fatto</button></div>`;
+  draw();
+  if (!RM()) anim(o, [{opacity:0, transform:"translateY(30px)"},{opacity:1, transform:"none"}], 360, "cubic-bezier(.2,.85,.25,1)");
+  o.querySelector(".pfsearch input").addEventListener("input", e => { qv = e.target.value; draw(); });
+  o.addEventListener("click", async e => { const c = e.target.closest(".pfpc"); if (c) { const id = c.dataset.id, i = sel.indexOf(id); if (i >= 0) sel.splice(i, 1); else sel.push(id); draw(); return; }
+    const a = e.target.closest("[data-a]"); if (!a) return;
+    if (a.dataset.a === "ok") { b.cards = sel; pfSave(); }
+    if (!RM()) await anim(o, [{opacity:1},{opacity:0, transform:"translateY(30px)"}], 260, "ease-in"); o.remove();
+    if (a.dataset.a === "no" && !b.cards.length && !PF.myb.find(x => x.id === b.id && x.cards.length)) { /* resta vuoto ma esiste */ }
+    pfOpen("b:" + b.id); });
+}
+// carta preferita: un solo film, anche non ancora trovato
+function pfFav(){
+  let qv = ""; const o = document.createElement("div"); o.className = "pfpick"; document.body.appendChild(o);
+  const all = FILMS.filter(f => f.n).sort((x, y) => x.y - y.y || x.n - y.n);
+  const draw = () => { const qq = norm(qv), list = (qq ? all.filter(f => norm([f.t, f.o, f.d, f.y].join(" ")).includes(qq)) : all).slice(0, 240);
+    o.querySelector(".pfpg").innerHTML = list.map(f => `<button type="button" class="pfpc${f.id === PF.fav ? " on" : ""}" data-id="${esc(f.id)}">${pfOwned(f.id) ? `${miniHTML(f, true)}` : `<span class="pfslot sm"><b>${pad(f.n)}</b><span>${esc(f.t)}</span></span>`}${f.id === PF.fav ? "<i>★</i>" : ""}<em>${esc(f.t)}</em></button>`).join(""); o.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; }); };
+  o.innerHTML = `<div class="pfph"><button type="button" class="pfx" data-a="no">Annulla</button><b>La mia carta</b><span></span></div><div class="pfsearch"><input class="pfin" placeholder="Cerca un film" aria-label="Cerca un film"></div><div class="pfpg"></div>`;
+  draw(); if (!RM()) anim(o, [{opacity:0, transform:"translateY(30px)"},{opacity:1, transform:"none"}], 360, "cubic-bezier(.2,.85,.25,1)");
+  o.querySelector(".pfsearch input").addEventListener("input", e => { qv = e.target.value; draw(); });
+  o.addEventListener("click", async e => { const c = e.target.closest(".pfpc"), a = e.target.closest("[data-a]"); if (!c && !a) return;
+    if (c) { PF.fav = c.dataset.id; PF.favSeen = pfOwned(PF.fav); pfSave(); }
+    if (!RM()) await anim(o, [{opacity:1},{opacity:0, transform:"translateY(30px)"}], 260, "ease-in"); o.remove(); pfRender(); });
+}
+vP.addEventListener("click", e => {
+  if (e.target.closest("#pfPhoto")) return pfFile.click();
+  const t = e.target.closest("[data-pf]"), tl = e.target.closest(".pftile[data-b]");
+  if (tl) return pfOpen("b:" + tl.dataset.b);
+  if (!t) return; const k = t.dataset.pf, b = PV.startsWith("b:") && PF.myb.find(x => x.id === PV.slice(2));
+  if (k === "fav") pfFav(); else if (k === "new") pfEdit(null); else if (k === "back") pfOpen("main"); else if (k === "edit" && b) pfEdit(b); else if (k === "pick" && b) pfPick(b);
+});
+vP.addEventListener("change", e => { if (e.target.id === "pfName") { PF.name = e.target.value.trim(); pfSave(); } });
+vP.addEventListener("keydown", e => { if (e.target.id === "pfName" && e.key === "Enter") e.target.blur(); });
+// riordino: tieni premuta una carta, trascinala, le altre si spostano
+{ let H = null;
+  const at = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest(".pfsl"); };
+  const begin = (sl, x, y) => { const r = sl.getBoundingClientRect(), g = sl.cloneNode(true); g.className = "pfsl pfghost"; Object.assign(g.style, {left:r.left + "px", top:r.top + "px", width:r.width + "px"}); document.body.appendChild(g); sl.classList.add("pfgap"); H.on = true; H.g = g; H.dx = x - r.left; H.dy = y - r.top; if (navigator.vibrate) navigator.vibrate(10); };
+  const move = (x, y) => { if (!H || !H.on) return; H.g.style.left = (x - H.dx) + "px"; H.g.style.top = (y - H.dy) + "px";
+    const over = at(x, y); if (over && over !== H.sl) { const box = $("pfSlots"), els = [...box.querySelectorAll(".pfsl")], a = els.indexOf(H.sl), b = els.indexOf(over);
+      const first = new Map(els.map(el => [el, el.getBoundingClientRect()]));
+      if (a < b) over.after(H.sl); else over.before(H.sl);
+      els.forEach(el => { if (el === H.sl) return; const f = first.get(el), l = el.getBoundingClientRect(); if (f.left !== l.left || f.top !== l.top) anim(el, [{transform:`translate(${f.left - l.left}px,${f.top - l.top}px)`},{transform:"none"}], 220, "cubic-bezier(.2,.8,.3,1)"); }); }
+    if (y < 140) scrollBy(0, -8); else if (y > innerHeight - 140) scrollBy(0, 8); };
+  const end = async () => { if (!H) return; const h = H; H = null; clearTimeout(h.t); if (!h.on) return;
+    const r = h.sl.getBoundingClientRect(); await anim(h.g, [{left:h.g.style.left, top:h.g.style.top},{left:r.left + "px", top:r.top + "px"}], 200, "cubic-bezier(.2,.8,.3,1)");
+    h.g.remove(); h.sl.classList.remove("pfgap"); const b = PF.myb.find(x => x.id === PV.slice(2));
+    if (b) { b.cards = [...$("pfSlots").querySelectorAll(".pfsl")].map(el => el.dataset.id); pfSave(); $("pfSlots").querySelectorAll(".pfsl .no span:first-child").forEach((s, i) => s.textContent = i + 1); }
+    h.sl.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); }, {capture:true, once:true}); };
+  const down = (t, x, y) => { const sl = t.closest && t.closest(".pfsl"); if (!sl || !$("pfSlots")) return; H = {sl, x, y, on:false}; H.t = setTimeout(() => { if (H && !H.on) begin(sl, H.x, H.y); }, 380); };
+  vP.addEventListener("touchstart", e => { if (e.touches.length === 1) down(e.target, e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+  vP.addEventListener("touchmove", e => { if (!H) return; const t = e.touches[0]; if (!H.on) { if (Math.hypot(t.clientX - H.x, t.clientY - H.y) > 10) { clearTimeout(H.t); H = null; } return; } e.preventDefault(); move(t.clientX, t.clientY); }, {passive:false});
+  vP.addEventListener("touchend", end); vP.addEventListener("touchcancel", end);
+  vP.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") down(e.target, e.clientX, e.clientY); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse" && H) { if (!H.on) { if (Math.hypot(e.clientX - H.x, e.clientY - H.y) > 10) { clearTimeout(H.t); H = null; } return; } move(e.clientX, e.clientY); } });
+  addEventListener("pointerup", e => { if (e.pointerType === "mouse") end(); });
+  vP.addEventListener("contextmenu", e => { if (e.target.closest(".pfsl")) e.preventDefault(); }); }
+// la carta preferita trovata in una bustina: un avviso tutto suo
+window.V2FAVHIT = list => { if (!PF.fav || PF.favSeen) return null; const f = list.find(x => x.id === PF.fav); if (!f) return null; PF.favSeen = true; pfSave(); return f; };
 
 // parte alta sempre ferma: in home logo, registi, profilo ed edicola; nelle altre pagine il logo
 { const mk = (host, els, cls) => { const f = document.createElement("div"); f.className = "v2fix " + (cls || ""); host.prepend(f); els.filter(Boolean).forEach(e => f.appendChild(e));
