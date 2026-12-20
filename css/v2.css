@@ -687,3 +687,10 @@ html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{displa
 .v2sbar{position:fixed;top:0;right:3px;width:3px;height:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .35s}
 .v2sbar.on{opacity:1;transition-duration:.1s}
 .v2sbar i{position:absolute;left:0;top:0;width:3px;border-radius:3px;background:var(--ink);opacity:.38}
+/* raccoglitori divisi in sezioni (ere di Godzilla, serie dei corti): titolo, linea netta, didascalia */
+body.v2 .tgrid .tsec{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:26px 0 0;padding:0 0 8px;border-bottom:1.5px solid var(--ink);font:400 24px/1.1 'Spectral',Georgia,serif;font-style:normal;color:var(--ink)}
+body.v2 .tgrid .tsec:first-child{margin-top:6px}
+body.v2 .tgrid .tsec small{font:500 12px/1 'Instrument Sans',sans-serif;color:var(--muted);letter-spacing:.04em}
+body.v2 .tgrid .tsecp{grid-column:1/-1;margin:8px 0 6px;color:var(--muted);font:400 13px/1.45 'Instrument Sans',sans-serif}
+/* copertina provvisoria di Godzilla, finché non arriva l'immagine */
+.tgod{background:radial-gradient(120% 80% at 50% 110%,#3a6a8a 0,#14243a 45%,#070b12 80%);color:#fff}
