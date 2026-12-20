@@ -6164,7 +6164,7 @@ async function closeTema(){
   const a = ALLB.find(x => x.id === TEMA); if (!a) return;
   if (TRAYMODE) { TRAYMODE = null; tray.classList.remove("tmode"); tray.hidden = true; tray.style.display = "none"; document.body.classList.remove("placing"); }
   // chiudendo, si torna al raccoglitore appena chiuso, centrato nello schermo
-  const backTo = id => { const c = $("tList").querySelector(`.tcov[data-t="${id}"]`); if (c) c.scrollIntoView({block:"center", inline:"center", behavior:"instant"}); else scrollTo({top:0}); };
+  const backTo = id => { if (typeof window.V2SCR === "number") { scrollTo({top:window.V2SCR, behavior:"instant"}); return; } const c = $("tList").querySelector(`.tcov[data-t="${id}"]`); if (c) c.scrollIntoView({block:"center", inline:"center", behavior:"instant"}); else scrollTo({top:0}); };
   if (RM()) { TEMA = null; renderTemi(); backTo(a.id); return; }
   bbusy = true;
   const b = document.createElement("div"); b.className = "bnd"; b.innerHTML = bndHTML(a); Object.assign(b.style, rectKF(FULLR()), {borderRadius:"0px"}); document.body.appendChild(b);
@@ -6526,6 +6526,9 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 // l'app si usa solo in verticale: se il telefono è girato chiede di raddrizzarlo
 { const r = document.createElement("div"); r.className = "v2rot"; r.innerHTML = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="6" width="18" height="34" rx="3"/><path d="M22 35h4"/><path d="M38 16a14 14 0 0 1 2 8"/><path d="M41 21l-1 3-3-1"/></svg><p>Gira il telefono in verticale</p>`; document.body.appendChild(r);
   try { screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {}); } catch(e) {} }
+
+// chiudendo un raccoglitore si torna esattamente dove eri quando l'hai aperto
+$("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) window.V2SCR = scrollY; }, true);
 
 /* ===/V2=== */
 }
