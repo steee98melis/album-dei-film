@@ -6568,6 +6568,46 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
     d.addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (!b) return; m = b.dataset.s; try { localStorage.setItem(K, m); } catch(e) {} d.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderDrawer(); }); }
   const _rd2 = renderDrawer; renderDrawer = function(){ _rd2(); dgrid.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; }); }; }
 
+// carta in primo piano: col dito a destra o sinistra si sfogliano le carte vicine (solo quelle presenti)
+{ const sibs = () => { if (!src) return []; const root = src.closest("#vHome, .view, #drw, .rpanel, #v2found") || document;
+    return [...root.querySelectorAll("button.card[data-id], .di .card[data-id]")].filter(b => b.getClientRects().length && byId(b.dataset.id) && b.closest(".slot, .di")); };
+  const show = btn => { const f = byId(btn.dataset.id); if (!f) return false;
+    src.style.visibility = ""; src = btn;
+    ffront.innerHTML = `<div class="card${rc(f)}" aria-hidden="true">${pic(f, true)}</div>`;
+    fback.innerHTML = backHTML(f); fback.querySelector(".in")?.insertAdjacentHTML("beforeend", linksHTML(f));
+    flip.classList.remove("turned");
+    $("badd").hidden = !(drawer.has(f.id) && !placed(f));
+    $("bplay").hidden = $("breplay").hidden = $("bunseen").hidden = !placed(f); if (placed(f) && !FXC[f.id]) $("bplay").hidden = true;
+    btn.scrollIntoView({block:"center", inline:"center", behavior:"instant"}); src.style.visibility = "hidden"; return true; };
+  let T = null, moved = false;
+  const W = () => Math.min(innerWidth, 520);
+  const start = (x, y) => { if (vbusy || !src || stage.hidden) return; T = {x, y, on:false}; moved = false; };
+  const move = (x, y, ev) => { if (!T) return; const dx = x - T.x, dy = y - T.y;
+    if (!T.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) { if (Math.abs(dy) > 14) T = null; return; } T.on = true; moved = true; big.style.transition = "none"; }
+    ev && ev.preventDefault && ev.preventDefault();
+    big.style.transform = `translateX(${dx}px) rotate(${dx / W() * 6}deg)`; T.dx = dx; };
+  const end = async () => { if (!T) return; const t = T; T = null; if (!t.on) return;
+    const list = sibs(), i = list.indexOf(src), dir = t.dx < 0 ? 1 : -1, nx = list[i + dir];
+    const ease = "transform .32s cubic-bezier(.3,.7,.3,1)";
+    if (Math.abs(t.dx) < 70 || !nx || RM()) { big.style.transition = ease; big.style.transform = "none"; if (nx && RM() && Math.abs(t.dx) >= 70) show(nx); return; }
+    vbusy = true;
+    big.style.transition = "transform .22s cubic-bezier(.5,0,.8,.5), opacity .22s"; big.style.transform = `translateX(${-dir * W()}px) rotate(${-dir * 8}deg)`; big.style.opacity = "0";
+    await new Promise(r => setTimeout(r, 220));
+    show(nx);
+    big.style.transition = "none"; big.style.transform = `translateX(${dir * W() * .6}px) rotate(${dir * 5}deg)`; big.getBoundingClientRect();
+    big.style.transition = "transform .38s cubic-bezier(.2,.85,.3,1), opacity .3s"; big.style.transform = "none"; big.style.opacity = "1";
+    await new Promise(r => setTimeout(r, 380)); big.style.transition = EASE; vbusy = false; };
+  stage.addEventListener("touchstart", e => { if (e.touches.length === 1 && !e.target.closest(".ctrl")) start(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+  stage.addEventListener("touchmove", e => { if (T) move(e.touches[0].clientX, e.touches[0].clientY, e); }, {passive:false});
+  stage.addEventListener("touchend", end); stage.addEventListener("touchcancel", end);
+  stage.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && !e.target.closest(".ctrl")) start(e.clientX, e.clientY); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse" && T) move(e.clientX, e.clientY, e); });
+  addEventListener("pointerup", e => { if (e.pointerType === "mouse") end(); });
+  // dopo uno sfoglio il tocco non gira né chiude la carta
+  stage.addEventListener("click", e => { if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  // con le frecce della tastiera
+  addEventListener("keydown", e => { if (stage.hidden || vbusy || !src || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return; const list = sibs(), nx = list[list.indexOf(src) + (e.key === "ArrowRight" ? 1 : -1)]; if (nx) show(nx); }); }
+
 /* ===/V2=== */
 }
 
