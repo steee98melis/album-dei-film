@@ -6377,13 +6377,16 @@ function v2found(list, placedNow){
     const br = bt.getBoundingClientRect(), bx = br.left + br.width/2, by = br.top + br.height/2;
     if (!RM()) {
       anim(o.querySelector(".v2fin>h1"), [{opacity:1},{opacity:0}], 300, "ease-out"); o.querySelectorAll(".v2fs,.v2fst,.v2fc>span").forEach(x => anim(x, [{opacity:1},{opacity:0}], 250, "ease-out"));
-      // le carte si raggruppano e volano nel tasto del raccoglitore
-      const cs = [...o.querySelectorAll(".v2fc .lkmini")], vis = cs.filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-      cs.forEach(c => { if (!vis.includes(c)) c.style.opacity = 0; });
-      const jobs = vis.map((c, i) => { const r = c.getBoundingClientRect(), dx = bx - (r.left + r.width/2), dy = by - (r.top + r.height/2);
-        return anim(c, [{transform:"none", opacity:1},{transform:`translate(${dx*.45}px,${dy*.45 - 30}px) scale(.8) rotate(${(i%2 ? 6 : -6)}deg)`, opacity:1, offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.15)`, opacity:.2}], 720, "cubic-bezier(.5,0,.4,1)", i*35)
-          .then(() => { c.style.opacity = 0; anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.12)"},{transform:"translateX(-50%) scale(1)"}], 180, "ease-out"); }); });
-      await Promise.all(jobs); await anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.25)", offset:.4},{transform:"translateX(-50%) scale(0)", opacity:0}], 420, "cubic-bezier(.4,0,.6,1)"); }
+      // le carte scivolano tutte insieme in un mazzetto sopra il tasto, poi il mazzetto entra nel tasto
+      const cs = [...o.querySelectorAll(".v2fc .lkmini")].filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+      const fly = cs.map(c => { const r = c.getBoundingClientRect(), g = c.cloneNode(true); g.classList.add("v2fly"); Object.assign(g.style, {left:r.left + "px", top:r.top + "px", width:r.width + "px", height:r.height + "px"}); o.appendChild(g); return {g, r}; });
+      anim(o.querySelector(".v2fin"), [{opacity:1},{opacity:0}], 220, "ease-out");
+      const N = fly.length, sy = by - 120;
+      const jobs = fly.map(({g, r}, i) => { const cx = r.left + r.width/2, cy = r.top + r.height/2, dx = bx - cx, dy = sy - cy - Math.min(i, 8)*1.5;
+        return anim(g, [{transform:"none"},{transform:`translate(${dx}px,${dy}px) scale(.8)`}], 600, "cubic-bezier(.45,0,.2,1)", i*(300/Math.max(1, N)))
+          .then(() => anim(g, [{transform:`translate(${dx}px,${dy}px) scale(.8)`, opacity:1},{transform:`translate(${dx}px,${by - cy}px) scale(.15)`, opacity:0}], 360, "cubic-bezier(.55,0,.75,.3)", 150 + (N - 1 - i)*(180/Math.max(1, N))))
+          .then(() => g.remove()); });
+      await Promise.all(jobs); anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.15)"},{transform:"translateX(-50%) scale(1)"}], 220, "ease-out"); await new Promise(r => setTimeout(r, 220)); await anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.25)", offset:.4},{transform:"translateX(-50%) scale(0)", opacity:0}], 420, "cubic-bezier(.4,0,.6,1)"); }
     o.classList.remove("on"); setTimeout(() => { o.hidden = true; o.innerHTML = ""; }, 300); v2settle(placedNow, nd); };
 }
 // le carte volano verso i loro decenni: le tessere si illuminano con quante ne sono arrivate
@@ -6391,10 +6394,8 @@ function v2settle(pl, nd){
   if (VIEW !== "home") go("home"); else if (HM !== "tiles") showHome("tiles");
   const per = {}; pl.forEach(f => { const d = Math.floor(f.y/10)*10; per[d] = (per[d] || 0) + 1; });
   setTimeout(() => { Object.entries(per).forEach(([d, n], i) => { const b = $("spine").querySelector(`.dec[data-d="${d}"]`); if (!b) return;
-    b.classList.add("v2hit"); b.insertAdjacentHTML("beforeend", `<span class="v2plus">+${n}</span>`);
-    if (!RM()) anim(b, [{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}], 500, "cubic-bezier(.2,1.4,.3,1)", i*70);
-    setTimeout(() => { b.classList.remove("v2hit"); b.querySelector(".v2plus")?.remove(); }, 3200); });
-    v2toast(`${pl.length === 1 ? "1 carta incollata" : pl.length + " carte incollate"} nell'album${nd ? ` · ${nd} nel cassetto` : ""}`); }, 260);
+    const c = b.querySelector(".cnt"); if (!c) return; setTimeout(() => { c.classList.remove("v2glow"); void c.offsetWidth; c.classList.add("v2glow"); }, i*90);
+    setTimeout(() => c.classList.remove("v2glow"), 3200 + i*90); }); }, 260);
 }
 // dal cassetto: quando un film è visto la carta va da sola nell'album
 { const _bh = backToHand; backToHand = async function(id){ V2HOLD = true; try { await _bh(id); } finally { V2HOLD = false; } if (!TRAYMODE) { const p = v2autoPlace(); if (p.length) v2toast("Carta incollata nell'album"); } }; }
