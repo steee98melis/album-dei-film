@@ -336,7 +336,7 @@ function renderShelf(){
     for (let k = 0; k < full; k++) { const grp = av.slice(k*5, k*5 + 5); h += `<button class="pack grp" type="button" data-ps="${grp.map(o => o.i).join(",")}" aria-label="Apri un gruppo di 5 bustine"><span class="gb b2">${bagHTML(true)}</span><span class="gb b1">${bagHTML(true)}</span>${bagHTML(true)}<em class="gcount">×5</em></button>`; }
     h += av.slice(full*5).map(one).join("");
   } else h = av.map(one).join("");
-  if (WAITN) h += `<div class="pack wait" role="img" aria-label="Bustina in preparazione: ${WAITN} figurine su 3">${bagHTML(true, true, true, ringHTML(WAITN))}</div><p class="wcap">In preparazione: si apre quando arrivano 3 figurine.</p>`;
+  if (false && WAITN) h += `<div class="pack wait" role="img" aria-label="Bustina in preparazione: ${WAITN} figurine su 3">${bagHTML(true, true, true, ringHTML(WAITN))}</div><p class="wcap">In preparazione: si apre quando arrivano 3 figurine.</p>`;
   const sh = $("shelf");
   sh.innerHTML = h ? `<div class="srow"><p class="slabel">${ktot ? `Hai ${ktot} bustin${ktot===1?"a":"e"} da aprire` : "Nessuna bustina da aprire"}</p>${av.length > 1 && av.length <= 5 && !spk.length && !shq.length ? `<button class="tbtn" id="bOpenAll" type="button">Apri tutte</button>` : ""}</div>${h}` : "";
   sh.hidden = !h;
@@ -6213,13 +6213,13 @@ function filterTemi(){
     g.hidden = !!q && !vis; btn.setAttribute("aria-expanded", open); g.querySelector(".trowbody").hidden = !open;
     btn.querySelector(".rcnt").textContent = list.length; { let rd = btn.querySelector(".rdir"); const dn = list.filter(dirPending).length; if (!rd) { rd = document.createElement("em"); rd.className = "rdir"; rd.innerHTML = DIRICO; rd.title = "Carta del regista da inserire"; btn.querySelector(".rnew").before(rd); } rd.hidden = !dn || open; } const nb = btn.querySelector(".rnew"); nb.hidden = !nn || open; nb.textContent = nn;
     const gg = list.reduce((n, a) => n + temaGot(a), 0), NN = list.reduce((n, a) => n + a.items.length, 0), pc = NN ? gg/NN*100 : 0;
-    btn.querySelector(".rnum").innerHTML = `<b>${gg}</b> / ${NN} · ${Math.round(pc)}%`; btn.querySelector(".rbar i").style.width = pc.toFixed(1) + "%"; });
+    btn.querySelector(".rnum").innerHTML = `<b>${gg}</b> / ${NN}`; btn.querySelector(".rbar i").style.width = pc.toFixed(1) + "%"; });
   const tg = ALLB.reduce((n, a) => n + temaGot(a), 0), tN = ALLB.reduce((n, a) => n + a.items.length, 0), tp = tN ? tg/tN*100 : 0;
-  $("tTot").querySelector(".ttn").innerHTML = `<b>${tg}</b> / ${tN} · ${Math.round(tp)}%`; $("tTot").querySelector(".ttbar i").style.width = tp.toFixed(1) + "%"; $("tTot").hidden = !!q;
+  $("tTot").querySelector(".ttn").innerHTML = `<b>${tg}</b> / ${tN}`; $("tTot").querySelector(".ttbar i").style.width = tp.toFixed(1) + "%"; $("tTot").hidden = !!q;
   $("tNone").hidden = any;
 }
 $("tList").addEventListener("click", e => { const b = e.target.closest(".trow"); if (!b) return; const row = b.parentElement.dataset.row;
-  if (ROWOPEN.has(row)) ROWOPEN.delete(row); else ROWOPEN.add(row); try { localStorage.setItem("albumfilm.rows", JSON.stringify([...ROWOPEN])); } catch(e) {}
+  if (ROWOPEN.has(row)) ROWOPEN.delete(row); else { ROWOPEN.clear(); ROWOPEN.add(row); } try { localStorage.setItem("albumfilm.rows", JSON.stringify([...ROWOPEN])); } catch(e) {}
   const body = b.nextElementSibling, opening = body.hidden; filterTemi();
   if (opening && !RM()) anim(body, [{opacity:0, transform:"translateY(-8px)"},{opacity:1, transform:"none"}], 320, "ease-out"); });
 $("tq").addEventListener("input", filterTemi);
@@ -6272,10 +6272,10 @@ $("nHome").addEventListener("click", () => { if (VIEW === "home") showHome("tile
 const v2menu = $("v2menu"), v2pane = $("v2pane");
 function v2counts(){ try { $("mDrw").textContent = drawerFilms().length; $("mLinks").textContent = LINKS.filter(lkDone).length + " / " + LINKS.length; } catch(e) {} }
 function openMenu(){ if (S || inserting) return; v2counts(); v2pane.hidden = true; v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = false);
-  v2menu.hidden = false; requestAnimationFrame(() => v2menu.classList.add("on")); $("nMenu").setAttribute("aria-current", "page");
+  v2menu.hidden = false; document.body.classList.add("v2mopen"); requestAnimationFrame(() => v2menu.classList.add("on")); $("nMenu").setAttribute("aria-current", "page");
   anim(v2menu.querySelector(".v2sheet"), [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.85,.25,1)"); }
 async function closeMenu(){ if (v2menu.hidden) return; v2menu.classList.remove("on"); $("nMenu").removeAttribute("aria-current");
-  await anim(v2menu.querySelector(".v2sheet"), [{transform:"none"},{transform:"translateY(100%)"}], 300, "cubic-bezier(.4,0,.6,1)"); v2menu.hidden = true; }
+  await anim(v2menu.querySelector(".v2sheet"), [{transform:"none"},{transform:"translateY(100%)"}], 300, "cubic-bezier(.4,0,.6,1)"); v2menu.hidden = true; document.body.classList.remove("v2mopen"); }
 function v2paneShow(html){ v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = true); v2pane.innerHTML = html; v2pane.hidden = false;
   if (!RM()) anim(v2pane, [{opacity:0, transform:"translateX(16px)"},{opacity:1, transform:"none"}], 260, "ease-out"); }
 const V2BACK = `<button class="v2back" type="button" data-mm="back"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4 6.5 11l7 7"/></svg>Menù</button>`;
@@ -6481,6 +6481,16 @@ const V2RCOL = {studi:"#3f5f9a", mov:"#8a5a32", aut:"#8c2f3c"};
 // opzioni: anche esporta, importa e azzera
 { const _o = v2opt; v2opt = function(){ _o(); v2pane.insertAdjacentHTML("beforeend", `<p class="v2lbl" style="margin-top:20px">I tuoi progressi</p><div class="v2tools"><button type="button" data-tool="bExport">Esporta</button><button type="button" data-tool="bImport">Importa</button><button type="button" data-tool="bUndo">Rimetti l'ultima bustina</button><button type="button" data-tool="bReset">Azzera la collezione</button></div>`); };
   v2pane.addEventListener("click", e => { const t = e.target.closest("[data-tool]"); if (t) { closeMenu(); $(t.dataset.tool).click(); } }); }
+
+// parte alta sempre ferma: in home logo, registi, profilo ed edicola; nelle altre pagine il logo
+{ const mk = (host, els, cls) => { const f = document.createElement("div"); f.className = "v2fix " + (cls || ""); host.prepend(f); els.filter(Boolean).forEach(e => f.appendChild(e)); return f; };
+  mk($("vHome"), [$("v2top"), $("v2sub"), $("v2hd"), $("shelf")], "hm");
+  mk($("vTemi"), [$("vTemi").querySelector(":scope>.v2sub"), $("tTot")], "tm");
+  document.querySelectorAll(".view").forEach(v => { if (v.id === "vTemi") return; const l = v.querySelector(":scope>.v2sub"); if (l) mk(v, [l]); });
+  if (ROWOPEN.size > 1) { const k = [...ROWOPEN][0]; ROWOPEN.clear(); ROWOPEN.add(k); filterTemi(); } }
+
+// dalla barra si esce anche dai collegamenti
+["nTemi","nHome","nMenu"].forEach(id => $(id).addEventListener("click", () => { if (!rpanel.hidden) closeRarity(); }, true));
 
 /* ===/V2=== */
 }
