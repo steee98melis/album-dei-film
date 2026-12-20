@@ -348,3 +348,5 @@ body.v2 .pkskip{left:auto;right:20px;transform:none;background:var(--acc);color:
 body.v2 .pkskip:hover{transform:translateY(-1px)}
 body.v2 .pkskip svg{width:17px;height:12px}
 body.v2 .v2fix[hidden]{display:none!important}
+body.v2 .tray .ti,body.v2 .tray .ti img{-webkit-touch-callout:none;-webkit-user-drag:none}
+body.v2 .pk .opk.v2torn::after{display:none}
