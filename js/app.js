@@ -6768,7 +6768,7 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
 { const de = document.documentElement, nav = document.querySelector(".nav");
   const fit = () => { const v = [...document.querySelectorAll("#vHome, .view")].find(x => !x.hidden && x.getClientRects().length); if (!v) return;
     let b = 0; for (const c of v.children) { if (c.hidden || !c.getClientRects().length) continue; const r = c.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }
-    const need = b + scrollY + (nav ? nav.offsetHeight : 0) + 12, lock = need <= innerHeight + 1;
+    const tr = document.body.classList.contains("placing") && !tray.hidden ? tray.offsetHeight : 0, need = b + scrollY + Math.max(nav ? nav.offsetHeight : 0, tr + (nav ? nav.offsetHeight : 0)) + 12, lock = need <= innerHeight + 1;
     if (lock !== de.classList.contains("v2nos")) { de.classList.toggle("v2nos", lock); if (lock) scrollTo(0, 0); } };
   let q = 0; const later = () => { cancelAnimationFrame(q); q = requestAnimationFrame(fit); };
   new ResizeObserver(later).observe(document.querySelector(".wrap")); addEventListener("resize", later);
@@ -6849,6 +6849,16 @@ function v2lkHead(){ const box = rpanel.querySelector(".rpbox"), hd = box && box
   const c = hd.querySelector(".rpc"), got = +((c && c.querySelector("b")) ? c.querySelector("b").textContent : 0), tot = LINKS.length;
   if (c) { c.innerHTML = `<b>${got}</b> / ${tot} scoperti`; c.insertAdjacentHTML("afterend", `<div class="v2lkbar"><i style="width:${Math.round(got / tot * 100)}%"></i></div>`); }
   const f = hd.querySelector(".rpf"); if (f) hd.after(f); }
+
+// incollo senza scatto: la carta volante atterra esattamente sulla carta finale (stessa misura, stessa ombra)
+{ const _gi = genericInsert; genericInsert = async function(f, ti, slot){
+    if (!slot) return _gi.call(this, f, ti, slot);
+    const old = slot.innerHTML; slot.innerHTML = filledSlot(f);
+    const c = slot.firstElementChild, r = c.getBoundingClientRect(), sh = getComputedStyle(c).boxShadow; slot.innerHTML = old;
+    const mo = new MutationObserver(() => { const fl = [...document.querySelectorAll("body > .fly")].pop(); if (!fl) return; mo.disconnect();
+      Object.assign(fl.style, {left:(r.left + scrollX)+"px", top:(r.top + scrollY)+"px", width:r.width+"px"}); const fc = fl.querySelector(".card"); if (fc) fc.style.boxShadow = sh; });
+    mo.observe(document.body, {childList:true});
+    try { await _gi.call(this, f, ti, slot); } finally { mo.disconnect(); } }; }
 
 /* ===/V2=== */
 }
