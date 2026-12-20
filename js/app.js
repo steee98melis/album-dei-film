@@ -3544,10 +3544,10 @@ async function rgFFNote(d, f){
   document.body.appendChild(o);
   const bx = o.querySelector(".rgnbox");
   if (!RM()) { o.animate([{background:"rgba(8,7,6,0)"},{background:"rgba(8,7,6,.55)"}], {duration:800, fill:"forwards"});
-    bx.animate([{transform:"translateY(40px) scale(.95)", opacity:0, filter:"blur(5px)"},{transform:"none", opacity:1, filter:"blur(0)"}], {duration:800, delay:120, easing:"cubic-bezier(.22,1,.36,1)", fill:"both"}); }
+    bx.animate([{transform:"scale(.2)", opacity:0},{transform:"scale(1.04)", opacity:1, offset:.7},{transform:"scale(1)", opacity:1}], {duration:520, delay:80, easing:"cubic-bezier(.2,.9,.3,1)", fill:"both"}); }
   else o.style.background = "rgba(8,7,6,.55)";
   return new Promise(r => o.addEventListener("click", async () => { if (o._c) return; o._c = true;
-    if (!RM()) await o.animate([{opacity:1},{opacity:0}], {duration:400, fill:"forwards"}).finished; o.remove(); r(); }));
+    if (!RM()) { o.animate([{background:"rgba(8,7,6,.55)"},{background:"rgba(8,7,6,0)"}], {duration:360, fill:"forwards"}); await bx.animate([{transform:"scale(1)", opacity:1},{transform:"scale(.2)", opacity:0}], {duration:340, easing:"cubic-bezier(.5,0,.75,0)", fill:"forwards"}).finished; } o.remove(); r(); }));
 }
 function checkLinks(){
   checkFirstFilms();
@@ -3558,7 +3558,7 @@ let lkTotal = 0, lkShown = 0, lkWait = null;
 // l'avviso aspetta che non ci siano altre finestre aperte (bustine, edicola, storie...)
 function lkBusy(){
   if (inserting || placingAll || !pk.hidden || !story.hidden || document.querySelector(".rpanel:not([hidden])")) return true;
-  return [...document.querySelectorAll(".kiosk, .dpo, .rgnote, .pinfx, .rginfo, .b0veil, .ffx")].some(el => !el.hidden && getComputedStyle(el).display !== "none");
+  return [...document.querySelectorAll(".kiosk, .dpo, .rgnote, .pinfx, .rginfo, .b0veil, .ffx, .v2found")].some(el => !el.hidden && getComputedStyle(el).display !== "none");
 }
 function lkTry(){
   clearTimeout(lkWait);
@@ -3573,7 +3573,7 @@ function nextNote(){
   lkNote.innerHTML = `<div class="lnbox"><span class="lnnew">New</span><p class="lnhead">${LKL[l.type]}</p><div class="lnm">${l.type === "insp" ? `${l.from.map(x => miniHTML(byId(x), true)).join("")}<span class="lns">${sym}</span>${miniHTML(byId(l.to), true)}` : ids.length > 2 ? `${miniHTML(byId(ids[0]), true)}<span class="lns">${sym}</span>${miniHTML(byId(ids[ids.length - 1]), true)}` : ids.map(x => miniHTML(byId(x), true)).join(`<span class="lns">${sym}</span>`)}</div><h4>${esc(l.t)}</h4><div class="lnb"><button type="button" class="lnread" data-lk="${l.id}">Leggi la storia</button><button type="button" class="lnlater">${lkQueue.length ? "Avanti" : "Dopo"}</button></div></div>`;
   lkNote.hidden = false; requestAnimationFrame(() => lkNote.classList.add("on"));
   const ms = lkNote.querySelectorAll(".lkmini"), bx = lkNote.querySelector(".lnbox");
-  anim(bx, [{transform:"translateY(40px) scale(.95)", opacity:0},{transform:"none", opacity:1}], 450, "cubic-bezier(.2,1.1,.3,1)");
+  anim(bx, [{transform:"scale(.2)", opacity:0},{transform:"scale(1.04)", opacity:1, offset:.7},{transform:"scale(1)", opacity:1}], 520, "cubic-bezier(.2,.9,.3,1)");
 
 }
 lkNote.addEventListener("click", e => {
@@ -3581,8 +3581,8 @@ lkNote.addEventListener("click", e => {
   if (!r && !d && e.target !== lkNote) return;
   if (performance.now() - (lkNote._t || 0) < 900 || lkNote._c) return; // evita che un tocco rimasto lo chiuda subito
   lkNote._c = true; lkNote.classList.remove("on");
-  const bx = lkNote.querySelector(".lnbox"); if (bx && !RM()) anim(bx, [{transform:"none", opacity:1},{transform:"translateY(-24px) scale(.96)", opacity:0}], 260, "ease-in");
-  setTimeout(() => { lkNote.hidden = true; lkNote._c = false; if (r) { lkResume = true; openStory(r.dataset.lk); } else if (lkQueue.length) setTimeout(nextNote, 120); else nextNote(); }, 260);
+  const bx = lkNote.querySelector(".lnbox"); if (bx && !RM()) anim(bx, [{transform:"scale(1)", opacity:1},{transform:"scale(.2)", opacity:0}], 320, "cubic-bezier(.5,0,.75,0)");
+  setTimeout(() => { lkNote.hidden = true; lkNote._c = false; if (r) { lkResume = true; openStory(r.dataset.lk); } else if (lkQueue.length) setTimeout(nextNote, 180); else nextNote(); }, 330);
 });
 story.addEventListener("transitionend", () => {}, {passive:true});
 const _closeStory = closeStory;
@@ -6359,8 +6359,11 @@ function v2autoPlace(){ const t = trayFilms(); if (!t.length) return [];
   const plain = S && !S.demo && !S.replay, list = plain ? V2SESSION.filter(f => !f.base) : [];
   if (plain) list.forEach(f => { if (V2UNSEEN.has(f.id)) drawer.add(f.id); });
   if (plain) save();
+  // copre subito la pagina: chiudendo le bustine non si intravede la home prima di «Carte trovate»
+  let cv = null; if (plain && list.length) { cv = $("v2found"); if (!cv) { cv = document.createElement("div"); cv.id = "v2found"; cv.className = "v2found"; document.body.appendChild(cv); }
+    cv.innerHTML = ""; cv.hidden = false; cv.style.transition = "none"; cv.classList.add("on"); void cv.offsetWidth; cv.style.transition = ""; }
   V2HOLD = true; try { await _fr(); } finally { V2HOLD = false; }
-  if (!plain || !list.length) return;
+  if (!plain || !list.length) { if (cv) { cv.classList.remove("on"); cv.hidden = true; } return; }
   const placedNow = v2autoPlace();
   v2found(list, placedNow);
 }; }
