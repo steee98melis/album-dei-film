@@ -6325,17 +6325,21 @@ const V2UNSEEN = new Set(); let V2SESSION = [];
   area.addEventListener("click", e => { if (area._drag) { e.stopImmediatePropagation(); } }, true);
 }
 const pkTitle = document.createElement("div"); pkTitle.className = "v2pt"; pk.appendChild(pkTitle);
+const pkCnt = document.createElement("div"); pkCnt.className = "v2cnt"; pkCnt.hidden = true; pk.appendChild(pkCnt);
+$("pkSkip").innerHTML = `Salta <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1v12l8-6zM10 1v12l8-6z" fill="currentColor"/></svg>`;
 const pkSeen = document.createElement("div"); pkSeen.className = "v2seen"; pkSeen.hidden = true;
 pkSeen.innerHTML = `<button type="button" data-v="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visto</button><button type="button" data-v="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M3 3l18 18"/></svg>Non visto</button>`;
 pk.appendChild(pkSeen);
 const v2cur = () => S && !S.demo && !S.replay && S.cards && S.cards[S.step] && S.state !== "intro" ? S.cards[S.step].f : null;
 function v2pkSync(){
   const f = v2cur();
-  if (!f || f.base) { pkTitle.style.opacity = 0; pkSeen.hidden = true; return; }
+  if (!f || f.base) { pkTitle.style.opacity = 0; pkSeen.hidden = true; pkCnt.hidden = true; hint.classList.remove("v2row"); hint.style.left = hint.style.width = ""; return; }
   const g = S.g; pkTitle.innerHTML = `${esc(f.t)}<small>${f.y}</small>`; pkTitle.style.top = Math.max(60, g.cy - g.H/2 - 26) + "px"; pkTitle.style.opacity = 1;
-  pkSeen.hidden = false; pkSeen.style.top = (g.cy + g.H/2 + 78) + "px";
+  pkSeen.hidden = false; pkSeen.style.top = (g.cy + g.H/2 + 66) + "px";
+  hint.classList.add("v2row"); hint.style.top = (g.cy + g.H/2 + 4) + "px"; hint.style.left = (g.cx - g.W/2) + "px"; hint.style.width = g.W + "px";
+  pkCnt.style.top = (g.cy + g.H/2 + 18) + "px"; pkCnt.style.right = (innerWidth - g.cx - g.W/2) + "px"; pkCnt.textContent = S.cards.length > 1 ? `${S.step + 1}/${S.cards.length}` : ""; pkCnt.hidden = !pkCnt.textContent;
   pkSeen.querySelectorAll("button").forEach(b => b.classList.toggle("on", (b.dataset.v === "0") === V2UNSEEN.has(f.id)));
-  const c = $("pkDots"); if (c && S.cards.length > 1) { pkTitle.dataset.n = `Carta ${S.step + 1} di ${S.cards.length}`; } else pkTitle.dataset.n = "";
+  pkTitle.dataset.n = "";
 }
 new MutationObserver(v2pkSync).observe(hint, {childList:true, subtree:true, characterData:true});
 new MutationObserver(() => { if (pk.hidden) { pkTitle.style.opacity = 0; pkSeen.hidden = true; } }).observe(pk, {attributes:true, attributeFilter:["hidden","class"]});
