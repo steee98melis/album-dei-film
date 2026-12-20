@@ -6273,7 +6273,7 @@ function v2decorate(){
   $("spine").querySelectorAll(".dec").forEach(b => { const d = +b.dataset.d; b.style.setProperty("--c", v2col(d));
     if (!b.querySelector(".nm")) b.querySelector(".lab").insertAdjacentHTML("afterend", `<span class="nm">${NAMES[d]}</span>`); });
 }
-{ const _rs = renderSpine; renderSpine = function(){ _rs(); v2decorate(); if (HM !== "tiles") v2banner(); }; }
+{ const _rs = renderSpine; renderSpine = function(){ _rs(); v2decorate(); v2decOrder(); if (HM !== "tiles") v2banner(); }; }
 $("spine").addEventListener("click", e => { const b = e.target.closest(".dec"); if (!b) return; e.stopImmediatePropagation(); showHome("dec", +b.dataset.d); }, true);
 $("bRegisti").addEventListener("click", () => showHome("reg"));
 $("nHome").addEventListener("click", () => { if (VIEW === "home") showHome("tiles"); });
@@ -6290,12 +6290,17 @@ async function closeMenu(){ if (v2menu.hidden) return; v2menu.classList.remove("
 function v2paneShow(html){ v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = true); v2pane.innerHTML = html; v2pane.hidden = false;
   if (!RM()) anim(v2pane, [{opacity:0, transform:"translateX(16px)"},{opacity:1, transform:"none"}], 260, "ease-out"); }
 const V2BACK = `<button class="v2back" type="button" data-mm="back"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4 6.5 11l7 7"/></svg>Menù</button>`;
+let V2DESC = false; try { V2DESC = localStorage.getItem("albumfilm.decdesc") === "1"; } catch(e) {}
+// ordine dei decenni nella home: dal più vecchio (di base) o dal più recente
+function v2decOrder(){ const sp = $("spine"); if (!sp) return; const ds = [...sp.querySelectorAll(":scope > .dec")]; ds.sort((a, b) => (V2DESC ? -1 : 1) * ((+a.dataset.d || 0) - (+b.dataset.d || 0))); ds.forEach(d => sp.appendChild(d)); }
 function v2opt(){ const t = v2theme();
-  v2paneShow(`${V2BACK}<h2>Opzioni</h2><p class="v2ps">Per ora c'è solo il tema dell'app.</p><p class="v2lbl">Tema</p>
-    <div class="v2themes"><button type="button" data-th="light" class="${t === "light" ? "on" : ""}"><i></i>White</button><button type="button" data-th="dark" class="${t === "dark" ? "on" : ""}"><i class="b"></i>Black</button></div>`); }
+  v2paneShow(`${V2BACK}<h2>Opzioni</h2><p class="v2lbl">Tema</p>
+    <div class="v2themes"><button type="button" data-th="light" class="${t === "light" ? "on" : ""}"><i></i>White</button><button type="button" data-th="dark" class="${t === "dark" ? "on" : ""}"><i class="b"></i>Black</button></div>
+    <p class="v2lbl" style="margin-top:20px">Decenni nella home</p><button type="button" class="v2sw" data-sw="dec" role="switch" aria-checked="${V2DESC ? "true" : "false"}"><span>Dal più recente al più vecchio</span><i></i></button>`); }
 v2menu.addEventListener("click", e => {
   if (e.target.classList.contains("v2veil")) return closeMenu();
   const th = e.target.closest("[data-th]"); if (th) { v2setTheme(th.dataset.th); return v2opt(); }
+  const sw = e.target.closest("[data-sw=dec]"); if (sw) { V2DESC = !V2DESC; try { localStorage.setItem("albumfilm.decdesc", V2DESC ? "1" : ""); } catch(er) {} sw.setAttribute("aria-checked", V2DESC ? "true" : "false"); v2decOrder(); return; }
   const b = e.target.closest("[data-mm]"); if (!b) return;
   const m = b.dataset.mm;
   if (m === "back") { v2pane.hidden = true; v2menu.querySelectorAll(".v2drw,.v2mb.wide,.v2mg").forEach(e => e.hidden = false); return; }
@@ -6323,7 +6328,7 @@ kiosk.addEventListener("click", e => {
 
 // icona dell'edicola
 document.querySelectorAll(".kico").forEach(() => {});
-v2decorate(); showHome("tiles"); document.body.dataset.view = "home";
+v2decorate(); v2decOrder(); showHome("tiles"); document.body.dataset.view = "home";
 
 // ---------- apertura delle bustine ----------
 // lo strappo si fa trascinando il dito lungo la linea in alto (un tocco funziona ancora)
@@ -6533,7 +6538,7 @@ let PV = "main";
 const vP = document.createElement("section"); vP.className = "view"; vP.id = "vProfilo"; vP.hidden = true; vP.setAttribute("aria-label", "Profilo");
 vP.innerHTML = `<div class="v2sub">${$("v2sub").innerHTML}</div><div id="pfBody"></div>`;
 $("vSearch").after(vP); VIEWS.profilo = "vProfilo";
-const pfFile = document.createElement("input"); pfFile.type = "file"; pfFile.accept = "image/*"; pfFile.hidden = true; document.body.appendChild(pfFile);
+const pfFile = document.createElement("input"); pfFile.id = "pfFile"; pfFile.type = "file"; pfFile.accept = "image/*"; pfFile.hidden = true; document.body.appendChild(pfFile);
 const pfAvatar = () => { const b = $("bProfilo"); if (!b) return; b.style.backgroundImage = PF.photo ? `url(${PF.photo})` : ""; b.style.backgroundSize = "cover"; b.style.backgroundPosition = "center"; b.classList.toggle("pfhas", !!PF.photo); };
 pfAvatar();
 const pfYears = () => { const cnt = {}; FILMS.forEach(f => { if (f.n && placed(f)) cnt[f.dec] = (cnt[f.dec] || 0) + 1; }); let best = null; Object.entries(cnt).forEach(([d, n]) => { if (!best || n > best[1]) best = [+d, n]; }); return best; };
@@ -6542,36 +6547,98 @@ const pfEmptyHTML = f => `<div class="pfslot"><b>${pad(f.n)}</b><span>${esc(f.t)
 function pfMain(){
   const yr = pfYears(), got = FILMS.filter(f => f.n && placed(f)).length, done = ALLB.filter(a => a.items.length && temaGot(a) === a.items.length).length;
   const fav = PF.fav && byId(PF.fav), favOwn = fav && pfOwned(fav.id);
-  const meds = ALLB.filter(a => PINSVG[a.id]);
-  const mg = meds.filter(a => PINS[a.id] === 1).length;
-  return `<div class="pfhd"><button type="button" class="pfav${PF.photo ? "" : " empty"}" id="pfPhoto" style="${PF.photo ? `background-image:url(${PF.photo})` : ""}" aria-label="Cambia la foto del profilo">${PF.photo ? "" : `<svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12"/><path d="M8 60c2-14 12-20 24-20s22 6 24 20z"/></svg>`}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
-    <div class="pfid"><input id="pfName" class="pfname" maxlength="24" placeholder="Il tuo nome" value="${esc(PF.name)}" aria-label="Il tuo nome" enterkeyhint="done"><div class="pfst">${got} ${got === 1 ? "carta" : "carte"} · ${done} ${done === 1 ? "raccoglitore completato" : "raccoglitori completati"}</div>
-    ${yr ? `<div class="pfyr" style="--c:${v2col(yr[0])}"><i></i>Sei un tipo da <b>${NAMES[yr[0]]}</b><small>${yr[1]} ${yr[1] === 1 ? "carta" : "carte"}</small></div>` : ""}</div></div>
+  const won = pfMeds().filter(a => PINS[a.id] === 1), show = (PF.medals || []).map(id => won.find(a => a.id === id)).filter(Boolean);
+  const pen = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>`;
+  return `<div class="pfhd"><button type="button" class="pfav${PF.photo ? "" : " empty"}" id="pfPhoto" aria-label="Cambia la foto del profilo">${PF.photo ? `<img src="${PF.photo}" alt="">` : `<svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12"/><path d="M8 60c2-14 12-20 24-20s22 6 24 20z"/></svg>`}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+    <input id="pfName" class="pfname" maxlength="24" placeholder="Il tuo nome" value="${esc(PF.name)}" aria-label="Il tuo nome" enterkeyhint="done">
+    <div class="pfst">${got} ${got === 1 ? "carta" : "carte"} · ${done} ${done === 1 ? "raccoglitore completato" : "raccoglitori completati"}</div>
+    ${yr ? `<div class="pfyr" style="--c:${v2col(yr[0])}"><i></i>Sei un tipo da <b>${NAMES[yr[0]]}</b><span class="pfyn" aria-label="${yr[1]} carte di questo decennio" title="${yr[1]} carte di questo decennio"><svg viewBox="0 0 10 13" aria-hidden="true"><rect x=".8" y=".8" width="8.4" height="11.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${yr[1]}</span></div>` : ""}</div>
   <h2 class="pfh">La mia carta</h2>
-  ${fav ? `<div class="pffav${favOwn ? "" : " miss"}"><div class="pffc">${favOwn ? pfCardHTML(fav) : pfEmptyHTML(fav)}</div><div class="pft"><div class="k">Il mio film</div><div class="n">${esc(fav.t)}</div><div class="m">${esc(fav.d || "")}${fav.d ? " · " : ""}${fav.y}</div>${favOwn ? "" : `<div class="m2">Non l'hai ancora trovata: quando esce da una bustina avrà un posto d'onore.</div>`}<button type="button" class="pfbtn" data-pf="fav">Cambia</button></div></div>`
+  ${fav ? `<div class="pffav${favOwn ? "" : " miss"}"><button type="button" class="pfed" data-pf="fav" aria-label="Cambia la carta preferita">${pen}</button><div class="pffc">${favOwn ? miniHTML(fav, true) : pfEmptyHTML(fav)}</div><div class="pft"><div class="k">Il mio film</div><div class="n">${esc(fav.t)}</div><div class="m">${esc(fav.d || "")}${fav.d ? " · " : ""}${fav.y}</div>${favOwn ? "" : `<div class="m2">Non l'hai ancora trovata: quando esce da una bustina avrà un posto d'onore.</div>`}</div></div>`
     : `<button type="button" class="pffe" data-pf="fav"><b>Il film che ti rappresenta</b>Tocca qui e scegli un solo film, anche uno che non hai ancora.</button>`}
-  <h2 class="pfh">Medaglie <small>${mg} / ${meds.length}</small></h2>
-  <div class="pfmed">${meds.map(a => { const ok = PINS[a.id] === 1, g = temaGot(a), N = a.items.length; return `<div class="pfm${ok ? "" : " lock"}"><div class="c">${PINSVG[a.id]}</div><b>${esc(a.t.replace(" Animation", "").replace(" Cinematic Universe", ""))}</b>${ok ? "completato" : `${g} / ${N}`}</div>`; }).join("")}</div>
+  <h2 class="pfh">Medaglie <small>${won.length} / ${pfMeds().length}</small></h2>
+  ${show.length ? `<div class="pfmbox"><button type="button" class="pfed" data-pf="med" aria-label="Scegli le medaglie da mostrare">${pen}</button><div class="pfmed">${show.map(a => `<div class="pfm"><div class="c">${PINSVG[a.id]}</div><b>${esc(pfMN(a))}</b></div>`).join("")}</div></div>`
+    : `<button type="button" class="pffe" data-pf="med"><b>Le tue medaglie</b>${won.length ? "Tocca qui e scegli le tre medaglie da mostrare." : "Completa un raccoglitore di studi e saghe per vincere la prima. Tocca qui per vederle tutte."}</button>`}
   <h2 class="pfh">I miei raccoglitori <small>${PF.myb.length || ""}</small></h2>
   <div class="pfgrid">${PF.myb.map(b => { const c = b.cards.map(byId).filter(Boolean)[0]; return `<button type="button" class="pftile" data-b="${esc(b.id)}" style="--c:${b.c}"><span class="im" style="${c ? `background-image:url('${esc(c.img)}')` : ""}"></span><span class="nm">${esc(b.t)}</span><span class="cn">${b.cards.length} ${b.cards.length === 1 ? "carta" : "carte"}</span></button>`; }).join("")}<button type="button" class="pftile new" data-pf="new"><span>+</span>Nuovo</button></div>`;
 }
+const pfMeds = () => ALLB.filter(a => PINSVG[a.id]).sort((x, y) => pfMN(x).localeCompare(pfMN(y), "it"));
+const pfMN = a => a.t.replace(" Animation", "").replace(" Cinematic Universe", "");
+// medaglie da mostrare: se ne scelgono tre tra quelle vinte, in ordine alfabetico; quelle mancanti si vedono a richiesta
+function pfMedals(){
+  const sel = [...(PF.medals || [])]; let miss = false;
+  const o = document.createElement("div"); o.className = "pfpick"; document.body.appendChild(o);
+  const draw = () => { const all = pfMeds(), won = all.filter(a => PINS[a.id] === 1), list = miss ? all : won;
+    o.querySelector(".pfpg").innerHTML = list.length ? list.map(a => { const ok = PINS[a.id] === 1, k = sel.indexOf(a.id) + 1, g = temaGot(a), N = a.items.length;
+      return `<button type="button" class="pfmc${ok ? "" : " lock"}${k ? " on" : ""}" data-m="${esc(a.id)}"${ok ? "" : " disabled"}><span class="c">${PINSVG[a.id]}</span>${k ? `<i>${k}</i>` : ""}<b>${esc(pfMN(a))}</b><em>${ok ? "vinta" : `${g} / ${N}`}</em></button>`; }).join("")
+      : `<p class="pfnone">Non hai ancora vinto medaglie: completa un raccoglitore di studi e saghe.</p>`;
+    o.querySelector(".pfcount").textContent = `${sel.length} / 3 scelte`; o.querySelector("[data-a=miss]").textContent = miss ? "Nascondi quelle mancanti" : "Mostra anche quelle mancanti"; };
+  o.innerHTML = `<div class="pfph"><button type="button" class="pfx" data-a="no">Annulla</button><b>Medaglie</b><span></span></div><p class="pfsub">Scegli fino a tre medaglie da mostrare nel profilo.</p><div class="pfpg pfmg"></div><button type="button" class="pfmiss" data-a="miss"></button><div class="pfbar"><b class="pfcount"></b><button type="button" class="pfgo" data-a="ok">Fatto</button></div>`;
+  draw(); if (!RM()) anim(o, [{opacity:0, transform:"translateY(30px)"},{opacity:1, transform:"none"}], 360, "cubic-bezier(.2,.85,.25,1)");
+  o.addEventListener("click", async e => { const m = e.target.closest(".pfmc:not(.lock)"); if (m) { const i = sel.indexOf(m.dataset.m); if (i >= 0) sel.splice(i, 1); else if (sel.length < 3) sel.push(m.dataset.m); else v2toast("Puoi mostrarne al massimo tre"); return draw(); }
+    const a = e.target.closest("[data-a]"); if (!a) return; if (a.dataset.a === "miss") { miss = !miss; return draw(); }
+    if (a.dataset.a === "ok") { PF.medals = sel; pfSave(); }
+    if (!RM()) await anim(o, [{opacity:1},{opacity:0, transform:"translateY(30px)"}], 260, "ease-in"); o.remove(); pfRender(); });
+}
 function pfBinder(b){
   const cards = b.cards.map(byId).filter(Boolean);
-  return `<button type="button" class="pfback" data-pf="back">‹ Profilo</button>
+  return `<button type="button" class="pfback" data-pf="back" aria-label="Torna al profilo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="pfthd" style="--c:${b.c}"><h3>${esc(b.t)}</h3>${b.s ? `<p>${esc(b.s)}</p>` : ""}<button type="button" class="pfed" data-pf="edit" aria-label="Modifica il raccoglitore"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><div class="cnt"><b>${cards.length}</b> ${cards.length === 1 ? "carta" : "carte"}</div></div>
   <div class="pfslots" id="pfSlots">${cards.map((f, i) => `<div class="pfsl" data-id="${esc(f.id)}"><div class="slot">${`<button class="card${rc(f)}" type="button" data-id="${esc(f.id)}" aria-label="${esc(f.t)}: apri la figurina">${pic(f)}</button>`}</div><div class="no"><span>${i + 1}</span><span>${f.y}</span></div></div>`).join("")}<button type="button" class="pfadd" data-pf="pick">+<br>Aggiungi<br>carte</button></div>
   ${cards.length > 1 ? `<p class="pfhint">Tieni premuta una carta e trascinala per cambiarne l'ordine</p>` : ""}`;
 }
 function pfRender(){ const b = PV.startsWith("b:") && PF.myb.find(x => x.id === PV.slice(2)); if (PV.startsWith("b:") && !b) PV = "main"; $("pfBody").innerHTML = b ? pfBinder(b) : pfMain(); }
-const pfOpen = (v = "main") => { PV = v; pfRender(); if (VIEW !== "profilo") go("profilo"); else scrollTo({top:0}); };
+let pfBusy = false, pfScr = 0;
+const pfOpen = async (v = "main") => { const body = $("pfBody"), wasB = PV.startsWith("b:"), toB = v.startsWith("b:"), inP = VIEW === "profilo";
+  if (pfBusy) return; if (!inP || RM() || wasB === toB) { PV = v; pfRender(); if (!inP) go("profilo"); scrollTo({top:0}); return; }
+  pfBusy = true;
+  try {
+    if (toB) { // apertura: la tessera si solleva e diventa la testata, poi arrivano le carte
+      const tile = body.querySelector(`.pftile[data-b="${v.slice(2)}"]`), r = tile && tile.getBoundingClientRect(); pfScr = scrollY;
+      if (tile) await anim(tile, [{transform:"none"},{transform:"scale(1.05)"}], 130, "ease-out");
+      body.querySelectorAll(":scope > *").forEach(el => { if (el !== tile && !el.contains(tile)) anim(el, [{opacity:1},{opacity:0}], 160, "ease-in"); });
+      await new Promise(rs => setTimeout(rs, 160));
+      PV = v; pfRender(); scrollTo({top:0});
+      const hd = body.querySelector(".pfthd"), h = hd.getBoundingClientRect();
+      if (r) anim(hd, [{transformOrigin:"0 0", transform:`translate(${r.left - h.left}px,${r.top - h.top}px) scale(${r.width / h.width},${r.height / h.height})`, opacity:.6},{transformOrigin:"0 0", transform:"none", opacity:1}], 460, "cubic-bezier(.2,.85,.25,1)");
+      anim(body.querySelector(".pfback"), [{opacity:0, transform:"translateX(-12px)"},{opacity:1, transform:"none"}], 300, "ease-out", 220);
+      body.querySelectorAll(".pfsl, .pfadd, .pfhint").forEach((el, i) => anim(el, [{opacity:0, transform:"translateY(18px) scale(.94)"},{opacity:1, transform:"none"}], 380, "cubic-bezier(.2,.9,.3,1)", 200 + i * 45));
+      await new Promise(rs => setTimeout(rs, 460));
+    } else { // chiusura: le carte scendono, la testata si chiude e la tessera torna al suo posto
+      const id = PV.slice(2), els = [...body.querySelectorAll(".pfsl, .pfadd, .pfhint")].reverse();
+      els.forEach((el, i) => anim(el, [{opacity:1, transform:"none"},{opacity:0, transform:"translateY(16px) scale(.95)"}], 200, "ease-in", Math.min(i, 8) * 22));
+      anim(body.querySelector(".pfback"), [{opacity:1},{opacity:0}], 160, "ease-in");
+      await anim(body.querySelector(".pfthd"), [{transform:"none", opacity:1},{transform:"scale(.92)", opacity:0}], 260, "cubic-bezier(.5,0,.75,0)", 80);
+      PV = v; pfRender(); scrollTo({top:pfScr, behavior:"instant"});
+      body.querySelectorAll(":scope > *").forEach(el => anim(el, [{opacity:0},{opacity:1}], 240, "ease-out"));
+      const tile = body.querySelector(`.pftile[data-b="${id}"]`); if (tile) anim(tile, [{transform:"scale(.86)", opacity:0},{transform:"scale(1.04)", opacity:1, offset:.7},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,.9,.3,1)", 60);
+    }
+  } finally { pfBusy = false; } };
 $("bProfilo").addEventListener("click", e => { e.stopImmediatePropagation(); pfOpen("main"); }, true);
-// foto: ritaglio quadrato al centro, 320 px, salvata sul telefono
+// foto: si sposta col dito e si ingrandisce (due dita o cursore) dentro il cerchio, poi si salva a 360 px
 pfFile.addEventListener("change", async () => { const file = pfFile.files && pfFile.files[0]; pfFile.value = ""; if (!file) return;
-  try { const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode();
-    const s = Math.min(img.naturalWidth, img.naturalHeight), cv = document.createElement("canvas"); cv.width = cv.height = 320;
-    cv.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 320, 320); URL.revokeObjectURL(url);
-    PF.photo = cv.toDataURL("image/jpeg", .85); pfSave(); pfAvatar(); pfRender();
-  } catch(e) { v2toast("Non riesco ad aprire questa immagine"); } });
+  let img; try { const url = URL.createObjectURL(file); img = new Image(); img.src = url; await img.decode(); } catch(e) { v2toast("Non riesco ad aprire questa immagine"); return; }
+  const o = document.createElement("div"); o.className = "pfcrop";
+  o.innerHTML = `<div class="pfph"><button type="button" class="pfx" data-a="no">Annulla</button><b>Sistema la foto</b><span></span></div><div class="pfcw"><div class="pfcc"><img alt="" draggable="false"></div></div><p class="pfsub">Trascina per spostarla, allarga con due dita per ingrandirla.</p><input type="range" class="pfzoom" min="1" max="4" step="0.01" value="1" aria-label="Ingrandimento"><button type="button" class="pfgo" data-a="ok">Usa questa foto</button>`;
+  document.body.appendChild(o); const ci = o.querySelector(".pfcc img"), cc = o.querySelector(".pfcc"), zr = o.querySelector(".pfzoom"); ci.src = img.src;
+  const D = () => cc.clientWidth, base = () => D() / Math.min(img.naturalWidth, img.naturalHeight);
+  let z = 1, x = 0, y = 0;
+  const clamp = () => { const k = base() * z, w = img.naturalWidth * k, h = img.naturalHeight * k, mx = (w - D()) / 2, my = (h - D()) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); };
+  const paint = () => { clamp(); const k = base() * z; ci.style.width = img.naturalWidth * k + "px"; ci.style.height = img.naturalHeight * k + "px"; ci.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`; };
+  requestAnimationFrame(paint); if (!RM()) anim(o, [{opacity:0, transform:"translateY(30px)"},{opacity:1, transform:"none"}], 360, "cubic-bezier(.2,.85,.25,1)");
+  zr.addEventListener("input", () => { z = +zr.value; paint(); });
+  const pts = new Map(); let st = null;
+  cc.addEventListener("pointerdown", e => { cc.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); st = {x, y, z, p:[...pts.values()]}; });
+  cc.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const p = [...pts.values()];
+    if (p.length === 1 && st.p.length === 1) { x = st.x + p[0][0] - st.p[0][0]; y = st.y + p[0][1] - st.p[0][1]; }
+    else if (p.length >= 2 && st.p.length >= 2) { const d0 = Math.hypot(st.p[0][0] - st.p[1][0], st.p[0][1] - st.p[1][1]), d1 = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); z = Math.max(1, Math.min(4, st.z * d1 / (d0 || 1))); zr.value = z; }
+    paint(); });
+  const up = e => { pts.delete(e.pointerId); st = {x, y, z, p:[...pts.values()]}; }; cc.addEventListener("pointerup", up); cc.addEventListener("pointercancel", up);
+  cc.addEventListener("wheel", e => { e.preventDefault(); z = Math.max(1, Math.min(4, z * (e.deltaY < 0 ? 1.08 : .92))); zr.value = z; paint(); }, {passive:false});
+  o.addEventListener("click", async e => { const a = e.target.closest("[data-a]"); if (!a) return;
+    if (a.dataset.a === "ok") { const S = 360, cv = document.createElement("canvas"); cv.width = cv.height = S; const k = base() * z, s0 = D() / k, cx = img.naturalWidth / 2 - x / k, cy = img.naturalHeight / 2 - y / k;
+      cv.getContext("2d").drawImage(img, cx - s0 / 2, cy - s0 / 2, s0, s0, 0, 0, S, S); PF.photo = cv.toDataURL("image/jpeg", .86); pfSave(); pfAvatar(); pfRender(); }
+    if (!RM()) await anim(o, [{opacity:1},{opacity:0, transform:"translateY(30px)"}], 260, "ease-in"); URL.revokeObjectURL(img.src); o.remove(); }); });
 // fogli dal basso
 function pfSheet(html, onReady){ const o = document.createElement("div"); o.className = "pfveil"; o.innerHTML = `<div class="pfsheet"><div class="grab"></div>${html}</div>`; document.body.appendChild(o);
   const sh = o.firstElementChild, close = async () => { if (!RM()) { anim(o, [{opacity:1},{opacity:0}], 260, "ease-in"); await anim(sh, [{transform:"none"},{transform:"translateY(100%)"}], 280, "cubic-bezier(.5,0,.75,0)"); } o.remove(); };
@@ -6627,7 +6694,7 @@ vP.addEventListener("click", e => {
   const t = e.target.closest("[data-pf]"), tl = e.target.closest(".pftile[data-b]");
   if (tl) return pfOpen("b:" + tl.dataset.b);
   if (!t) return; const k = t.dataset.pf, b = PV.startsWith("b:") && PF.myb.find(x => x.id === PV.slice(2));
-  if (k === "fav") pfFav(); else if (k === "new") pfEdit(null); else if (k === "back") pfOpen("main"); else if (k === "edit" && b) pfEdit(b); else if (k === "pick" && b) pfPick(b);
+  if (k === "fav") pfFav(); else if (k === "med") pfMedals(); else if (k === "new") pfEdit(null); else if (k === "back") pfOpen("main"); else if (k === "edit" && b) pfEdit(b); else if (k === "pick" && b) pfPick(b);
 });
 vP.addEventListener("change", e => { if (e.target.id === "pfName") { PF.name = e.target.value.trim(); pfSave(); } });
 vP.addEventListener("keydown", e => { if (e.target.id === "pfName" && e.key === "Enter") e.target.blur(); });
