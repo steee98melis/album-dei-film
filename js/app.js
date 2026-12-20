@@ -4491,7 +4491,7 @@ async function toDrawer(id){
 }
 const drw = $("drw"), dgrid = $("dgrid");
 function renderDrawer(){
-  const items = drawerFilms().sort((a,b) => a.n - b.n);
+  const items = window.V2DSORT ? window.V2DSORT(drawerFilms()) : drawerFilms().sort((a,b) => a.n - b.n);
   dgrid.innerHTML = items.length ? items.map(f => `<div class="di" data-id="${esc(f.id)}"><div class="dcard"><div class="card${rc(f)}" data-id="${esc(f.id)}" role="button" tabindex="0" aria-label="${esc(f.t)}: apri la figurina">${pic(f)}</div></div><div class="dmeta"><b>${esc(f.t)}</b><span>${rk(f)}${pad(f.n)}</span></div></div>`).join("") : `<p class="dempty">Il cassetto è vuoto.</p>`;
 }
 function openDrawer(){
@@ -4584,6 +4584,7 @@ async function genericInsert(f, ti, slot){
   await anim(fly, kf, dur, f.r === "com" ? "cubic-bezier(.33,.0,.2,1)" : "linear");
   slot.innerHTML = filledSlot(f);
   slot.classList.remove("stick"); void slot.offsetWidth; slot.classList.add("stick");
+  { const cp = slot.querySelector(".cap"); if (cp && !RM() && !FASTALL) anim(cp, [{opacity:0, transform:"translateY(4px)"},{opacity:1, transform:"none"}], 420, "cubic-bezier(.2,.7,.3,1)", 160); }
   fly.remove();
 }
 let inserting = false;
@@ -6122,7 +6123,14 @@ async function temaInsert(n, slot){
   inserting = true; const f = it.f;
   if (FXC[f.id] && FXC[f.id].insert && !RM() && !FASTALL) await FXC[f.id].insert(f, ti, slot); else await genericInsert(f, ti, slot);
   TP.add(a.id + ":" + f.id); saveTP();
-  await lxuDone(slot); slot.outerHTML = temaFilled(it);
+  await lxuDone(slot);
+  // la carta resta dov'è (niente scatto): si aggiornano solo le classi e la didascalia, che compare piano
+  { const tmp = document.createElement("div"); tmp.innerHTML = temaFilled(it); const nw = tmp.firstElementChild, nc = nw && nw.querySelector(".cap"), card = slot.querySelector(".card"), ncard = nw && nw.querySelector(".card");
+    if (nw && nc && card && ncard) { const st = slot.classList.contains("stick");
+      [...nw.attributes].forEach(at => slot.setAttribute(at.name, at.value)); if (st) slot.classList.add("stick");
+      card.className = ncard.className; ["data-id", "aria-label"].forEach(k => { const v = ncard.getAttribute(k); if (v != null) card.setAttribute(k, v); });
+      slot.querySelectorAll(".cap").forEach(c => c.remove()); nw.querySelectorAll(".cap").forEach(c => { slot.appendChild(c); if (!RM() && !FASTALL) anim(c, [{opacity:0, transform:"translateY(4px)"},{opacity:1, transform:"none"}], 420, "cubic-bezier(.2,.7,.3,1)", 160); });
+    } else slot.outerHTML = temaFilled(it); }
   await anim(ti, [{width:"70px", marginRight:"0px", opacity:1},{width:"0px", marginRight:"-16px", opacity:0}], FASTALL ? 160 : 380, "cubic-bezier(.4,0,.2,1)");
   ti.remove(); temaMsg();
   if (!titems.children.length) { await anim(tray, [{transform:"translateY(0)"},{transform:"translateY(105%)"}], 500, "cubic-bezier(.4,0,.6,1)"); tray.hidden = true; tray.classList.remove("tmode"); document.body.classList.remove("placing"); TRAYMODE = null; }
@@ -6550,6 +6558,15 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
   let q = 0; const later = () => { cancelAnimationFrame(q); q = requestAnimationFrame(fit); };
   new ResizeObserver(later).observe(document.querySelector(".wrap")); addEventListener("resize", later);
   document.addEventListener("click", () => setTimeout(later, 60), true); later(); }
+
+// cassetto: ordine per carte trovate, anno o titolo; le immagini si caricano subito (prima alcune restavano vuote)
+{ const K = "albumfilm.drwsort"; let m = "found"; try { m = localStorage.getItem(K) || "found"; } catch(e) {}
+  window.V2DSORT = list => { if (m === "year") return list.sort((a, b) => a.y - b.y || a.n - b.n); if (m === "az") return list.sort((a, b) => a.t.localeCompare(b.t, "it", {sensitivity:"base"}));
+    const ord = [...drawer]; return list.sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); };
+  const box = drw.querySelector(".v2card"); if (box) { const d = document.createElement("div"); d.className = "v2dsort"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Ordina il cassetto");
+    d.innerHTML = [["found", "Trovate"], ["year", "Anno"], ["az", "A–Z"]].map(([k, l]) => `<button type="button" data-s="${k}"${k === m ? ' class="on"' : ""}>${l}</button>`).join(""); box.appendChild(d);
+    d.addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (!b) return; m = b.dataset.s; try { localStorage.setItem(K, m); } catch(e) {} d.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderDrawer(); }); }
+  const _rd2 = renderDrawer; renderDrawer = function(){ _rd2(); dgrid.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; }); }; }
 
 /* ===/V2=== */
 }
