@@ -615,3 +615,16 @@ body.v2 .rplk.on .rplt{font:400 18px/1.25 'Spectral',Georgia,serif;font-style:no
 body.v2 .rplk:not(.on){background:none;border-style:dashed}
 body.v2 .rpanel .rpf{flex:none;align-items:center}body.v2 .rpanel .rpf .rpfb{align-self:center}
 body.v2 .rpanel .v2lklogo,body.v2 .rpanel .rphead.v2lk{flex:none}
+
+/* strisce laterali: parte del bordo, seguono gli angoli arrotondati */
+.v2card::before,
+body.v2 .dec::before,
+body.v2 .trow::before,
+body.v2 .tgrp .tcov::before,
+body.v2 #tSet .thd::before,
+.pftile::before,
+.pfthd::before,
+body.v2 .rphead.v2lk::before{inset:0!important;width:auto!important;height:auto!important;border:0!important;border-radius:inherit!important;box-shadow:none!important;background:linear-gradient(90deg,var(--c,var(--acc)) var(--stw,6px),transparent var(--stw,6px))!important;pointer-events:none;opacity:1!important}
+.v2card,body.v2 #tSet .thd{--stw:9px}body.v2 .dec{--stw:8px}.pftile{--stw:5px}.pfthd,body.v2 .rphead.v2lk{--stw:7px}
+:root[data-theme="dark"] :is(.v2card,body.v2 .dec,body.v2 .trow,body.v2 .tgrp .tcov,body.v2 #tSet .thd){--stw:4px}
+body.v2 .tcov .timg::before{content:none!important}
