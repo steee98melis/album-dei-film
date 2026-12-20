@@ -6541,6 +6541,16 @@ $("tList").addEventListener("click", e => { if (e.target.closest(".tcov")) windo
 { const _ot = openTema; openTema = async function(id, img){ await _ot(id, img); const a = ALLB.find(x => x.id === id);
   if (a && a.aut && TEMA === id) { const d = dirById(a.id); if (d && dirUnlocked(d) && !RG.opened.has(d.id) && !RG.found.has(d.id)) { await new Promise(r => setTimeout(r, 400)); await checkDirUnlock(a); } } }; }
 
+// se la pagina sta tutta nello schermo resta ferma: niente scorrimento a vuoto
+{ const de = document.documentElement, nav = document.querySelector(".nav");
+  const fit = () => { const v = [...document.querySelectorAll("#vHome, .view")].find(x => !x.hidden && x.getClientRects().length); if (!v) return;
+    let b = 0; for (const c of v.children) { if (c.hidden || !c.getClientRects().length) continue; const r = c.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }
+    const need = b + scrollY + (nav ? nav.offsetHeight : 0) + 12, lock = need <= innerHeight + 1;
+    if (lock !== de.classList.contains("v2nos")) { de.classList.toggle("v2nos", lock); if (lock) scrollTo(0, 0); } };
+  let q = 0; const later = () => { cancelAnimationFrame(q); q = requestAnimationFrame(fit); };
+  new ResizeObserver(later).observe(document.querySelector(".wrap")); addEventListener("resize", later);
+  document.addEventListener("click", () => setTimeout(later, 60), true); later(); }
+
 /* ===/V2=== */
 }
 
