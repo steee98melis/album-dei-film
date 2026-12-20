@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script src="pins.js"></script>
+<style>
+:root{--bg:#EEEBE5;--surface:#F7F5F1;--ink:#2C2B28;--muted:#8C877D;--line:#DCD7CE;--acc:#a8823a;--acct:#fff;--frame:#FBFAF7;--slot:#d0cabe;--sh:rgba(60,50,35,.12);--rad:14px}
+:root[data-theme=dark]{--bg:#0b0b0b;--surface:#161616;--ink:#f3eee4;--muted:#8a857c;--line:#262626;--acc:#c9a24a;--acct:#14110a;--frame:#f3eee4;--slot:#2f2f2f;--sh:rgba(0,0,0,.5);--rad:6px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.4 'Instrument Sans',system-ui,sans-serif;width:390px}
+.top{padding:60px 18px 0;position:relative}
+.logo{font:600 italic 27px/.95 'Fraunces',Georgia,serif;text-align:center}.logo small{display:block;font-size:13px}
+.sub{border-bottom:1px solid var(--line);padding-bottom:12px;height:70px;display:flex;align-items:center;justify-content:center}
+.page{padding:16px 18px 110px}body.full .page{padding-bottom:30px}
+h2{font:400 21px/1.1 'Spectral',Georgia,serif;margin:26px 0 12px;display:flex;align-items:baseline;justify-content:space-between}
+h2 small{font:600 13px 'Instrument Sans';color:var(--muted)}
+/* testata profilo */
+.ph{display:flex;align-items:center;gap:16px}
+.av{position:relative;width:92px;height:92px;border-radius:50%;background:url(../../posters/totoro.jpg) center 30%/cover;border:4px solid var(--surface);box-shadow:0 0 0 1px var(--line),0 6px 16px var(--sh);flex:none}
+.av.empty{background:linear-gradient(145deg,#d9d3c8,#bfb7a9)}
+:root[data-theme=dark] .av.empty{background:linear-gradient(145deg,#3a3835,#222)}
+.av .cam{position:absolute;right:-4px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--acct);display:grid;place-items:center;border:3px solid var(--bg)}
+.av .cam svg{width:16px;height:16px}
+.pn{font:400 26px/1.1 'Spectral',Georgia,serif}
+.pc{color:var(--muted);font-size:13px;margin-top:4px}
+.years{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font:600 13px 'Instrument Sans'}
+.years i{width:10px;height:22px;border-radius:3px;background:#E0A82E}
+.years b{font:italic 400 15px 'Spectral',serif}
+/* carta preferita */
+.fav{position:relative;display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:16px;overflow:hidden}
+.fav::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 50%,rgba(201,162,74,.28),transparent 55%)}
+.card{position:relative;background:var(--frame);padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.25);flex:none}
+.card i{display:block;background:center/cover;aspect-ratio:1/1.47}
+.card.myth{background:linear-gradient(135deg,#f6e2a0,#b8892f 50%,#f3d98c)}
+.card.leg{background:linear-gradient(135deg,#bfe6ff,#e6c8ff 40%,#fff3b0 70%,#c8ffd6)}
+.card.rare{background:linear-gradient(135deg,#e9edf2,#9aa6b3 50%,#eef2f6)}
+.fav .card{width:104px;transform:rotate(-3deg)}
+.fav .t{position:relative}
+.fav .k{font:700 11px 'Instrument Sans';letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.fav .n{font:italic 600 21px/1.15 'Fraunces',serif;margin:6px 0 4px}
+.fav .m{color:var(--muted);font-size:13px}
+.fav .ch{margin-top:10px;font:600 13px 'Instrument Sans';color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 12px;display:inline-block;background:var(--bg)}
+.favempty{border:2px dashed var(--acc);border-radius:var(--rad);padding:22px;text-align:center;color:var(--muted)}
+/* medaglie */
+.med{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.md{text-align:center;font-size:11px;color:var(--muted)}
+.md .c{width:64px;height:64px;margin:0 auto 6px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.md .c svg{width:100%;height:100%;display:block;overflow:visible}
+.md.lock .c{filter:brightness(0) opacity(.25)}
+:root[data-theme=dark] .md.lock .c{filter:brightness(0) invert(1) opacity(.13)}
+.md .gen{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d6a640 45%,#7e5614);display:grid;place-items:center;border:3px solid #f1d78c;box-sizing:border-box}
+.md .gen span{width:70%;height:70%;border-radius:50%;background:center/cover;border:2px solid #7e5614}
+.md b{display:block;color:var(--ink);font-weight:600;font-size:12px}
+.more{display:block;margin:14px auto 0;font:600 13px 'Instrument Sans';color:var(--muted);text-align:center}
+/* raccoglitori personali */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{position:relative;aspect-ratio:1/1.12;border-radius:var(--rad);overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c);z-index:2}
+.tile .im{position:absolute;inset:0;background:center/cover}
+.tile .im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.82))}
+.tile .nm{position:absolute;left:12px;right:8px;bottom:26px;color:#fff;font:400 15px/1.1 'Spectral',serif;z-index:1}
+.tile .cn{position:absolute;left:12px;bottom:9px;color:#ddd;font-size:11px;z-index:1}
+.tile.new{border:2px dashed var(--line);background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font:600 12px 'Instrument Sans'}
+.tile.new::before{display:none}
+.tile.new span{width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--acct);display:grid;place-items:center;font-size:24px;line-height:1}
+/* barra in basso */
+body.full .nav{position:relative}
+.nav{position:fixed;left:0;width:390px;bottom:0;height:84px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:14px;z-index:20}
+.nav svg{width:28px;height:28px;stroke:var(--muted);fill:none;stroke-width:1.8}
+/* fogli */
+.veil{position:fixed;inset:0;width:390px;background:rgba(10,9,8,.45);z-index:30}
+.sheet{position:fixed;left:0;width:390px;bottom:0;background:var(--bg);border-radius:22px 22px 0 0;z-index:31;padding:10px 18px 34px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h3{margin:0 0 14px;font:400 23px 'Spectral',serif}
+label{display:block;font:600 12px 'Instrument Sans';color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 6px}
+.in{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--ink)}
+.in.ta{min-height:86px;line-height:1.45}
+.in .ph2{color:var(--muted)}
+.cols{display:flex;gap:10px}
+.cols i{width:30px;height:30px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.cols i.on{box-shadow:0 0 0 2px var(--ink)}
+.btn{display:block;margin-top:20px;background:var(--acc);color:var(--acct);text-align:center;font:700 16px 'Instrument Sans';padding:14px;border-radius:99px}
+.btn.sec{background:none;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+/* scelta carte */
+.srch{display:flex;align-items:center;gap:8px}
+.chips{display:flex;gap:8px;margin:12px 0}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 11px;font:600 12px 'Instrument Sans';color:var(--muted)}
+.chips span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pick .card{width:100%;padding:3px}
+.pick .ck{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--acct);font:700 12px/22px 'Instrument Sans';text-align:center;border:2px solid var(--bg)}
+.pick .off{opacity:.45}
+.bar2{position:fixed;left:0;width:390px;bottom:0;padding:14px 18px 30px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;z-index:32}
+.bar2 b{font:700 15px 'Instrument Sans'}
+.bar2 .btn{margin:0;padding:11px 20px}
+/* dentro raccoglitore personale */
+.thd{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:16px 16px 16px 22px;overflow:hidden}
+.thd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.thd h3{margin:0;font:400 23px/1.1 'Spectral',serif;padding-right:40px}
+.thd p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.thd .ed{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.thd .cnt{margin-top:10px;font:600 13px 'Instrument Sans';color:var(--muted)}.thd .cnt b{color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;margin-top:16px}
+.sl{position:relative}
+.sl .card{width:100%}
+.sl .no{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+.sl.drag .card{transform:scale(1.08) rotate(-3deg);box-shadow:0 16px 30px rgba(0,0,0,.35);z-index:3}
+.sl.gap .card{opacity:0}.sl.gap{border:2px dashed var(--acc);border-radius:4px}
+.hint{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+.addc{border:2px dashed var(--line);border-radius:4px;aspect-ratio:1/1.47;display:grid;place-items:center;color:var(--muted);font:600 12px 'Instrument Sans';text-align:center}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+const q = new URLSearchParams(location.search), S = q.get("s") || "profilo";
+document.documentElement.dataset.theme = q.get("t") || "light";
+const P = id => `../../posters/${id}.jpg`;
+const card = (id, r = "") => `<div class="card ${r}"><i style="background-image:url(${P(id)})"></i></div>`;
+const TOPB = `<div class="top"><div class="sub"><div class="logo">Album<small>dei film</small></div></div></div>`;
+const nav = `<div class="nav"><svg viewBox="0 0 24 24"><path d="M5 4v16M9 4v16M13 5l4 15M3 20h18"/></svg><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>`;
+const medals = [["ghibli","Film Ghibli",1],["pixar","Pixar",1],["disney","Classici Disney",0],["db","Dragon Ball",0],["dw","DreamWorks",0],["mcu","Marvel",0]];
+const gen = [["neo","Neorealismo","roma",1],["kubrick","Kubrick","2001",0]];
+const medHTML = (all) => `<div class="med">${medals.slice(0, all ? 6 : 3).map(([id, n, ok]) => `<div class="md${ok ? "" : " lock"}"><div class="c">${PINSVG[id]}</div><b>${n}</b>${ok ? "completato" : "da completare"}</div>`).join("")}${gen.slice(0, all ? 2 : 1).map(([id, n, p, ok]) => `<div class="md${ok ? "" : " lock"}"><div class="c"><div class="gen"><span style="background-image:url(${P(p)})"></span></div></div><b>${n}</b>${ok ? "completato" : "da completare"}</div>`).join("")}</div>`;
+const myb = [["Film per la pioggia","#5d7fa8","totoro",9],["Notti horror","#7a2f3a","shining",6],["Con papà","#a8823a","bttf",12]];
+let h = "";
+if (S === "profilo" || S === "vuoto") {
+  const empty = S === "vuoto";
+  h = TOPB + `<div class="page">
+  <div class="ph"><div class="av${empty ? " empty" : ""}"><div class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div></div>
+   <div><div class="pn">Ste</div><div class="pc">${empty ? "Tocca la foto per sceglierne una" : "238 carte · 4 raccoglitori completati"}</div>
+   <div class="years"><i></i>Sei un tipo da <b>Anni Novanta</b></div></div></div>
+  <h2>La mia carta</h2>
+  ${empty ? `<div class="favempty"><div style="font:400 19px 'Spectral',serif;color:var(--ink);margin-bottom:6px">Il film che ti rappresenta</div>Tocca qui e scegli una sola carta tra quelle che hai.</div>` :
+  `<div class="fav">${card("spirited","leg")}<div class="t"><div class="k">Il mio film</div><div class="n">La città incantata</div><div class="m">Hayao Miyazaki · 2001</div><span class="ch">Cambia</span></div></div>`}
+  <h2>Medaglie <small>2 / 23</small></h2>${medHTML()}<span class="more">Vedi tutte ›</span>
+  <h2>I miei raccoglitori <small>2</small></h2>
+  <div class="grid">${myb.slice(0, 2).map(([n, c, p, k]) => `<div class="tile" style="--c:${c}"><div class="im" style="background-image:url(${P(p)})"></div><div class="nm">${n}</div><div class="cn">${k} carte</div></div>`).join("")}<div class="tile new"><span>+</span>Nuovo</div></div>
+  </div>` + nav;
+}
+if (S === "crea") {
+  h = TOPB + `<div class="page"></div>` + nav + `<div class="veil"></div><div class="sheet"><div class="grab"></div><h3>Nuovo raccoglitore</h3>
+  <label>Titolo</label><div class="in">Film per la pioggia</div>
+  <label>Didascalia</label><div class="in ta">I film che rimetto ogni volta che fuori diluvia: coperta, tè caldo e niente fretta.</div>
+  <label>Colore</label><div class="cols">${["#5d7fa8","#7a2f3a","#a8823a","#3f8f5a","#7b5ea8","#8c877d"].map((c, i) => `<i style="--c:${c}"${i ? "" : ' class="on"'}></i>`).join("")}</div>
+  <span class="btn">Scegli le carte</span><span class="btn sec">Annulla</span></div>`;
+}
+if (S === "scegli") {
+  const ids = [["totoro","leg",1],["kiki","",2],["amelie","rare",3],["lalaland","",0],["ponyo","",4],["paddington","",0],["up","rare",5],["howl","myth",6],["coco","",0],["yourname","rare",7],["porco","",8],["cinemaparadiso","myth",9]];
+  h = `<div class="top" style="padding-top:60px"><div style="display:flex;align-items:center;justify-content:space-between;height:44px"><span style="font:600 15px 'Instrument Sans';color:var(--muted)">‹ Indietro</span><span style="font:400 19px 'Spectral',serif">Film per la pioggia</span><span style="width:60px"></span></div></div>
+  <div class="page" style="padding-top:8px"><div class="in srch"><span class="ph2">Cerca tra le tue carte</span></div>
+  <div class="chips"><span class="on">Tutte</span><span>Per decennio</span><span>Per raccoglitore</span></div>
+  <div class="pick">${ids.map(([id, r, k]) => `<div style="position:relative">${card(id, r + (k ? "" : " off"))}${k ? `<span class="ck">${k}</span>` : ""}</div>`).join("")}</div></div>
+  <div class="bar2"><b>9 carte scelte</b><span class="btn">Fatto</span></div>`;
+}
+if (S === "dentro") {
+  const ids = [["totoro","leg"],["kiki",""],["amelie","rare"],["ponyo",""],["up","rare"],["howl","myth"]];
+  h = TOPB + `<div class="page"><div class="thd" style="--c:#5d7fa8"><h3>Film per la pioggia</h3><p>I film che rimetto ogni volta che fuori diluvia: coperta, tè caldo e niente fretta.</p><div class="ed"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div class="cnt"><b>9</b> carte</div></div>
+  <div class="slots">${ids.map(([id, r], i) => `<div class="sl${i === 1 ? " gap" : ""}${i === 4 ? " drag" : ""}">${card(i === 1 ? "kiki" : id, r)}<div class="no"><span>${i + 1}</span><span>${i === 4 ? "" : ""}</span></div></div>`).join("")}<div class="sl"><div class="addc">+<br>Aggiungi<br>carte</div></div></div>
+  <div class="hint">Tieni premuta una carta e trascinala per cambiarne l'ordine</div></div>` + nav;
+}
+if (S === "medaglie") {
+  h = TOPB + `<div class="page"><h2 style="margin-top:6px">Medaglie <small>2 / 23</small></h2><p style="color:var(--muted);font-size:13.5px;margin:-4px 0 16px">Ogni raccoglitore completato ti dà la sua medaglia. Quelle scure sono ancora da vincere.</p>
+  <div style="font:600 12px 'Instrument Sans';color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:6px 0 10px">Studi e saghe</div>${`<div class="med">${medals.map(([id, n, ok]) => `<div class="md${ok ? "" : " lock"}"><div class="c">${PINSVG[id]}</div><b>${n}</b>${ok ? "20 dic 2026" : "16 / 24"}</div>`).join("")}</div>`}
+  <div style="font:600 12px 'Instrument Sans';color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px">Movimenti</div><div class="med">${[["Espressionismo","caligari",0],["Neorealismo","roma",1],["Nouvelle Vague","400colpi",0]].map(([n, p, ok]) => `<div class="md${ok ? "" : " lock"}"><div class="c"><div class="gen"><span style="background-image:url(${P(p)})"></span></div></div><b>${n}</b>${ok ? "18 dic 2026" : "3 / 8"}</div>`).join("")}</div>
+  <div style="font:600 12px 'Instrument Sans';color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px">Autori</div><div class="med">${[["Fellini","dolcevita"],["Kurosawa","settesamurai"],["Miyazaki","totoro"],["Kubrick","2001"]].map(([n, p]) => `<div class="md lock"><div class="c"><div class="gen"><span style="background-image:url(${P(p)})"></span></div></div><b>${n}</b>da completare</div>`).join("")}</div></div>` + nav;
+}
+if (["profilo","vuoto","medaglie"].includes(S)) document.body.classList.add("full");
+document.getElementById("app").innerHTML = h;
+</script></body></html>

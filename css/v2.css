@@ -589,3 +589,29 @@ body.v2 .lnb{gap:10px}
 body.v2 .lnb button{padding:12px 20px;font-weight:700}
 body.v2 .lnread{background:var(--acc);color:var(--acct)}
 body.v2 .lnlater{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* carta preferita: avviso nella home */
+.v2fn .v2fnc{width:120px;margin:16px auto 0}
+.v2fn .v2fnc .lkmini{width:100%;margin:0;box-shadow:0 0 0 2px var(--acc),0 0 26px rgba(201,162,74,.45)}
+.v2fn h4{margin:16px 0 6px!important}
+.v2fnp{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.4}
+/* collegamenti nel nuovo stile */
+body.v2 .v2lklogo{margin:0 18px}
+body.v2 .rphead.v2lk{position:relative;display:block;margin:14px 18px 0;background:var(--surface);border:1px solid var(--line)!important;border-radius:var(--rad);padding:16px 16px 14px 24px;overflow:hidden}
+body.v2 .rphead.v2lk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--acc)}
+body.v2 .rphead.v2lk .rpback{display:none}
+body.v2 .rphead.v2lk h3{font:400 26px/1.1 'Spectral',Georgia,serif!important;margin:0}
+body.v2 .rphead.v2lk h3 .lkti,body.v2 .rphead.v2lk h3 svg{width:28px;height:22px}
+body.v2 .rphead.v2lk .rpc{margin:8px 0 0;font-size:13px;color:var(--muted)}body.v2 .rphead.v2lk .rpc b{font-size:15px;color:var(--ink)}
+.v2lkbar{height:5px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}.v2lkbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+body.v2 .rpanel .rpf{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 12px;margin:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+body.v2 .rpanel .rpf::-webkit-scrollbar{display:none}
+body.v2 .rpfb{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+body.v2 .rpfb.on{background:var(--acc);color:var(--acct);border-color:var(--acc)}
+body.v2 .rpbody{padding:16px 18px}
+body.v2 .rpsec h4{color:var(--acc)}
+body.v2 .rplk{border-radius:var(--rad);padding:12px 14px;gap:12px}
+body.v2 .rplk.on .rplt{font:400 18px/1.25 'Spectral',Georgia,serif;font-style:normal;color:var(--ink)}
+body.v2 .rplk:not(.on){background:none;border-style:dashed}
+body.v2 .rpanel .rpf{flex:none;align-items:center}body.v2 .rpanel .rpf .rpfb{align-self:center}
+body.v2 .rpanel .v2lklogo,body.v2 .rpanel .rphead.v2lk{flex:none}

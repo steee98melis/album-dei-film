@@ -6397,9 +6397,7 @@ function v2found(list, placedNow){
   o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
   // la carta preferita trovata: segnata nella griglia e annunciata con un avviso tutto suo
   { const fh = window.V2FAVHIT && window.V2FAVHIT(list); if (fh) { const i = list.indexOf(fh), cc = o.querySelectorAll(".v2fc")[i]; if (cc) cc.classList.add("v2fav");
-    const bn = document.createElement("div"); bn.className = "v2favb"; bn.innerHTML = `<div class="bx"><div class="rays"></div><div class="card${rc(fh)}">${pic(fh, true)}</div><div class="k">La tua carta preferita</div><div class="n">${esc(fh.t)}</div><p>L'hai appena trovata in una bustina: ora ha il suo posto nel profilo.</p></div>`; o.appendChild(bn);
-    const bx = bn.firstElementChild; if (!RM()) { anim(bn, [{opacity:0},{opacity:1}], 300, "ease-out", 500); anim(bx, [{transform:"scale(.2)", opacity:0},{transform:"scale(1.05)", opacity:1, offset:.7},{transform:"scale(1)", opacity:1}], 620, "cubic-bezier(.2,.9,.3,1)", 500); }
-    bn.addEventListener("click", async () => { if (!RM()) { anim(bn, [{opacity:1},{opacity:0}], 340, "ease-in"); await anim(bx, [{transform:"scale(1)", opacity:1},{transform:"scale(.2)", opacity:0}], 340, "cubic-bezier(.5,0,.75,0)"); } bn.remove(); }); } }
+    window.V2FAVPEND = fh; } }
   if (!RM()) o.querySelectorAll(".v2fc").forEach((c, i) => anim(c, [{opacity:0, transform:"translateY(14px) scale(.9)"},{opacity:1, transform:"none"}], 380, "cubic-bezier(.2,1.2,.3,1)", 80 + i*40));
   o.querySelector(".v2go").onclick = async e => { const bt = e.currentTarget; if (bt.disabled) return; bt.disabled = true; FAST = false;
     const br = bt.getBoundingClientRect(), bx = br.left + br.width/2, by = br.top + br.height/2;
@@ -6415,7 +6413,7 @@ function v2found(list, placedNow){
           .then(() => anim(g, [{transform:`translate(${dx}px,${dy}px) scale(.8)`, opacity:1},{transform:`translate(${dx}px,${by - cy}px) scale(.15)`, opacity:0}], 360, "cubic-bezier(.55,0,.75,.3)", 150 + (N - 1 - i)*(180/Math.max(1, N))))
           .then(() => g.remove()); });
       await Promise.all(jobs); anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.15)"},{transform:"translateX(-50%) scale(1)"}], 220, "ease-out"); await new Promise(r => setTimeout(r, 220)); await anim(bt, [{transform:"translateX(-50%) scale(1)"},{transform:"translateX(-50%) scale(1.25)", offset:.4},{transform:"translateX(-50%) scale(0)", opacity:0}], 420, "cubic-bezier(.4,0,.6,1)"); }
-    o.classList.remove("on"); setTimeout(() => { o.hidden = true; o.innerHTML = ""; }, 300); v2settle(placedNow, nd); };
+    o.classList.remove("on"); setTimeout(() => { o.hidden = true; o.innerHTML = ""; }, 300); v2settle(placedNow, nd); if (window.V2FAVPEND) setTimeout(v2favNote, 900); };
 }
 // le carte volano verso i loro decenni: le tessere si illuminano con quante ne sono arrivate
 function v2settle(pl, nd){
@@ -6832,6 +6830,25 @@ window.V2FIT = () => (window.V2FITS || []).forEach(f => f());
   const fit = () => { const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); de.style.setProperty("--kb", kb + "px"); de.style.setProperty("--vvh", vv.height + "px"); };
   vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
   document.addEventListener("focusin", e => { const t = e.target; if (!t.matches || !t.matches("input:not([type=range]):not([type=file]), textarea")) return; setTimeout(() => t.scrollIntoView({block:"center", behavior:"smooth"}), 320); }); } }
+
+// la carta preferita trovata: avviso a comparsa nella home, in fila con gli altri
+async function v2favNote(){
+  const f = window.V2FAVPEND; if (!f) return; window.V2FAVPEND = null;
+  while (lkBusy() || !lkNote.hidden || lkQueue.length || NOTEFF) await new Promise(r => setTimeout(r, 400));
+  NOTEFF = true;
+  try { await new Promise(res => { const o = document.createElement("div"); o.className = "lknote v2fn"; o.innerHTML = `<div class="lnbox"><span class="lnnew">Carta preferita</span><div class="v2fnc">${miniHTML(f, true)}</div><h4>${esc(f.t)}</h4><p class="v2fnp">L'hai appena trovata in una bustina: ora ha il suo posto nel profilo.</p><div class="lnb"><button type="button" class="lnread" data-a="pf">Vai al profilo</button><button type="button" class="lnlater" data-a="ok">Chiudi</button></div></div>`;
+    document.body.appendChild(o); const bx = o.firstElementChild; requestAnimationFrame(() => o.classList.add("on"));
+    if (!RM()) anim(bx, [{transform:"scale(.2)", opacity:0},{transform:"scale(1.04)", opacity:1, offset:.7},{transform:"scale(1)", opacity:1}], 520, "cubic-bezier(.2,.9,.3,1)");
+    o.addEventListener("click", async e => { const a = e.target.closest("[data-a]"); if (!a && e.target !== o) return; o.classList.remove("on");
+      if (!RM()) await anim(bx, [{transform:"scale(1)", opacity:1},{transform:"scale(.2)", opacity:0}], 320, "cubic-bezier(.5,0,.75,0)"); o.remove(); res(); if (a && a.dataset.a === "pf") pfOpen("main"); }); }); }
+  finally { NOTEFF = false; } lkTry(); }
+// pagina dei collegamenti nel nuovo stile: logo in alto, scheda con conteggio e barra, filtri sotto
+{ const _or = openRarity; openRarity = function(k, ...a){ const r = _or.call(this, k, ...a); if (k === "links") v2lkHead(); return r; }; }
+function v2lkHead(){ const box = rpanel.querySelector(".rpbox"), hd = box && box.querySelector(".rphead"); if (!hd || hd.classList.contains("v2lk")) return;
+  hd.classList.add("v2lk"); box.insertAdjacentHTML("afterbegin", `<div class="v2sub v2lklogo">${$("v2sub").innerHTML}</div>`);
+  const c = hd.querySelector(".rpc"), got = +((c && c.querySelector("b")) ? c.querySelector("b").textContent : 0), tot = LINKS.length;
+  if (c) { c.innerHTML = `<b>${got}</b> / ${tot} scoperti`; c.insertAdjacentHTML("afterend", `<div class="v2lkbar"><i style="width:${Math.round(got / tot * 100)}%"></i></div>`); }
+  const f = hd.querySelector(".rpf"); if (f) hd.after(f); }
 
 /* ===/V2=== */
 }
