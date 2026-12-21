@@ -6403,7 +6403,7 @@ function v2found(list, placedNow){
   let o = $("v2found"); if (!o) { o = document.createElement("div"); o.id = "v2found"; o.className = "v2found"; document.body.appendChild(o); }
   const nu = list.filter(f => V2DUP.has(f.id)).length, nd = list.filter(f => V2UNSEEN.has(f.id) && !V2DUP.has(f.id)).length, na = list.length - nd - nu, nb = Math.round(list.length/3) || 1;
   o.innerHTML = `<div class="v2fin"><h1>Carte trovate</h1><p class="v2fs">${nb === 1 ? "1 bustina" : nb + " bustine"} · ${list.length === 1 ? "1 carta" : list.length + " carte"}</p>
-    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span>${nu ? `<span><b>${nu}</b> doppion${nu === 1 ? "e" : "i"}</span>` : ""}</div>
+    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span>${nu ? `<span><b>${nu}</b> doppion${nu === 1 ? "e" : "i"}</span>` : ""}${V2DUPPTS ? `<span class="v2ptc"><b>+${V2DUPPTS}</b> punti</span>` : ""}</div>
     <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2DUP.has(f.id) ? " dup" : V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}${V2DUP.has(f.id) ? '<em class="v2dup">Doppione</em>' : ""}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
     <button type="button" class="v2go" aria-label="Metti le carte nell'album">${$("nTemi").querySelector("svg") ? $("nTemi").querySelector("svg").outerHTML : ""}</button>`;
   o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
@@ -6978,6 +6978,136 @@ kiosk.addEventListener("click", async e => {
   if (list && list.bxd) { const c = V2C.dark[list.bxd]; pk.dataset.dec = list.bxd; [[.78, "--bc1"], [.42, "--bc2"], [.6, "--bc3"], [.32, "--bc4"], [1.25, "--bcy"]].forEach(([k, v]) => pk.style.setProperty(v, bxSh(c, k))); pk.style.setProperty("--bdy", `"${list.bxd}"`); }
   else { delete pk.dataset.dec; }
   _o(list); }; }
+
+
+/* ---------- punti e traguardi ---------- */
+const PTIC = {"lvl250": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"14\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"21.0\" y=\"10.0\" width=\"29.9\" height=\"23.8\" rx=\"2.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"36.0\" y=\"57.1\" text-anchor=\"middle\" font-family=\"'Instrument Sans', sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#f3eee4\">250</text></svg>", "lvl500": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"14\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"21.0\" y=\"10.0\" width=\"29.9\" height=\"23.8\" rx=\"2.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"36.0\" y=\"57.1\" text-anchor=\"middle\" font-family=\"'Instrument Sans', sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#f3eee4\">500</text></svg>", "lvl750": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"14\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"21.0\" y=\"10.0\" width=\"29.9\" height=\"23.8\" rx=\"2.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"36.0\" y=\"57.1\" text-anchor=\"middle\" font-family=\"'Instrument Sans', sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#f3eee4\">750</text></svg>", "lvl1.000": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"14\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"21.0\" y=\"10.0\" width=\"29.9\" height=\"23.8\" rx=\"2.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"36.0\" y=\"57.1\" text-anchor=\"middle\" font-family=\"'Instrument Sans', sans-serif\" font-weight=\"700\" font-size=\"11.5\" fill=\"#f3eee4\">1.000</text></svg>", "h100": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"3\" y=\"15\" width=\"32\" height=\"48\" rx=\"4.8\" fill=\"var(--ptbg)\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"9\" width=\"38\" height=\"57\" rx=\"5.7\" fill=\"var(--ptbg)\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"19\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"var(--ptbg)\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26.0\" y=\"10.0\" width=\"29.9\" height=\"23.8\" rx=\"2.6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"41.0\" y=\"57.1\" text-anchor=\"middle\" font-family=\"'Instrument Sans', sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#f3eee4\">+100</text></svg>", "leg": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"14\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"url(#ptrb)\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "myth": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"14\" y=\"3\" width=\"44\" height=\"66\" rx=\"6.6\" fill=\"url(#ptgd)\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "chain": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"4\" y=\"25\" width=\"40\" height=\"22\" rx=\"11\" transform=\"rotate(-35 24 36)\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"28\" y=\"25\" width=\"40\" height=\"22\" rx=\"11\" transform=\"rotate(-35 48 36)\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"4\"/></svg>", "link": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><rect x=\"2\" y=\"2\" width=\"30\" height=\"44\" rx=\"4.5\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"26\" width=\"30\" height=\"44\" rx=\"4.5\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 50 C17 64 30 62 40 48\" stroke=\"#f3eee4\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\".5 5.5\" fill=\"none\"/></svg>", "chair": "<svg class=\"ptic\" viewBox=\"0 0 72 72\"><g transform=\"translate(3 3) scale(.92)\"><path d=\"M16 6l-2 36M56 6l2 36\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 12c14 5 28 5 42 0v16c-14 5-28 5-42 0z\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 42h56\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 68L54 42M58 68L18 42\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g transform=\"translate(58 12)\"><circle r=\"10\" fill=\"var(--ptbg)\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-4.5 0l3 3 6-6\" fill=\"none\" stroke=\"#f3eee4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></svg>", "DEFS": "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs><linearGradient id=\"ptrb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6c6e0\"/><stop offset=\"0.35\" stop-color=\"#c4e4f7\"/><stop offset=\"0.65\" stop-color=\"#d5f0cb\"/><stop offset=\"1\" stop-color=\"#f8e7b8\"/></linearGradient><linearGradient id=\"ptgd\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3dfa6\"/><stop offset=\"0.5\" stop-color=\"#dcb86a\"/><stop offset=\"1\" stop-color=\"#f6e8c2\"/></linearGradient></defs></svg>"};
+document.body.insertAdjacentHTML("beforeend", PTIC.DEFS);
+const PTK = "albumfilm.pt";
+let PT = null; try { PT = JSON.parse(localStorage.getItem(PTK) || "null"); } catch(e) {}
+const ptSave = () => { try { localStorage.setItem(PTK, JSON.stringify(PT)); } catch(e) {} };
+const ptFmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const PTDUP = {com:1, rare:3, leg:8, myth:20};
+const PTLV = [[250, 500], [500, 1000], [750, 2000], [1000, 3000]];
+const ptBinPts = n => n <= 10 ? 300 : n <= 25 ? 500 : n <= 40 ? 700 : 1000;
+const PTGOLD = "#e2bd66";
+const ptFound = () => FILMS.filter(f => f.n && isFound(f));
+const ptDecFilms = d => (byDec[d] || []).filter(f => f.n);
+const ptCard = (f, fr) => `<span class="ptrc" style="--fr:${fr}">${pic(f)}</span>`;
+const ptDecTile = (d, check) => { const c = V2C.light[d], all = ptDecFilms(d).length;
+  return `<svg class="ptic" viewBox="0 0 72 72"><rect x="2" y="4" width="64" height="64" rx="10" fill="#f3eee4"/><path d="M12 4h-0a10 10 0 0 0-10 10v44a10 10 0 0 0 10 10z" fill="${c}"/><rect x="2" y="4" width="6" height="64" fill="${c}" clip-path="inset(0 round 10px)"/><text x="15" y="28" font-family="Spectral, Georgia, serif" font-size="18" fill="#2a2420">${d}</text><text x="15" y="40" font-family="Instrument Sans, sans-serif" font-size="7" fill="#8a857c">${esc(NAMES[d].length > 16 ? NAMES[d].slice(0, 15) + "…" : NAMES[d])}</text><rect x="15" y="49" width="42" height="4" rx="2" fill="${c}"/><text x="15" y="62" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="7.5" fill="#2a2420">${all}/${all}</text>${check ? '<g transform="translate(62 10)"><circle r="9" fill="#e2bd66" stroke="#2a2420" stroke-width="2"/><path d="M-4 0l3 3 5.5-5.5" fill="none" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>' : ""}</svg>`; };
+const ptBc = a => V2RCOL[a.aut ? "aut" : a.mov ? "mov" : "studi"] || PTGOLD;
+const ptBinTile = (a, check) => { const col = ptBc(a);
+  return `<span class="ptbt" style="--c:${col}"><span class="im" style="${a.img ? `background-image:url('temi/${a.img}.jpg')` : ""}"></span><span class="bar"></span><b>Completo</b>${check ? '<i class="ok"></i>' : ""}</span>`; };
+// tutti i traguardi, raggiunti e non, con l'avanzamento
+function ptDefs(){
+  const D = [], nf = ptFound().length;
+  PTLV.forEach(([n, p]) => D.push({k:"lv:" + n, g:"Collezione", lab:"Traguardo raggiunto", name:`${ptFmt(n)} carte trovate`, sub:`Hai raggiunto il livello ${ptFmt(n)}`, pts:p, ok:nf >= n, prog:[Math.min(nf, n), n], ic:PTIC["lvl" + ptFmt(n)], ac:PTGOLD}));
+  for (let n = 100; n <= Math.max(100, Math.floor(nf/100)*100 + 100); n += 100) D.push({k:"c:" + n, g:"Collezione", lab:"Traguardo raggiunto", name:"100 carte in più", sub:`Hai trovato la tua ${n}ª carta`, list:`${n} carte trovate`, pts:300, ok:nf >= n, prog:[Math.min(nf, n), n], ic:PTIC.h100, ac:PTGOLD});
+  const leg = FILMS.find(f => f.n && f.r === "leg" && isFound(f)), myth = FILMS.find(f => f.n && f.r === "myth" && isFound(f));
+  D.push({k:"leg", g:"Rarità", lab:"Prima leggendaria", name:leg ? leg.t : "Prima carta leggendaria", list:"Prima carta leggendaria", sub:"La tua prima carta leggendaria", pts:200, ok:!!leg, ic:PTIC.leg, ac:"#c4e4f7", acs:"linear-gradient(#f6c6e0,#c4e4f7,#d5f0cb,#f8e7b8)", al:"#d9c8f0"});
+  D.push({k:"myth", g:"Rarità", lab:"Prima mitica", name:myth ? myth.t : "Prima carta mitica", list:"Prima carta mitica", sub:"La tua prima carta mitica", pts:500, ok:!!myth, ic:PTIC.myth, ac:"#e8c878"});
+  DECS.forEach(d => { const fs = ptDecFilms(d), g = fs.filter(isFound).length; if (!fs.length) return;
+    D.push({k:"dec:" + d, g:"Decenni", lab:"Decennio completo", name:NAMES[d], sub:fs.length === 1 ? "Hai trovato l'unica carta del decennio" : `Hai trovato tutte le ${fs.length} carte del decennio`, pts:500, ok:g === fs.length, prog:[g, fs.length], ic:ptDecTile(d), ac:V2C.dark[d], full:{key:"d" + d, n:fs.length}, re:{lab:"Di nuovo completo", sub:"Hai trovato anche i film arrivati dopo", pts:100, ic:ptDecTile(d, true)}}); });
+  ALLB.filter(a => a.items && a.items.length && !a.sh).forEach(a => { const g = temaGot(a), N = a.items.length;
+    D.push({k:"bin:" + a.id, g:"Raccoglitori", lab:"Raccoglitore completo", name:a.t, sub:"Tutte le carte del raccoglitore sono tue", pts:ptBinPts(N), ok:g === N, prog:[g, N], ic:ptBinTile(a), ac:ptBc(a), full:{key:"b" + a.id, n:N}, re:{lab:"Di nuovo completo", sub:"Hai trovato anche le carte arrivate dopo", pts:100, ic:ptBinTile(a, true)}}); });
+  try { DIRS.forEach(d => { D.push({k:"dir:" + d.id, g:"Registi", lab:"Carta del regista", name:d.t, sub:"Hai sbloccato la sua carta nella Walk of Fame", pts:1000, ok:RG.found.has(d.id), ic:`<span class="ptrc ptdir" style="--fr:linear-gradient(135deg,#c9a24a,#f0d38a,#a87512)"><img src="registi/${d.id}.jpg" alt=""></span>`, ac:"#e39a90", acs:"#c9a24a", al:PTGOLD, cls:"wof"});
+    const ff = rgFF(d); if (ff) D.push({k:"ff:" + d.id, g:"Registi", lab:"Il primo film", name:ff.t, list:`Primo film di ${d.t}`, sub:`L'esordio di ${d.t} è nella tua collezione`, pts:200, ok:rgFFgot(d), ic:ptCard(ff, "#f3eee4"), ac:"#e39a90", acs:"#c9a24a", al:PTGOLD, cls:"wof"}); }); } catch(e) {}
+  const ld = LINKS.filter(lkDone).length;
+  LINKS.forEach(l => D.push({k:"lk:" + l.id, g:"Collegamenti", lab:"Collegamento completo", name:l.t, sub:"Tutte le carte del collegamento sono nell'album", pts:100, ok:lkDone(l), ic:PTIC.link, ac:"#7fd0c4"}));
+  D.push({k:"lkall", g:"Collegamenti", lab:"Traguardo raggiunto", name:"Tutti i collegamenti", sub:"Hai completato ogni collegamento tra film", pts:1000, ok:LINKS.length > 0 && ld === LINKS.length, prog:[ld, LINKS.length], ic:PTIC.chain, ac:"#7fd0c4"});
+  ALLB.filter(a => PINSVG0[a.id]).forEach(a => D.push({k:"pin:" + a.id, g:"Spille", lab:"Nuova spilla", name:a.t, sub:"La trovi nel suo raccoglitore", pts:500, ok:!!PINS[a.id], ic:`<span class="ptpin">${PINSVG[a.id]}</span>`, ac:PTGOLD}));
+  DECS.forEach(d => { const fs = ptDecFilms(d); if (!fs.length) return; const v = fs.filter(placed).length;
+    D.push({k:"cin:" + d, g:"Spille", lab:"Spilla Cinefilo", name:`${NAMES[d]} tutti visti`, sub:"Hai visto ogni film del decennio", pts:0, ok:v === fs.length, prog:[v, fs.length], ic:PTIC.chair, ac:V2C.dark[d]}); });
+  return D;
+}
+const PTQ = [];
+function ptInit(){ PT = {p:0, done:{}, full:{}, log:[]}; ptDefs().forEach(d => { if (d.ok) { PT.done[d.k] = Date.now(); if (d.full) PT.full[d.full.key] = d.full.n; } }); ptSave(); }
+if (!PT) ptInit();
+function ptAdd(n, why){ if (!n) return; PT.p += n; PT.log.unshift({t:Date.now(), n, why}); PT.log = PT.log.slice(0, 60); ptSave(); ptChips(); }
+function ptCheck(){
+  const D = ptDefs(); let ch = false;
+  D.forEach(d => { if (!d.ok) return;
+    if (!PT.done[d.k]) { PT.done[d.k] = Date.now(); if (d.full) PT.full[d.full.key] = d.full.n; ch = true; if (d.pts) ptAdd(d.pts, d.name); PTQ.push(d); return; }
+    if (d.full && (PT.full[d.full.key] || 0) < d.full.n) { PT.full[d.full.key] = d.full.n; ch = true; ptAdd(d.re.pts, d.name); PTQ.push({...d, ...d.re, k:d.k + ":re"}); } });
+  if (ch) ptSave(); ptTry();
+}
+let PTT = 0; { const _st = stats; stats = function(...a){ const r = _st.apply(this, a); clearTimeout(PTT); PTT = setTimeout(() => { try { ptCheck(); } catch(e) { console.error(e); } }, 700); return r; }; }
+const ptBanner = d => `<div class="ptn ${d.cls || ""}" style="--ac:${d.ac};${d.acs ? `--acs:${d.acs};` : ""}${d.al ? `--al:${d.al};` : ""}"><span class="ptico">${d.ic}</span><div class="pttx"><small>${esc(d.lab)}</small><strong>${esc(d.name)}</strong><span>${esc(d.sub)}</span></div>${d.pts ? `<em class="ptp">+${ptFmt(d.pts)}</em>` : `<em class="ptp sm">spilla</em>`}</div>`;
+let PTBUSY = false;
+async function ptTry(){
+  if (PTBUSY || !PTQ.length) return; PTBUSY = true;
+  try { while (PTQ.length) {
+    while (lkBusy() || !lkNote.hidden || lkQueue.length || NOTEFF || S || VIEW !== "home") await new Promise(r => setTimeout(r, 500));
+    NOTEFF = true;
+    try { const d = PTQ.shift(); await new Promise(res => { const o = document.createElement("div"); o.className = "ptwrap"; o.innerHTML = ptBanner(d); document.body.appendChild(o);
+      const b = o.firstElementChild; let done = false; const close = async () => { if (done) return; done = true; clearTimeout(tm); if (!RM()) await anim(b, [{transform:"none", opacity:1},{transform:"translateY(-24px)", opacity:0}], 260, "ease-in"); o.remove(); res(); };
+      const tm = setTimeout(close, 6000); o.addEventListener("click", close);
+      if (!RM()) anim(b, [{transform:"translateY(-30px) scale(.96)", opacity:0},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,1.2,.3,1)"); }); }
+    finally { NOTEFF = false; } await new Promise(r => setTimeout(r, 250)); } }
+  finally { PTBUSY = false; } lkTry();
+}
+// i doppioni diventano punti
+let V2DUPPTS = 0;
+{ const _o = openPacks; openPacks = function(list){ _o(list); V2DUPPTS = 0; try { const fs = S ? S.cards.map(c => c.f) : []; V2DUPPTS = fs.filter(f => V2DUP.has(f.id)).reduce((s, f) => s + (PTDUP[f.r] || 1), 0); if (V2DUPPTS) ptAdd(V2DUPPTS, "Doppioni"); } catch(e) {} }; }
+// il riquadro dei punti nel profilo
+const PTTK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z" fill="currentColor"/><path d="M15 6.5v11" stroke="rgba(0,0,0,.35)" stroke-width="1.4" stroke-dasharray="1.6 1.8"/></svg>';
+function ptBox(){ const D = ptDefs().filter(d => d.pts), ok = D.filter(d => PT.done[d.k]).length;
+  const nx = D.filter(d => !PT.done[d.k] && d.prog && d.g === "Collezione").sort((a, b) => a.prog[1] - b.prog[1])[0];
+  return `<button type="button" class="ptbox" data-pt="goals"><span class="ptbt1"><span class="ptbi">${PTTK}</span><span class="ptbn"><b>${ptFmt(PT.p)}</b><small>PUNTI</small></span><span class="ptbg">Traguardi<em>${ok}/${D.length}</em> ›</span></span>${nx ? `<span class="ptbx"><span>Prossimo: <b>${esc(nx.list || nx.name)}</b></span><span>${ptFmt(nx.prog[0])}/${ptFmt(nx.prog[1])} · +${ptFmt(nx.pts)}</span></span><span class="ptbar"><i style="width:${(nx.prog[0]/nx.prog[1]*100).toFixed(1)}%"></i></span>` : ""}</button>`; }
+{ const _pm = pfMain; pfMain = function(){ return _pm().replace('<h2 class="pfh">La mia carta</h2>', ptBox() + '<h2 class="pfh">La mia carta</h2>'); }; }
+// la pagina dei traguardi
+function ptGoals(){
+  let flt = "all"; const o = document.createElement("div"); o.className = "ptpage"; document.body.appendChild(o);
+  const draw = () => { const D = ptDefs().filter(d => d.k.indexOf("c:") !== 0 || !PT.done[d.k] ? true : true), groups = [...new Set(D.map(d => d.g))];
+    const all = D.filter(d => d.pts || d.g === "Spille"), done = all.filter(d => PT.done[d.k]), sh = all.filter(d => flt === "all" || (flt === "ok") === !!PT.done[d.k]);
+    const earned = done.reduce((s, d) => s + (d.pts || 0), 0);
+    o.innerHTML = `<div class="pthd"><button type="button" class="ptback" aria-label="Indietro"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><span class="ptchip">${PTTK}${ptFmt(PT.p)}</span></div>
+      <h2 class="ptt">Traguardi</h2><p class="pts2">${done.length} su ${all.length} raggiunti · ${ptFmt(earned)} punti guadagnati</p>
+      <div class="ptflt">${[["all", "Tutti"], ["todo", "Da fare"], ["ok", "Raggiunti"]].map(([k, l]) => `<button type="button" data-f="${k}"${k === flt ? ' class="on"' : ""}>${l}</button>`).join("")}</div>
+      ${groups.map(g => { const r = sh.filter(d => d.g === g); return r.length ? `<h4 class="pth4">${g}</h4>` + r.map(d => { const ok = !!PT.done[d.k];
+        return `<div class="ptrow${ok ? " ok" : ""}" style="--ac:${d.ac}"><span class="ptri">${d.ic}</span><span class="ptrx"><b>${esc(d.list || d.name)}</b><small>${ok ? "Raggiunto il " + new Date(PT.done[d.k]).toLocaleDateString("it-IT", {day:"numeric", month:"long"}) : d.prog ? `${ptFmt(d.prog[0])} su ${ptFmt(d.prog[1])}` : "Da fare"}</small>${!ok && d.prog ? `<span class="ptrb"><i style="width:${(d.prog[0]/d.prog[1]*100).toFixed(1)}%"></i></span>` : ""}</span><span class="ptrp">${d.pts ? "+" + ptFmt(d.pts) : "spilla"}</span></div>`; }).join("") : ""; }).join("")}`;
+    requestAnimationFrame(() => o.classList.add("on")); };
+  draw();
+  o.addEventListener("click", e => { if (e.target.closest(".ptback")) { o.classList.remove("on"); setTimeout(() => o.remove(), 300); return; } const f = e.target.closest("[data-f]"); if (f) { flt = f.dataset.f; const y = o.scrollTop; draw(); o.scrollTop = y; } });
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-pt=goals]")) ptGoals(); });
+// edicola: contatore dei punti, schede box e negozio
+const PTPR = {com:150, rare:400, leg:1000, myth:2500};
+function ptChips(){ document.querySelectorAll(".ptchip b").forEach(b => b.textContent = ptFmt(PT.p)); }
+{ const _bk = bxKiosk; bxKiosk = function(back, fin){ _bk(back, fin); const kb = kiosk.querySelector(".kch"); if (!kb) return;
+  kb.insertAdjacentHTML("beforeend", `<span class="ptchip ptk">${PTTK}<b>${ptFmt(PT.p)}</b></span>`);
+  kb.querySelector(".kchs").insertAdjacentHTML("afterend", `<div class="pttabs"><button type="button" class="on" data-kt="box">Box dei decenni</button><button type="button" data-kt="shop">Negozio</button></div>`);
+  if (back) kb.classList.add("hasback"); }; }
+function ptShop(){ const sc = kiosk.querySelector(".kchsc"); if (!sc) return; sc.querySelectorAll(".kchrow,.ptshop").forEach(x => x.remove());
+  const ds = DECS.filter(d => ptDecFilms(d).some(isFound) && ptDecFilms(d).some(f => !isFound(f)));
+  sc.insertAdjacentHTML("beforeend", `<div class="ptshop"><h5>Carte a scelta</h5><p>Scegli una carta che ti manca, nei decenni dove ne hai già trovate. Le bustine in questa prova sono gratis.</p>${ds.map(d => `<button type="button" class="ptsd" data-buy="${d}"><span class="bxm">${bxSVG(d)}</span><b>${NAMES[d]}</b><small>${ptDecFilms(d).filter(f => !isFound(f)).length} mancanti</small><span>›</span></button>`).join("")}</div>`); }
+function ptBuy(d){
+  const o = document.createElement("div"); o.className = "ptpage"; document.body.appendChild(o); let cur = d;
+  const draw = () => { const ds = DECS.filter(x => ptDecFilms(x).some(isFound) && ptDecFilms(x).some(f => !isFound(f))), miss = ptDecFilms(cur).filter(f => !isFound(f));
+    o.innerHTML = `<div class="pthd"><button type="button" class="ptback" aria-label="Indietro"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><span class="ptchip">${PTTK}<b>${ptFmt(PT.p)}</b></span></div>
+      <h2 class="ptt">Carte a scelta</h2><p class="pts2">${NAMES[cur]} · ${miss.length} carte che ti mancano</p>
+      <div class="ptflt ptdecs">${ds.map(x => `<button type="button" data-dd="${x}"${x === cur ? ' class="on"' : ""}>${x}</button>`).join("")}</div>
+      <div class="ptgrid">${miss.map(f => `<button type="button" class="ptmc" data-id="${esc(f.id)}"><span class="card${rc(f)}">${pic(f)}</span><b>${esc(f.t)}</b><em>${PTTK}${ptFmt(PTPR[f.r] || 150)}</em></button>`).join("")}</div>`;
+    requestAnimationFrame(() => o.classList.add("on")); o.querySelector(".ptdecs .on")?.scrollIntoView({inline:"center", block:"nearest"}); };
+  draw();
+  o.addEventListener("click", async e => {
+    if (e.target.closest(".ptback")) { o.classList.remove("on"); setTimeout(() => o.remove(), 300); return; }
+    const dd = e.target.closest("[data-dd]"); if (dd) { cur = +dd.dataset.dd; draw(); o.scrollTop = 0; return; }
+    if (e.target.closest(".ptsv")) { o.querySelector(".ptsv")?.remove(); o.querySelector(".ptsh")?.remove(); o.querySelectorAll(".ptmc.sel").forEach(x => x.classList.remove("sel")); return; }
+    const mc = e.target.closest(".ptmc"); if (mc) { const f = byId(mc.dataset.id), pr = PTPR[f.r] || 150, can = PT.p >= pr;
+      o.querySelectorAll(".ptmc").forEach(x => x.classList.toggle("sel", x === mc)); o.querySelector(".ptsv")?.remove(); o.querySelector(".ptsh")?.remove();
+      o.insertAdjacentHTML("beforeend", `<div class="ptsv"></div><div class="ptsh"><div class="ptcw"><span class="card${rc(f)}">${pic(f, true)}</span></div><h3>${esc(f.t)}</h3><p>${f.y} · ${RN[f.r] || ""} · N. ${pad(f.n)}</p><button type="button" class="ptgo" data-go="${esc(f.id)}"${can ? "" : " disabled"}>${can ? `Compra per ${ptFmt(pr)} punti` : `Ti servono ${ptFmt(pr - PT.p)} punti in più`}</button><p class="ptrest">${can ? `Ti restano ${ptFmt(PT.p - pr)} punti` : `Hai ${ptFmt(PT.p)} punti`}</p></div>`);
+      if (!RM()) anim(o.querySelector(".ptsh"), [{transform:"translateY(100%)"},{transform:"none"}], 380, "cubic-bezier(.2,.9,.3,1)"); return; }
+    const go = e.target.closest("[data-go]"); if (go && !go.disabled) { const f = byId(go.dataset.go), pr = PTPR[f.r] || 150; if (PT.p < pr) return;
+      ptAdd(-pr, "Carta comprata: " + f.t); const from = o.querySelector(".ptcw").getBoundingClientRect();
+      o.remove(); closeKiosk(); PACKS.push([f]); const list = [{i:PACKS.length - 1, btn:$("bKiosk"), from}]; list.bxd = f.dec; openPacks(list); }
+  });
+}
+kiosk.addEventListener("click", e => {
+  const t = e.target.closest("[data-kt]"); if (t) { kiosk.querySelectorAll(".pttabs button").forEach(b => b.classList.toggle("on", b === t)); if (t.dataset.kt === "shop") ptShop(); else { const kb = kiosk.querySelector(".kch"); const back = kb.querySelector(".kback"); openKiosk("norm"); } return; }
+  const b = e.target.closest("[data-buy]"); if (b) ptBuy(+b.dataset.buy);
+});
 
 /* ===/V2=== */
 }
