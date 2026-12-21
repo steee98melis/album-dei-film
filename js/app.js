@@ -6965,7 +6965,7 @@ function bxPick(d){
   const kb = kiosk.querySelector(".kch"); if (!kb) return; kb.querySelector(".kchpick")?.remove();
   const t = bxPool(d).length, g = bxGot(d);
   kb.insertAdjacentHTML("beforeend", `<div class="kchpick" data-d="${d}"><div class="kchv"></div><div class="kchsh"><div class="kchbig">${bxSVG(d)}</div><h3>${NAMES[d]}</h3><p>${g >= t ? "Decennio completo: escono solo doppioni" : `${g} di ${t} carte trovate`} · 3 carte per bustina</p>
-    <div class="kchb"><button type="button" data-bn="1">1 bustina<small>3 carte</small></button><button type="button" class="pri" data-bn="2">2 bustine<small>6 carte</small></button></div></div></div>`);
+    <div class="kchb"><button type="button" data-bn="1">1 bustina<small>3 carte</small></button><button type="button" class="pri" data-bn="2">2 bustine<small>6 carte</small></button></div>${g < t ? `<button type="button" class="kchdev" data-dev="1">Solo per lo sviluppo: trova tutte le carte</button>` : ""}</div></div>`);
   const pc = kb.querySelector(".kchpick");
   kb.querySelectorAll(".bx").forEach(b => b.classList.toggle("sel", b.dataset.box == d));
   if (!RM()) { anim(pc.querySelector(".kchv"), [{opacity:0},{opacity:1}], 250); anim(pc.querySelector(".kchsh"), [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.9,.3,1)"); }
@@ -6981,6 +6981,13 @@ function bxDraw(d, k){
 kiosk.addEventListener("click", async e => {
   const bx = e.target.closest(".kch .bx[data-box]"); if (bx) { bxPick(+bx.dataset.box); return; }
   if (e.target.closest(".kchv")) { bxUnpick(); return; }
+  // solo per lo sviluppo: tutte le carte del decennio trovate e già incollate, senza avvisi né punti
+  if (e.target.closest(".kchpick [data-dev]")) { const d = +e.target.closest(".kchpick").dataset.d;
+    bxPool(d).forEach(f => { seen.add(f.id); placedS.add(f.id); drawer.delete(f.id); }); save();
+    try { LINKS.filter(lkDone).forEach(l => LKSEEN.add(l.id)); saveLK(); } catch(e) {}
+    try { DIRS.forEach(dd => { const f = rgFF(dd); if (f && placed(f)) RG.ffnoted.add(dd.id); }); saveRG(); } catch(e) {}
+    try { ptDefs().forEach(x => { if (x.ok && !PT.done[x.k]) { PT.done[x.k] = Date.now(); if (x.full) PT.full[x.full.key] = x.full.n; } }); ptSave(); } catch(e) {}
+    location.reload(); return; }
   const bn = e.target.closest(".kchpick [data-bn]"); if (!bn || kiosk._busy) return;
   kiosk._busy = true;
   const d = +bn.closest(".kchpick").dataset.d, n = +bn.dataset.bn, cards = bxDraw(d, n*3);
