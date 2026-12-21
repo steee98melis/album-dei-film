@@ -7088,7 +7088,7 @@ function ptBuy(d){
     o.innerHTML = `<div class="pthd"><button type="button" class="ptback" aria-label="Indietro"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><span class="ptchip">${PTTK}<b>${ptFmt(PT.p)}</b></span></div>
       <h2 class="ptt">Carte a scelta</h2><p class="pts2">${NAMES[cur]} · ${miss.length} carte che ti mancano</p>
       <div class="ptflt ptdecs">${ds.map(x => `<button type="button" data-dd="${x}"${x === cur ? ' class="on"' : ""}>${x}</button>`).join("")}</div>
-      <div class="ptgrid">${miss.map(f => `<button type="button" class="ptmc" data-id="${esc(f.id)}"><span class="card${rc(f)}">${pic(f)}</span><b>${esc(f.t)}</b><em>${PTTK}${ptFmt(PTPR[f.r] || 150)}</em></button>`).join("")}</div>`;
+      <div class="ptgrid">${miss.map(f => `<button type="button" class="ptmc" data-id="${esc(f.id)}">${miniHTML(f, true)}<b>${esc(f.t)}</b><em>${PTTK}${ptFmt(PTPR[f.r] || 150)}</em></button>`).join("")}</div>`;
     requestAnimationFrame(() => o.classList.add("on")); o.querySelector(".ptdecs .on")?.scrollIntoView({inline:"center", block:"nearest"}); };
   draw();
   o.addEventListener("click", async e => {
