@@ -848,3 +848,8 @@ body.v2 .rpanel .rpf::after{content:"";position:absolute;left:0;right:0;top:100%
 body.v2 .rphead:has(~ .rpf)::after{display:none}
 body.v2 .ttot{border-bottom:0!important}
 body.v2 .ttot::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+/* carte trovate: «New» sulle carte nuove, i doppioni senza segni */
+.v2fc.dup .lkmini{filter:none}
+.v2fc .v2dup{letter-spacing:.04em;text-transform:none;padding:3px 8px}
+/* i banner dei traguardi si chiudono con un tocco */
+.ptwrap{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
