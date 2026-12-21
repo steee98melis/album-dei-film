@@ -878,3 +878,5 @@ body.v2 .kiosk .kbox.kch .kchsc{padding-bottom:24px}
 /* raccoglitori di Batman e Superman */
 .tbat{background-color:#1d1d22;color:#fff}
 .tsup{background-color:#0f6aa8;color:#fff}
+/* tasto di sviluppo nel foglio del box: trova tutte le carte del decennio */
+body.v2 .kchdev{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border:1.5px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:500 13px/1.3 'Instrument Sans',sans-serif;cursor:pointer}
