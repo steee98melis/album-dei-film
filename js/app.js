@@ -6403,8 +6403,8 @@ function v2found(list, placedNow){
   let o = $("v2found"); if (!o) { o = document.createElement("div"); o.id = "v2found"; o.className = "v2found"; document.body.appendChild(o); }
   const nu = list.filter(f => V2DUP.has(f.id)).length, nd = list.filter(f => V2UNSEEN.has(f.id) && !V2DUP.has(f.id)).length, na = list.length - nd - nu, nb = Math.round(list.length/3) || 1;
   o.innerHTML = `<div class="v2fin"><h1>Carte trovate</h1><p class="v2fs">${nb === 1 ? "1 bustina" : nb + " bustine"} · ${list.length === 1 ? "1 carta" : list.length + " carte"}</p>
-    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span>${nu ? `<span><b>${nu}</b> doppion${nu === 1 ? "e" : "i"}</span>` : ""}${V2DUPPTS ? `<span class="v2ptc"><b>+${V2DUPPTS}</b> punti</span>` : ""}</div>
-    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2DUP.has(f.id) ? " dup" : V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}${V2DUP.has(f.id) ? '<em class="v2dup">Doppione</em>' : ""}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
+    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span>${nu ? `<span><b>${nu}</b> doppion${nu === 1 ? "e" : "i"}</span>` : ""}${V2DUPPTS ? `<span class="v2ptc"><b>+${V2DUPPTS}</b> punt${V2DUPPTS === 1 ? "o" : "i"}</span>` : ""}</div>
+    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2DUP.has(f.id) ? " dup" : V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}${V2DUP.has(f.id) ? "" : '<em class="v2dup">New</em>'}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
     <button type="button" class="v2go" aria-label="Metti le carte nell'album">${$("nTemi").querySelector("svg") ? $("nTemi").querySelector("svg").outerHTML : ""}</button>`;
   o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
   // la carta preferita trovata: segnata nella griglia e annunciata con un avviso tutto suo
@@ -7042,7 +7042,7 @@ async function ptTry(){
     NOTEFF = true;
     try { const d = PTQ.shift(); await new Promise(res => { const o = document.createElement("div"); o.className = "ptwrap"; o.innerHTML = ptBanner(d); document.body.appendChild(o);
       const b = o.firstElementChild; let done = false; const close = async () => { if (done) return; done = true; clearTimeout(tm); if (!RM()) await anim(b, [{transform:"none", opacity:1},{transform:"translateY(-24px)", opacity:0}], 260, "ease-in"); o.remove(); res(); };
-      const tm = setTimeout(close, 6000); o.addEventListener("click", close);
+      const tm = setTimeout(close, 6000); ["pointerdown", "touchstart", "click"].forEach(ev => o.addEventListener(ev, close, {passive:true}));
       if (!RM()) anim(b, [{transform:"translateY(-30px) scale(.96)", opacity:0},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,1.2,.3,1)"); }); }
     finally { NOTEFF = false; } await new Promise(r => setTimeout(r, 250)); } }
   finally { PTBUSY = false; } lkTry();
