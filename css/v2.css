@@ -875,3 +875,6 @@ body.v2 .kiosk .kbox.kch .kchsc{padding-bottom:24px}
 .back .bksl li::before{content:counter(sl);min-width:2.2em;color:var(--muted);font-variant-numeric:tabular-nums}
 .back .bksl li span:first-child{flex:1}
 .back .bksl li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+/* raccoglitori di Batman e Superman */
+.tbat{background-color:#1d1d22;color:#fff}
+.tsup{background-color:#0f6aa8;color:#fff}
