@@ -716,3 +716,50 @@ body.regmode .rpage{padding-top:22px!important}
 .dirbag .dstar{width:44cqi;height:44cqi;margin-bottom:3cqi;display:block;position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .ybag.dirbag .l1{font-size:18cqi}.ybag.dirbag .l2{font-size:10cqi}
 .ybag.dirbag .l1,.ybag.dirbag .l2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#e2bd66;filter:none}
+
+/* edicola a chiosco: tenda a tutta larghezza, fondo color legno, box dei decenni su mensole */
+body.v2 .kiosk:has(.kch){padding:0}
+body.v2 .kiosk .kbox.kch{--kbg:#e9dfcd;--pl1:#c9a37a;--pl2:#9b7650;position:relative;display:flex;flex-direction:column;height:calc(100% - 40px - env(safe-area-inset-top,0px));max-width:560px;padding:0;background:var(--kbg);border-radius:18px 18px 0 0;overflow:hidden;border:0}
+:root[data-theme="dark"] body.v2 .kiosk .kbox.kch{--kbg:#14100c;--pl1:#4a3828;--pl2:#2e2219;border-radius:10px 10px 0 0;border:1px solid #2a2219;border-bottom:0}
+.kchawn{position:relative;flex:none;height:40px;z-index:2;filter:drop-shadow(0 5px 5px rgba(0,0,0,.25))}
+.kchawn i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#c8392f 0 32.5px,#f3eee4 32.5px 65px);-webkit-mask:radial-gradient(circle 16.25px at 16.25px 22px,#000 99%,transparent) 0 0/32.5px 40px repeat-x,linear-gradient(#000,#000) 0 0/100% 22px no-repeat;mask:radial-gradient(circle 16.25px at 16.25px 22px,#000 99%,transparent) 0 0/32.5px 40px repeat-x,linear-gradient(#000,#000) 0 0/100% 22px no-repeat}
+.kchawn b{position:absolute;left:0;right:0;top:0;height:6px;background:#8e241d}
+body.v2 .kch .kclose,body.v2 .kch .kback{top:52px;z-index:3}
+body.v2 .kch .kclose{right:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);box-shadow:none}
+body.v2 .kch .kback{left:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.kchsc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 18px calc(30px + env(safe-area-inset-bottom,0px));scrollbar-width:none;margin-top:-6px}
+.kchsc::-webkit-scrollbar{display:none}
+.kchh{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:12px}
+.kchh .kico{width:52px;height:52px;flex:none}
+.kchh b{font:600 italic 30px/1 'Fraunces',Georgia,serif;color:var(--ink)}
+.kchs{text-align:center;margin:6px 0 20px;font:400 13px 'Instrument Sans',sans-serif;color:var(--muted)}
+.kchrow{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px;position:relative;padding:0 4px 6px;margin-bottom:38px}
+.kchrow::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-4px;height:8px;border-radius:2px;background:linear-gradient(var(--pl1),var(--pl2));box-shadow:0 6px 10px rgba(0,0,0,.18)}
+.kch .bx{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s}
+.kch .bx .bxs{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 8px rgba(0,0,0,.22))}
+.kch .bx .bxc{position:absolute;left:-6px;right:-6px;top:calc(100% + 14px);text-align:center;font:400 12px 'Instrument Sans',sans-serif;color:var(--muted);white-space:nowrap}
+.kch .bx .bxc b{color:var(--ink);font-weight:600}
+.kch .bx .bxc.full{color:#b8902f;font-weight:600}:root[data-theme="dark"] .kch .bx .bxc.full{color:#e2bd66}
+.kch .bx:active{transform:scale(.97)}
+.kch .bx.sel{transform:translateY(-4px)}
+.kch .bx.sel .bxs{filter:drop-shadow(0 0 1.3px var(--acc)) drop-shadow(0 0 1.3px var(--acc)) drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 60%,transparent))}
+.kchpick{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end}
+.kchv{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.kchsh{position:relative;background:var(--surface);border-radius:22px 22px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .kchsh{border-radius:10px 10px 0 0;border-top:1px solid var(--line)}
+.kchbig{width:118px;margin:0 auto}.kchbig .bxs{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
+.kchsh h3{margin:16px 0 4px;font:400 26px/1.1 'Spectral',Georgia,serif;color:var(--ink)}
+.kchsh p{margin:0 0 18px;color:var(--muted);font:400 13px 'Instrument Sans',sans-serif}
+.kchb{display:flex;gap:12px}
+.kchb button{flex:1;padding:13px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px 'Instrument Sans',sans-serif;cursor:pointer}
+.kchb button.pri{background:var(--acc);color:var(--acct);border-color:var(--acc)}
+.kchb button small{display:block;font-weight:500;font-size:11.5px;opacity:.8;margin-top:3px}
+:root[data-theme="dark"] .kchb button{border-radius:6px}
+/* bustine dei box: colore e anno del decennio */
+.pk[data-dec] .bag{color:#fff8ec;background:radial-gradient(120% 55% at 25% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(90deg,rgba(255,255,255,.1),transparent 14%,transparent 84%,rgba(255,255,255,.08)),linear-gradient(165deg,var(--bc1) 0%,var(--bc2) 50%,var(--bc3) 78%,var(--bc4) 100%)}
+.pk[data-dec] .bag .frm{border-color:rgba(255,248,236,.3)}
+.pk[data-dec] .bag .lbl::after{content:var(--bdy);display:block;margin-top:5cqi;font:600 9cqi/1 'Instrument Sans',sans-serif;letter-spacing:.2em;color:var(--bcy)}
+/* carte trovate: i doppioni */
+.v2fc.dup .lkmini{filter:saturate(.6) brightness(.92)}
+.v2fc .v2dup{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:2;padding:3px 7px;border-radius:99px;background:var(--acc);color:var(--acct);font:700 9px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;font-style:normal}
+.kchrow>.bx:only-child{grid-column:2}

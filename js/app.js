@@ -161,6 +161,9 @@ DECS.forEach(d => byDec[d].sort((x, y) => x.y - y.y || x.t.localeCompare(y.t, "i
 DECS.forEach(d => { CAP[d] = Math.max(PER, Math.ceil((byDec[d].length + 4)/4)*4); OFF[d] = TOTAL; TOTAL += CAP[d]; byDec[d].forEach((f, k) => f.n = OFF[d] + k + 1); });
 const byId = id => FILMS.find(f => f.id === id);
 const PACKS = BUSTINE.filter(b => b.length === 3).map(b => b.map(byId)).filter(p => p.every(f => f && f.n));
+// le bustine fisse di una volta: quelle dei box dei decenni si aggiungono in coda solo per il tempo dell'apertura
+const OLDN = PACKS.length;
+const boxN = () => { try { return +localStorage.getItem("albumfilm.boxn") || 0; } catch(e) { return 0; } };
 // le figurine di partenza valgono come bustine già aperte
 const BASE_PACKS = Math.floor(FILMS.filter(f => f.base).length / 3);
 const WAITN = BUSTINE.filter(b => b.length < 3).reduce((s,b) => s + b.length, 0);
@@ -292,7 +295,7 @@ document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="
 function bump(id, v, b){ const el = $(id); if (el.textContent === String(v)) return; el.textContent = v; if (b) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); } }
 function stats(b){
   const c = FILMS.filter(f => f.n && placed(f)).length;
-  bump("sCards", c, b); bump("sPacks", PACKS.filter(packOut).length + BASE_PACKS, b); bump("sPct", Math.round(c/TOTAL*100) + "%", b); $("sRing").style.setProperty("--p", (c/TOTAL*100).toFixed(1));
+  bump("sCards", c, b); bump("sPacks", PACKS.slice(0, OLDN).filter(packOut).length + BASE_PACKS + boxN(), b); bump("sPct", Math.round(c/TOTAL*100) + "%", b); $("sRing").style.setProperty("--p", (c/TOTAL*100).toFixed(1));
   $("sCardsL").textContent = `figurine su ${TOTAL}`;
   const pl = FILMS.filter(f => f.n && placed(f)), cnt = r => pl.filter(f => f.r === r).length;
   bump("rMyth", cnt("myth"), b); bump("rLeg", cnt("leg"), b); bump("rRare", cnt("rare"), b); bump("rCom", cnt("com"), b);
@@ -322,15 +325,16 @@ function renderAlbum(){
   document.querySelectorAll("section.page").forEach(s => io.observe(s));
 }
 function renderShelf(){
-  const av = PACKS.map((p,i) => ({p,i})).filter(o => !o.p.some(f => seen.has(f.id)));
+  // le bustine fisse non ci sono più: in edicola si prendono dai box dei decenni
+  const av = [];
   // oltre le 5 bustine si raggruppano in mazzetti da 5, che si aprono tutti insieme
   const one = o => `<button class="pack" type="button" data-p="${o.i}" aria-label="Apri una bustina">${bagHTML(true)}</button>`;
   let h = "";
   let spk = []; try { spk = specialPacks(); } catch(e) {}
   let shq = []; try { shq = shPacks(); } catch(e) {}
   const kparts = [spk.length && (spk.length === 1 ? "1 bustina speciale" : spk.length + " bustine speciali"), shq.length && (shq.length === 1 ? "1 di corti" : shq.length + " di corti"), (spk.length || shq.length) && av.length && av.length + " normal" + (av.length === 1 ? "e" : "i")].filter(Boolean);
-  const ktxt = kparts.length ? kparts.join(kparts.length > 2 ? ", " : " e ").replace(/, ([^,]*)$/, " e $1") : "Scegli quante bustine aprire", ktot = av.length + spk.length + shq.length;
-  if (true) { const shut = !ktot; h = shut ? `<button class="kioskbtn shut" id="bKiosk" type="button" aria-label="Edicola chiusa">${KIOSK}<span class="ksh"><i></i><b>Chiuso</b></span><span class="kl"><b>Edicola</b><small>Nessuna bustina per ora</small></span></button>` : `<button class="kioskbtn${spk.length || shq.length ? " hasspec" : ""}" id="bKiosk" type="button" aria-label="Apri l'edicola: ${ktot} bustine">${KIOSK}<span class="kl"><b>Edicola</b><small>${ktxt}</small></span><em class="gcount">${ktot}</em></button>`; }
+  const ktxt = kparts.length ? kparts.join(kparts.length > 2 ? ", " : " e ").replace(/, ([^,]*)$/, " e $1") : "Scegli un decennio", ktot = av.length + spk.length + shq.length;
+  if (true) { const shut = false; h = shut ? `<button class="kioskbtn shut" id="bKiosk" type="button" aria-label="Edicola chiusa">${KIOSK}<span class="ksh"><i></i><b>Chiuso</b></span><span class="kl"><b>Edicola</b><small>Nessuna bustina per ora</small></span></button>` : `<button class="kioskbtn${spk.length || shq.length ? " hasspec" : ""}" id="bKiosk" type="button" aria-label="Apri l'edicola: ${ktot} bustine">${KIOSK}<span class="kl"><b>Edicola</b><small>${ktxt}</small></span>${ktot ? `<em class="gcount">${ktot}</em>` : ""}</button>`; }
   else if (false) {}
   else if (false) { const full = Math.floor(av.length/5);
     for (let k = 0; k < full; k++) { const grp = av.slice(k*5, k*5 + 5); h += `<button class="pack grp" type="button" data-ps="${grp.map(o => o.i).join(",")}" aria-label="Apri un gruppo di 5 bustine"><span class="gb b2">${bagHTML(true)}</span><span class="gb b1">${bagHTML(true)}</span>${bagHTML(true)}<em class="gcount">×5</em></button>`; }
@@ -3179,23 +3183,23 @@ Object.assign(FXC.lucciole, {
 const KIOSK = `<svg class="kico" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="kw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5d3a1f"/></linearGradient></defs><path d="M14 8h36l4 6H10z" fill="#3a3631"/><rect x="24" y="2" width="16" height="7" rx="1.5" fill="#ffd23f"/><text x="32" y="7.6" font-family="Instrument Sans" font-weight="700" font-size="5" text-anchor="middle" fill="#1a1400">NEWS</text><path d="M8 14h48l-3 10H11z" fill="#f3eee4"/><path d="M8 14h8l-1.5 10H11zM24 14h8v10h-9zM40 14h8l1.5 10h-9z" fill="#c8392f"/><path d="M11 24q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0q2.5 4 5 0" fill="#f3eee4" stroke="#f3eee4" stroke-width="1"/><rect x="12" y="27" width="40" height="31" fill="url(#kw)"/><rect x="16" y="31" width="9" height="12" fill="#2f6f8f" transform="rotate(-6 20 37)"/><rect x="27.5" y="30" width="9" height="12" fill="#ffd23f"/><rect x="39" y="31" width="9" height="12" fill="#c8392f" transform="rotate(6 43 37)"/><rect x="29.5" y="32.5" width="5" height="2" fill="#1a1400" opacity=".6"/><rect x="18" y="33" width="5" height="1.6" fill="#fff" opacity=".7" transform="rotate(-6 20 37)"/><rect x="41" y="33" width="5" height="1.6" fill="#fff" opacity=".7" transform="rotate(6 43 37)"/><rect x="10" y="46" width="44" height="5" rx="1" fill="#f3eee4"/><rect x="12" y="51" width="40" height="7" fill="#4a2e18"/><rect x="6" y="58" width="52" height="3" rx="1.5" fill="#1a1714"/></svg>`;
 const kiosk = document.createElement("div"); kiosk.className = "kiosk"; kiosk.id = "kiosk"; kiosk.hidden = true; kiosk.setAttribute("role", "dialog"); kiosk.setAttribute("aria-modal", "true"); kiosk.setAttribute("aria-label", "Edicola");
 document.body.appendChild(kiosk);
-const availPacks = () => PACKS.map((p,i) => ({p,i})).filter(o => !o.p.some(f => seen.has(f.id)));
+const availPacks = () => [];
 function openKiosk(mode){
   const av = availPacks(), sp = specialPacks(), shp = shPacks(); if (S) return;
-  if (!av.length && !sp.length && !shp.length) {
+  if (false) {
     kiosk.innerHTML = `<div class="kbox kshut"><div class="kawn"></div><div class="kbig"><i class="kstr"></i><div class="kplate"><b>Chiuso</b><small>torniamo presto</small></div></div><p class="kst">L'edicola è chiusa</p><p class="ksp">Nell'espositore non è rimasto niente. Torna quando arriveranno nuove bustine.</p></div>`;
     kiosk.hidden = false; document.body.classList.add("kopen"); requestAnimationFrame(() => kiosk.classList.add("on"));
     anim(kiosk.querySelector(".kbox"), [{transform:"translateY(40px) scale(.96)", opacity:0},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,.9,.3,1)"); return;
   }
-  const types = [av.length && "norm", sp.length && "spec", shp.length && "sh"].filter(Boolean), both = types.length > 1;
+  const types = ["norm", sp.length && "spec", shp.length && "sh"].filter(Boolean), both = types.length > 1;
   if (!mode) mode = both ? "menu" : types[0];
   const back = both ? `<button class="kback" type="button" data-km="menu" aria-label="Torna alla scelta delle bustine"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : "";
   const fin = () => { const first = kiosk.hidden; kiosk.hidden = false; document.body.classList.add("kopen"); requestAnimationFrame(() => kiosk.classList.add("on"));
     if (first || !RM()) anim(kiosk.querySelector(".kbox"), [{transform:"translateY(40px) scale(.96)", opacity:0},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,.9,.3,1)"); };
   if (mode === "menu") {
-    const MI = {norm:{c:"", n:av.length, bag:bagHTML(true), b:"Bustine", sm:"Album dei film"}, spec:{c:"spec", n:sp.length, bag:dbagHTML(), b:"Bustine speciali", sm:"Carte dei registi"}, sh:{c:"sh", n:shp.length, bag:sbagHTML(), b:"Cortometraggi", sm:"Carte SH"}};
+    const MI = {norm:{c:"", n:0, bag:bagHTML(true), b:"Box dei decenni", sm:"Album dei film"}, spec:{c:"spec", n:sp.length, bag:dbagHTML(), b:"Bustine speciali", sm:"Carte dei registi"}, sh:{c:"sh", n:shp.length, bag:sbagHTML(), b:"Cortometraggi", sm:"Carte SH"}};
     kiosk.innerHTML = `<div class="kbox kmbox"><div class="kawn"></div><div class="ksign"><span>Edicola</span></div>
-      <div class="kmenu">${types.map(t => `<button${MI[t].c ? ` class="${MI[t].c}"` : ""} type="button" data-km="${t}" aria-label="${MI[t].b}: ${MI[t].n}"><span class="kglow"></span><span class="kmb">${MI[t].bag}<em class="kmc">${MI[t].n}</em></span></button>`).join("")}</div>
+      <div class="kmenu">${types.map(t => `<button${MI[t].c ? ` class="${MI[t].c}"` : ""} type="button" data-km="${t}" aria-label="${MI[t].b}: ${MI[t].n}"><span class="kglow"></span><span class="kmb">${MI[t].bag}${MI[t].n ? `<em class="kmc">${MI[t].n}</em>` : ""}</span></button>`).join("")}</div>
       <div class="kshelf"></div>
       <div class="kmlab">${types.map(t => `<button type="button" data-km="${t}"><b>${MI[t].b}</b><small>${MI[t].sm}</small></button>`).join("")}</div></div>`;
     fin(); kiosk.querySelectorAll(".kmenu .kmb").forEach((b, i) => anim(b, [{transform:"translateY(16px)", opacity:0},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,1.2,.3,1)", 120 + i*90)); return;
@@ -3212,6 +3216,7 @@ function openKiosk(mode){
       ${sp.length > 1 ? `<p class="kq">Quante ne apri?</p><div class="kbtns">${[1, 3, 5, 10].filter(n => n < sp.length).concat(sp.length).map(n => `<button type="button" data-sn="${n}">${n === sp.length ? `Tutte <small>${n}</small>` : n}</button>`).join("")}</div>` : `<p class="kq">Tocca la bustina per aprirla</p>`}</div>`;
     fin(); kiosk.querySelectorAll(".kspec button").forEach((b, i) => anim(b, [{transform:"translateY(16px) scale(.9)", opacity:0},{transform:"none", opacity:1}], 420, "cubic-bezier(.2,1.2,.3,1)", 120 + i*80)); return;
   }
+  return bxKiosk(back, fin);
   const N = av.length, show = Math.min(N, 18), rows = [6, 6, 6];
   let k = 0, disp = "";
   rows.forEach((r, ri) => { let row = ""; for (let j = 0; j < r && k < show; j++, k++) row += `<span class="kp" data-k="${k}" style="--j:${j};--r:${ri}">${bagHTML(true)}</span>`; if (row) disp += `<div class="krow">${row}</div>`; });
@@ -6372,7 +6377,8 @@ new MutationObserver(() => { if (pk.hidden) { pkTitle.style.opacity = 0; pkSeen.
 pkSeen.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("button"); const f = v2cur(); if (!b || !f) return;
   if (b.dataset.v === "0") V2UNSEEN.add(f.id); else V2UNSEEN.delete(f.id); v2pkSync(); });
 ["pointerdown","pointerup"].forEach(t => pkSeen.addEventListener(t, e => e.stopPropagation()));
-{ const _op = openPacks; openPacks = function(list){ V2UNSEEN.clear(); _op(list); if (S) { V2SESSION = S.cards.map(c => c.f); } }; }
+const V2DUP = new Set();
+{ const _op = openPacks; openPacks = function(list){ V2UNSEEN.clear(); V2DUP.clear(); list.forEach(o => (PACKS[o.i] || []).forEach(f => { if (seen.has(f.id) || placed(f)) V2DUP.add(f.id); })); _op(list); if (S) { V2SESSION = S.cards.map(c => c.f); } }; }
 
 // nell'album principale la mano non serve più: le carte vanno da sole al loro posto
 let V2HOLD = false;
@@ -6395,10 +6401,10 @@ function v2autoPlace(){ const t = trayFilms(); if (!t.length) return [];
 }; }
 function v2found(list, placedNow){
   let o = $("v2found"); if (!o) { o = document.createElement("div"); o.id = "v2found"; o.className = "v2found"; document.body.appendChild(o); }
-  const nd = list.filter(f => V2UNSEEN.has(f.id)).length, na = list.length - nd, nb = Math.round(list.length/3) || 1;
+  const nu = list.filter(f => V2DUP.has(f.id)).length, nd = list.filter(f => V2UNSEEN.has(f.id) && !V2DUP.has(f.id)).length, na = list.length - nd - nu, nb = Math.round(list.length/3) || 1;
   o.innerHTML = `<div class="v2fin"><h1>Carte trovate</h1><p class="v2fs">${nb === 1 ? "1 bustina" : nb + " bustine"} · ${list.length === 1 ? "1 carta" : list.length + " carte"}</p>
-    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span></div>
-    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
+    <div class="v2fst"><span><b>${na}</b> nell'album</span><span><b>${nd}</b> nel cassetto</span>${nu ? `<span><b>${nu}</b> doppion${nu === 1 ? "e" : "i"}</span>` : ""}</div>
+    <div class="v2fg">${list.map(f => `<div class="v2fc r-${f.r}${V2DUP.has(f.id) ? " dup" : V2UNSEEN.has(f.id) ? " drw" : ""}">${miniHTML(f, true)}${V2DUP.has(f.id) ? '<em class="v2dup">Doppione</em>' : ""}<span>${esc(f.t)}</span></div>`).join("")}</div></div>
     <button type="button" class="v2go" aria-label="Metti le carte nell'album">${$("nTemi").querySelector("svg") ? $("nTemi").querySelector("svg").outerHTML : ""}</button>`;
   o.hidden = false; requestAnimationFrame(() => o.classList.add("on"));
   // la carta preferita trovata: segnata nella griglia e annunciata con un avviso tutto suo
@@ -6909,6 +6915,69 @@ v2rgCount();
 
 // incollando una carta autore la pagina resta dove sei (prima saltava in cima)
 { const _rr = renderReg; renderReg = function(...a){ const y = scrollY; const r = _rr.apply(this, a); if (Math.abs(scrollY - y) > 2) scrollTo(0, y); requestAnimationFrame(() => { if (Math.abs(scrollY - y) > 2) scrollTo(0, y); }); return r; }; }
+
+
+/* ---------- edicola a chiosco: un box per decennio, bustine da 3 carte di quel decennio ---------- */
+const BXW = {com:10, rare:4, leg:1.5, myth:.6};
+const bxPool = d => (byDec[d] || []).filter(f => f.n && !f.base);
+const bxGot = d => bxPool(d).filter(f => seen.has(f.id) || placed(f)).length;
+const bxSh = (h, k) => "#" + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(h.slice(i, i + 2), 16)*k))).toString(16).padStart(2, "0")).join("");
+let BXK = 0;
+// la scatola: davanti, coperchio e fianco con gli stessi spigoli; forellini da pellicola ai lati, cornice tra le due file, barra scura in fondo
+function bxSVG(d){
+  const c = V2C.dark[d], c1 = bxSh(c, .85), c2 = bxSh(c, .5), c3 = bxSh(c, .35), cy = bxSh(c, 1.25), k = "bx" + (++BXK);
+  const W = 84, H = 114, D = 10, top = D, bot = D + H, bar = 10, n = 14, y0 = top + 8, y1 = bot - bar - 8, st = (y1 - y0)/(n - 1);
+  let dots = ""; [6.3, W - 6.3].forEach(x => { for (let i = 0; i < n; i++) dots += `<circle cx="${x}" cy="${(y0 + i*st).toFixed(2)}" r="1.9"/>`; });
+  return `<svg class="bxs" viewBox="0 0 ${W + D} ${bot}" aria-hidden="true"><defs><linearGradient id="${k}f" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="${k}h" cx=".25" cy="0" r="1" gradientTransform="scale(1.2 .6)"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="${k}t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${bxSh(c, .6)}"/></linearGradient></defs>
+<polygon points="0,${top} ${W},${top} ${W + D},0 ${D},0" fill="url(#${k}t)"/><polygon points="${W},${top} ${W + D},0 ${W + D},${H} ${W},${bot}" fill="${c3}"/><polygon points="${W},${bot - bar} ${W + D},${H - bar} ${W + D},${H} ${W},${bot}" fill="#000" fill-opacity=".22"/>
+<rect x="0" y="${top}" width="${W}" height="${H}" fill="url(#${k}f)"/><rect x="0" y="${top}" width="${W}" height="${H}" fill="url(#${k}h)"/><rect x="0" y="${bot - bar}" width="${W}" height="${bar}" fill="#000" fill-opacity=".22"/>
+<g fill="#fff8ec" fill-opacity=".55">${dots}</g><rect x="13" y="${y0 - 3.5}" width="${W - 26}" height="${y1 - y0 + 7}" rx="1.5" fill="none" stroke="#fff8ec" stroke-opacity=".35" stroke-width=".9"/>
+<text x="${W/2}" y="${top + 46}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="18" fill="#fff8ec">Album</text><text x="${W/2}" y="${top + 57}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="10" fill="#fff8ec" fill-opacity=".9">dei film</text><text x="${W/2}" y="${top + 76}" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="11" letter-spacing="2.2" fill="${cy}">${d}</text></svg>`;
+}
+const bxCap = d => { const g = bxGot(d), t = bxPool(d).length; return g >= t ? `<span class="bxc full">Completo ★</span>` : `<span class="bxc"><b>${g}</b>/${t} carte</span>`; };
+function bxKiosk(back, fin){
+  const rows = []; for (let i = 0; i < DECS.length; i += 3) rows.push(DECS.slice(i, i + 3));
+  kiosk.innerHTML = `<div class="kbox kch"><div class="kchawn"><i></i><b></b></div>${back}<button class="kclose" type="button" aria-label="Chiudi l'edicola"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="kchsc"><div class="kchh">${KIOSK}<b>Edicola</b></div><p class="kchs">Scegli il box di un decennio</p>
+    ${rows.map(r => `<div class="kchrow">${r.map(d => `<button class="bx" type="button" data-box="${d}" aria-label="Box ${NAMES[d]}: ${bxGot(d)} carte su ${bxPool(d).length}">${bxSVG(d)}${bxCap(d)}</button>`).join("")}</div>`).join("")}</div></div>`;
+  fin();
+  if (!RM()) kiosk.querySelectorAll(".kch .bx").forEach((b, i) => anim(b, [{transform:"translateY(14px)", opacity:0},{transform:"none", opacity:1}], 380, "cubic-bezier(.2,1.2,.3,1)", 120 + i*30));
+}
+function bxPick(d){
+  const kb = kiosk.querySelector(".kch"); if (!kb) return; kb.querySelector(".kchpick")?.remove();
+  const t = bxPool(d).length, g = bxGot(d);
+  kb.insertAdjacentHTML("beforeend", `<div class="kchpick" data-d="${d}"><div class="kchv"></div><div class="kchsh"><div class="kchbig">${bxSVG(d)}</div><h3>${NAMES[d]}</h3><p>${g >= t ? "Decennio completo: escono solo doppioni" : `${g} di ${t} carte trovate`} · 3 carte per bustina</p>
+    <div class="kchb"><button type="button" data-bn="1">1 bustina<small>3 carte</small></button><button type="button" class="pri" data-bn="2">2 bustine<small>6 carte</small></button></div></div></div>`);
+  const pc = kb.querySelector(".kchpick");
+  kb.querySelectorAll(".bx").forEach(b => b.classList.toggle("sel", b.dataset.box == d));
+  if (!RM()) { anim(pc.querySelector(".kchv"), [{opacity:0},{opacity:1}], 250); anim(pc.querySelector(".kchsh"), [{transform:"translateY(100%)"},{transform:"none"}], 420, "cubic-bezier(.2,.9,.3,1)"); }
+}
+async function bxUnpick(){ const pc = kiosk.querySelector(".kchpick"); if (!pc) return; kiosk.querySelectorAll(".kch .bx.sel").forEach(b => b.classList.remove("sel"));
+  if (!RM()) { anim(pc.querySelector(".kchv"), [{opacity:1},{opacity:0}], 220); await anim(pc.querySelector(".kchsh"), [{transform:"none"},{transform:"translateY(100%)"}], 260, "ease-in"); } pc.remove(); }
+// pesca senza ripetizioni dentro la stessa apertura: le rare escono meno spesso delle comuni
+function bxDraw(d, k){
+  const pool = bxPool(d).slice(), out = [];
+  while (out.length < k && pool.length) { const w = pool.map(f => BXW[f.r] || 10); let r = Math.random()*w.reduce((a, b) => a + b, 0), i = 0; while (i < w.length - 1 && r >= w[i]) { r -= w[i]; i++; } out.push(pool.splice(i, 1)[0]); }
+  return out;
+}
+kiosk.addEventListener("click", async e => {
+  const bx = e.target.closest(".kch .bx[data-box]"); if (bx) { bxPick(+bx.dataset.box); return; }
+  if (e.target.closest(".kchv")) { bxUnpick(); return; }
+  const bn = e.target.closest(".kchpick [data-bn]"); if (!bn || kiosk._busy) return;
+  kiosk._busy = true;
+  const d = +bn.closest(".kchpick").dataset.d, n = +bn.dataset.bn, cards = bxDraw(d, n*3);
+  const big = kiosk.querySelector(".kchbig"), from = big.getBoundingClientRect();
+  if (!RM()) await anim(big, [{transform:"none"},{transform:"translateY(-14px) scale(1.06)", offset:.5},{transform:"translateY(-4px) scale(.96)"}], 420, "cubic-bezier(.3,.7,.3,1)");
+  const list = []; for (let k = 0; k < n; k++) { const p = cards.slice(k*3, k*3 + 3); if (p.length < 3) break; PACKS.push(p); list.push({i:PACKS.length - 1, btn:$("bKiosk"), from}); }
+  try { localStorage.setItem("albumfilm.boxn", boxN() + list.length); } catch(e) {}
+  kiosk._busy = false; closeKiosk();
+  list.bxd = d; openPacks(list);
+});
+// le bustine dei box hanno il colore e l'anno del loro decennio
+{ const _o = openPacks; openPacks = function(list){
+  if (list && list.bxd) { const c = V2C.dark[list.bxd]; pk.dataset.dec = list.bxd; [[.78, "--bc1"], [.42, "--bc2"], [.6, "--bc3"], [.32, "--bc4"], [1.25, "--bcy"]].forEach(([k, v]) => pk.style.setProperty(v, bxSh(c, k))); pk.style.setProperty("--bdy", `"${list.bxd}"`); }
+  else { delete pk.dataset.dec; }
+  _o(list); }; }
 
 /* ===/V2=== */
 }
