@@ -853,3 +853,18 @@ body.v2 .ttot::after{content:"";position:absolute;left:0;right:0;top:100%;height
 .v2fc .v2dup{letter-spacing:.04em;text-transform:none;padding:3px 8px}
 /* i banner dei traguardi si chiudono con un tocco */
 .ptwrap{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* edicola e negozio sopra la barra in basso, che resta sempre visibile */
+body.v2 .kiosk:has(.kch){bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:15;overflow:hidden}
+
+body.v2 .kiosk .kbox.kch .kchsc{padding-bottom:24px}
+.ptpage{bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:15}
+.ptsv{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.ptsh{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:22px}
+/* la carta nel foglio d'acquisto con la cornice normale */
+.ptcw{container-type:inline-size}.ptcw .card{padding:3cqi}
+/* carta preferita in Carte trovate: alone dorato sulla carta, senza seconda cornice */
+.v2fc.v2fav .lkmini{outline:0!important;box-shadow:none!important}
+.v2fc.v2fav .lkmini .card{box-shadow:0 0 0 2px var(--acc),0 0 16px var(--acc)!important}
+/* avviso del primo film: i punti del traguardo */
+.rgpts{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,#e2bd66 18%,transparent);color:#e2bd66;font:600 13px 'Instrument Sans',sans-serif}
+.rgpts svg{width:17px;height:17px}.rgpts b{font-weight:800}

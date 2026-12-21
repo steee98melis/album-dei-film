@@ -7028,7 +7028,7 @@ function ptAdd(n, why){ if (!n) return; PT.p += n; PT.log.unshift({t:Date.now(),
 function ptCheck(){
   const D = ptDefs(); let ch = false;
   D.forEach(d => { if (!d.ok) return;
-    if (!PT.done[d.k]) { PT.done[d.k] = Date.now(); if (d.full) PT.full[d.full.key] = d.full.n; ch = true; if (d.pts) ptAdd(d.pts, d.name); PTQ.push(d); return; }
+    if (!PT.done[d.k]) { PT.done[d.k] = Date.now(); if (d.full) PT.full[d.full.key] = d.full.n; ch = true; if (d.pts) ptAdd(d.pts, d.name); if (!d.k.startsWith("ff:")) PTQ.push(d); return; }
     if (d.full && (PT.full[d.full.key] || 0) < d.full.n) { PT.full[d.full.key] = d.full.n; ch = true; ptAdd(d.re.pts, d.name); PTQ.push({...d, ...d.re, k:d.k + ":re"}); } });
   if (ch) ptSave(); ptTry();
 }
@@ -7108,6 +7108,21 @@ kiosk.addEventListener("click", e => {
   const t = e.target.closest("[data-kt]"); if (t) { kiosk.querySelectorAll(".pttabs button").forEach(b => b.classList.toggle("on", b === t)); if (t.dataset.kt === "shop") ptShop(); else { const kb = kiosk.querySelector(".kch"); const back = kb.querySelector(".kback"); openKiosk("norm"); } return; }
   const b = e.target.closest("[data-buy]"); if (b) ptBuy(+b.dataset.buy);
 });
+
+// primo film del regista: un solo avviso, con i punti del traguardo dentro
+{ const _ff = rgFFNote; rgFFNote = function(d, f){
+  const k = "ff:" + d.id, fresh = !PT.done[k]; if (fresh) { PT.done[k] = Date.now(); ptSave(); ptAdd(200, f.t); }
+  const pr = _ff(d, f), o = [...document.querySelectorAll(".rgnote")].pop();
+  if (o) { const p = o.querySelector(".rgnk"); if (p) p.insertAdjacentHTML("afterend", ""); const bx = o.querySelector(".rgnbox"); if (bx) bx.insertAdjacentHTML("beforeend", `<div class="rgpts">${PTTK}<b>+200</b> punti · traguardo</div>`); }
+  return pr; }; }
+// edicola: sale da sotto la barra in basso e ci ridiscende, la barra resta sempre visibile
+{ const _bk2 = bxKiosk; bxKiosk = function(back, fin){ _bk2(back, fin); const kb = kiosk.querySelector(".kch"); if (!kb) return;
+  kb.getAnimations().forEach(a => a.cancel()); if (!RM()) anim(kb, [{transform:"translateY(100%)"},{transform:"none"}], 460, "cubic-bezier(.2,.9,.3,1)"); }; }
+{ const _ck = closeKiosk; closeKiosk = function(){ const kb = kiosk.querySelector(".kch");
+  if (kb && !RM() && !kiosk._down) { kiosk._down = true; kiosk.classList.remove("on"); kb.getAnimations().forEach(a => a.cancel());
+    anim(kb, [{transform:"none"},{transform:"translateY(100%)"}], 320, "cubic-bezier(.5,0,.75,0)").then(() => { kb.style.transform = "translateY(100%)"; kiosk._down = false; _ck(); }); return; }
+  _ck(); }; }
+document.querySelector(".nav")?.addEventListener("click", () => { document.querySelectorAll(".ptpage").forEach(p => p.remove()); if (!kiosk.hidden) closeKiosk(); }, true);
 
 /* ===/V2=== */
 }
