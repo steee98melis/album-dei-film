@@ -1,6 +1,6 @@
 /* Service worker: l'app funziona anche senza connessione.
    Ad ogni pubblicazione cambia VERSION, così il telefono scarica i file nuovi. */
-const VERSION = "v60-2026-12-21";
+const VERSION = "v61-2026-12-21";
 const SHELL = `shell-${VERSION}`, MEDIA = "media-v1";
 // poster sostituiti in questa versione: la copia vecchia salvata sul telefono va buttata
 const PURGE = ["rebecca","cinemaparadiso"].map(i => `posters/${i}.jpg`);
