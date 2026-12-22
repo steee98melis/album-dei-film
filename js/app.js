@@ -3775,8 +3775,9 @@ function lwispFx(parent, x, y, h, col, dur){ const e = mk(parent, "lwisp", {left
   e.animate([{transform:"translate(-50%,10%) scaleX(.6) skewX(0deg)", opacity:0},{opacity:.85, offset:.25},{transform:`translate(calc(-50% + ${rnd(-30,30)}px),-60%) scaleX(1.6) skewX(${rnd(-25,25)}deg)`, opacity:0}], {duration:dur, easing:"ease-out", fill:"forwards"}).finished.then(() => e.remove()); }
 function lwispPage(x, y, h, col, dur, delay = 0){ const e = dp("lxp lwisp", x, y, {height:h+"px", width:(h*.29)+"px", zIndex:33}, [{transform:"translate(-50%,10%) scaleX(.6) skewX(0deg)", opacity:0},{opacity:.9, offset:.25},{transform:`translate(calc(-50% + ${rnd(-30,30)}px),-70%) scaleX(1.7) skewX(${rnd(-25,25)}deg)`, opacity:0}], {duration:dur, delay, easing:"ease-out"}); e.innerHTML = LX_WISP(col); }
 const LX_DOVE3 = `<svg viewBox="0 0 200 130" aria-hidden="true"><g class="dwl"><path fill="#fbfbf8" d="M92 50C72 36 42 26 6 28l12 7-10 5 14 5-9 6 15 4-7 6 16 2c18 2 38-2 55-10z"/><path d="M84 48C64 40 40 34 16 34M80 54C62 48 42 44 22 45M76 58C60 55 44 54 30 55" stroke="#dfe3e6" stroke-width="1.3" fill="none"/></g><g class="dwr"><path fill="#fbfbf8" d="M108 50c20-14 50-24 86-22l-12 7 10 5-14 5 9 6-15 4 7 6-16 2c-18 2-38-2-55-10z"/><path d="M116 48c20-8 44-14 68-14M120 54c18-6 38-10 58-9M124 58c16-3 32-4 46-3" stroke="#dfe3e6" stroke-width="1.3" fill="none"/></g><path fill="#f4f4f1" d="M90 86l-12 26 12-5 10 9 10-9 12 5-12-26z"/><path d="M92 92l-6 14M100 92v16M108 92l6 14" stroke="#dcdfe2" stroke-width="1.2"/><ellipse cx="100" cy="62" rx="12" ry="30" fill="#fff"/><circle cx="100" cy="28" r="10" fill="#fff"/><path d="M100 13l-4 7h8z" fill="#e8a040"/><circle cx="96" cy="26" r="1.4" fill="#2a2a2a"/><circle cx="104" cy="26" r="1.4" fill="#2a2a2a"/></svg>`;
+const LX_RINGBELL = `<svg viewBox="0 0 80 80" aria-hidden="true" style="overflow:visible"><rect x="36" y="2" width="8" height="18" rx="2" fill="#5a4630"/><g class="dm" style="transform-origin:40px 20px"><path d="M10 52C10 32 22 20 40 20s30 12 30 32z" fill="#d9a441"/><path d="M16 50C16 34 26 24 40 24c-10 4-18 14-19 26z" fill="#ffe7a0" opacity=".7"/><rect x="6" y="50" width="68" height="7" rx="3.5" fill="#b07d25"/><circle cx="40" cy="20" r="4" fill="#8a6018"/></g><g class="hm" style="transform-origin:76px 70px"><rect x="74" y="44" width="4" height="28" rx="2" fill="#5a4630"/><rect x="68" y="40" width="16" height="8" rx="3" fill="#3a2a18"/></g></svg>`;
 const LX_HORSE = `<path d="M6 22C8 16 14 13 22 13l12-1c4-4 8-8 12-9l4-2-1 4c3 1 5 3 6 6l-3 1c-2-2-4-2-5-1-1 4-3 7-5 9l2 6 6 8-3 1-7-8-4-2-8 1-6 4-8 6-3-2 7-7c-4-1-8-1-10 1l-6 5-1-3 5-5z"/><path d="M6 22C2 22 0 27 1 31" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-const LX_COACH2 = `<svg viewBox="0 0 250 80" aria-hidden="true"><g fill="currentColor"><g class="hs"><g transform="translate(0 28) scale(1.15)">${LX_HORSE}</g><g transform="translate(62 30) scale(1.1)">${LX_HORSE}</g></g><path d="M58 44 132 34M118 46l14-10" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M146 24h68c4 0 6 3 6 6v18c0 7-4 11-11 11h-58c-7 0-11-4-11-11V30c0-3 2-6 6-6z"/><path d="M150 16h60v8h-60z"/><path d="M128 38h18v10h-18z"/><circle cx="135" cy="28" r="4"/><path d="M131 32h8v8h-8z"/><path d="M137 22l8-4 1 2-8 4z"/></g><g fill="rgba(255,200,140,.45)"><rect x="156" y="30" width="18" height="12" rx="2"/><rect x="184" y="30" width="18" height="12" rx="2"/></g><g fill="none" stroke="currentColor" stroke-width="2.6"><circle class="wh" cx="206" cy="64" r="14"/><circle class="wh" cx="156" cy="66" r="11"/></g><g stroke="currentColor" stroke-width="1.4"><path class="wh" d="M206 50v28M192 64h28M196 54l20 20M216 54l-20 20"/><path class="wh" d="M156 55v22M145 66h22M148 58l16 16M164 58l-16 16"/></g></svg>`;
+const LX_COACH2 = `<svg viewBox="0 0 250 80" aria-hidden="true"><g fill="currentColor"><g class="hs"><g transform="translate(66 28) scale(-1.15 1.15)">${LX_HORSE}</g><g transform="translate(126 30) scale(-1.1 1.1)">${LX_HORSE}</g></g><path d="M58 44 132 34M118 46l14-10" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M146 24h68c4 0 6 3 6 6v18c0 7-4 11-11 11h-58c-7 0-11-4-11-11V30c0-3 2-6 6-6z"/><path d="M150 16h60v8h-60z"/><path d="M128 38h18v10h-18z"/><circle cx="135" cy="28" r="4"/><path d="M131 32h8v8h-8z"/><path d="M137 22l8-4 1 2-8 4z"/></g><g fill="rgba(255,200,140,.45)"><rect x="156" y="30" width="18" height="12" rx="2"/><rect x="184" y="30" width="18" height="12" rx="2"/></g><g fill="none" stroke="currentColor" stroke-width="2.6"><circle class="wh" cx="206" cy="64" r="14"/><circle class="wh" cx="156" cy="66" r="11"/></g><g stroke="currentColor" stroke-width="1.4"><path class="wh" d="M206 50v28M192 64h28M196 54l20 20M216 54l-20 20"/><path class="wh" d="M156 55v22M145 66h22M148 58l16 16M164 58l-16 16"/></g></svg>`;
 const LX_BUTTES3 = `<svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><path d="M10 140c20-22 34-28 50-30V52c0-6 4-10 10-10h26c4 0 6 4 6 10v56h6V74c0-4 2-6 4-6s4 2 4 6v34c14 2 30 10 50 32z"/><path d="M160 140c16-16 26-22 38-24l2-30 4-6h64l4 6 2 30c12 2 24 8 38 24z"/><path d="M296 140c18-20 30-26 42-28V60c0-6 4-10 10-10h22c4 0 6 4 6 10v50c12 2 22 10 28 30z"/><path d="M326 112V84c0-4 2-6 4-6s4 2 4 6v28z"/></g><g fill="rgba(255,190,120,.28)"><path d="M60 52c0-6 4-10 10-10h4v68H60zM200 86l4-6h8v36h-12zM338 60c0-6 4-10 10-10h4v62h-14z"/></g><g fill="rgba(0,0,0,.18)"><path d="M96 42c4 0 6 4 6 10v56h-6zM268 80l4 6 2 30h-6zM370 50c4 0 6 4 6 10v50h-6z"/></g></svg>`;
 const LX_MESAFAR = `<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60V44h40l6-10h70l6 10h60l20-4h40l4-12h56l4 12h40l10 6h44v14z"/></svg>`;
 const LX_TUMBLE = (() => { let p = ""; for (let i = 0; i < 30; i++) { const a = rnd(0, 6.283), b = a + rnd(1.5, 3.5), r1 = rnd(20, 46), r2 = rnd(20, 46), c = rnd(0, 30); p += `<path d="M${(50 + Math.cos(a)*r1).toFixed(1)} ${(50 + Math.sin(a)*r1).toFixed(1)}Q${(50 + Math.cos((a + b)/2)*c).toFixed(1)} ${(50 + Math.sin((a + b)/2)*c).toFixed(1)} ${(50 + Math.cos(b)*r2).toFixed(1)} ${(50 + Math.sin(b)*r2).toFixed(1)}"/>`; } return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#8a5a2a" stroke-width="2.2" stroke-linecap="round">${p}</g><g fill="none" stroke="#b07a40" stroke-width="1.2">${p.slice(0, p.length/2)}</g><circle cx="50" cy="50" r="46" fill="none" stroke="#7a4a20" stroke-width="2" stroke-dasharray="6 9"/></svg>`; })();
@@ -4507,6 +4508,348 @@ Object.assign(FXC, {
         lu(slot, P, "moaura", P.cx - P.w*1.5, P.cy - P.w*1.5, {width:P.w*3+"px", height:P.w*3+"px"}, [{opacity:0, filter:"hue-rotate(0deg)"},{opacity:1, offset:.4},{opacity:0, filter:"hue-rotate(-60deg)"}], {duration:2000});
         for (let k = 0; k < 4; k++) lu(slot, P, "aripple strong moon", P.cx, P.cy, {width:P.w*1.2+"px", height:P.w*1.2+"px"}, [{transform:"translate(-50%,-50%) scale(.6)", opacity:1},{transform:"translate(-50%,-50%) scale(2.6)", opacity:0}], {duration:1500, delay:k*300, easing:"ease-out"});
         await wait2(1700); } })
+  },
+
+  // La febbre dell'oro: bufera di neve sull'Alaska e la capanna in bilico sul burrone
+  febbreoro: {
+    hold: 2800,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-febbreoro");
+      mk(fx, "fcliff");
+      const cw = Math.min(170, g.vw*.3), cab = lsvg(fx, "fcabin", g.vw - cw*1.2, g.vh*.62 - cw*.75, cw, LX_CABIN);
+      cab.animate([{transform:"rotate(0deg)"},{transform:"rotate(-9deg)", offset:.3},{transform:"rotate(4deg)", offset:.55},{transform:"rotate(-12deg)", offset:.8},{transform:"rotate(-6deg)"}], {duration:3000, fill:"forwards", easing:"ease-in-out"});
+      lsnow(fx, 22, 160, 1.2);
+      loopFx(fx, 180, () => lp(fx, "fgust", {left:"-30%", top:rnd(0, 90)+"%", width:rnd(80, 200)+"px"}, [{transform:"translateX(0)", opacity:0},{opacity:.6, offset:.3},{transform:`translateX(${g.vw*1.5}px)`, opacity:0}], {duration:rnd(700, 1100), easing:"linear"}));
+      cin(c, [{opacity:0, transform:"translate(-60px,-40px) rotate(-10deg) scale(.9)", filter:"brightness(2) blur(6px)"},{opacity:1, transform:"translate(10px,6px) rotate(3deg)", filter:"none", offset:.6},{transform:"none"}], 1500);
+      ltitle(fx, "The Gold Rush · 1925", "t-gold", 900);
+    },
+    // la danza dei panini: due forchette ballano davanti alla casella prima che la carta si posi
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, kf: P => arc(P, 80, 1.15, -4),
+      trail: (x, y, w) => lxp("lsnow", x + rnd(-w*.5, w*.5), y + rnd(-20, 20), {width:"5px", height:"5px", zIndex:29}, [{opacity:1},{transform:`translate(${rnd(-20,20)}px,${rnd(30,70)}px)`, opacity:0}], {duration:900}),
+      after: async P => {
+        const fw = P.w*.3;
+        [0, 1].forEach(k => { const e = dp("lxp ffork", P.x + P.w*(k ? .54 : .16), P.y + P.h - fw*2.6, {width:fw+"px", zIndex:34}, [{transform:"translateY(-30%)", opacity:0},{opacity:1, offset:.08},{opacity:1, offset:.92},{opacity:0}], {duration:1700}); e.innerHTML = LX_FORK;
+          e.firstChild.animate([0,1,2,3,4,5,6,7].map(i => ({transform:`translateY(${i % 2 === k ? -14 : 0}px) rotate(${i % 2 === k ? -12 : 10}deg)`})), {duration:1500, easing:"ease-in-out"}); });
+        for (let k = 0; k < 14; k++) lxp("lsnow", P.cx, P.cy, {width:"6px", height:"6px"}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${rnd(-P.w, P.w)}px,${rnd(-P.h*.6, P.h*.3)}px)`, opacity:0}], {duration:900, easing:"ease-out"});
+        await wait2(1600); } })
+  },
+
+  // La passione di Giovanna d'Arco: il bianco di Dreyer, il palo del rogo dietro la carta legata con le corde, poi le fiamme
+  giovanna: {
+    hold: 3200,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-giovanna"), top = ltop(fx);
+      const heat = mk(fx, "gheat"); heat.animate([{opacity:0},{opacity:0, offset:.45},{opacity:1}], {duration:2600, fill:"forwards"});
+      mk(fx, "gstake", {left:(g.cx - 11)+"px", top:(g.cy - g.H*.78)+"px", height:(g.H*1.5)+"px"});
+      mk(fx, "gpile", {left:(g.cx - g.W*.85)+"px", top:(g.cy + g.H*.36)+"px", width:(g.W*1.7)+"px", height:(g.H*.3)+"px"});
+      cin(c, [{opacity:0, transform:"scale(2.6)", filter:"grayscale(1) contrast(1.4) blur(4px)"},{opacity:1, transform:"scale(2.2)", filter:"grayscale(1) contrast(1.3)", offset:.2},{transform:"scale(1)", filter:"grayscale(.6)", offset:.6},{filter:"none"}], 2400, "cubic-bezier(.5,0,.3,1)");
+      [.3, .66].forEach((y, k) => { const r = mk(top, "grope", {left:(g.cx - g.W*.56)+"px", top:(g.cy - g.H/2 + g.H*y)+"px", width:(g.W*1.12)+"px"}); r.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:500, delay:1400 + k*200, fill:"both", easing:"cubic-bezier(.2,.8,.3,1)"}); });
+      lat(fx, 1800, () => {
+        const b1 = fillFire(mk(fx, "lfbox", {left:(g.cx - g.W*.95)+"px", top:(g.cy - g.H*.05)+"px", width:(g.W*1.9)+"px", height:(g.H*.6)+"px"}), 15, true);
+        b1.animate([{transform:"scaleY(0)", opacity:0},{transform:"scaleY(1)", opacity:1}], {duration:900, fill:"forwards", easing:"ease-out"});
+        const b2 = fillFire(mk(top, "lfbox", {left:(g.cx - g.W*.6)+"px", top:(g.cy + g.H*.3)+"px", width:(g.W*1.2)+"px", height:(g.H*.24)+"px"}), 10, true);
+        b2.animate([{transform:"scaleY(0)", opacity:0},{transform:"scaleY(1)", opacity:.95}], {duration:900, delay:200, fill:"both", easing:"ease-out"});
+        loopFx(fx, 70, () => lp(fx, "gember", {left:(g.cx + rnd(-g.W*.9, g.W*.9))+"px", top:(g.cy + g.H*.4)+"px"}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${rnd(-50,50)}px,${-rnd(g.vh*.3, g.vh*.7)}px)`, opacity:0}], {duration:rnd(1400, 2200), easing:"ease-out"}));
+        loopFx(fx, 220, () => lp(fx, "gsmoke", {left:(g.cx + rnd(-g.W*.6, g.W*.6))+"px", top:(g.cy)+"px"}, [{transform:"translate(-50%,0) scale(.5)", opacity:.4},{transform:`translate(-50%,${-g.vh*.5}px) scale(2.4)`, opacity:0}], {duration:3000, easing:"ease-out"})); });
+      ltitle(fx, "La Passion de Jeanne d'Arc · 1928", "t-jea", 700);
+    },
+    // la carta vola in bianco e nero con le braci, poi il rogo divampa sotto di lei e le scintille si spargono
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, every:40, kf: P => lfilt(arc(P, 90, 1.2, -3), "grayscale(1) contrast(1.3)"),
+      trail: (x, y, w) => lxp("gember", x + rnd(-w*.4, w*.4), y + rnd(-10, 30), {zIndex:29}, [{opacity:1},{transform:`translate(${rnd(-20,20)}px,${-rnd(30,70)}px)`, opacity:0}], {duration:800}),
+      after: async (P, slot) => {
+        const b = lxp("lfbox", P.x - P.w*.3, P.y + P.h*.42, {width:P.w*1.6+"px", height:P.h*.72+"px", zIndex:34, transformOrigin:"50% 100%"}, [{transform:"scaleY(0)", opacity:0},{transform:"scaleY(1)", opacity:1, offset:.25},{transform:"scaleY(1)", opacity:1, offset:.75},{transform:"scaleY(.4)", opacity:0}], {duration:2200, easing:"ease-out"});
+        fillFire(b, 12, true);
+        for (let k = 0; k < 26; k++) lxp("gember", P.cx + rnd(-P.w*.7, P.w*.7), P.y + P.h*.85, {zIndex:35}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${rnd(-80,80)}px,${-rnd(120, 260)}px)`, opacity:0}], {duration:rnd(1200, 2000), delay:rnd(100, 900), easing:"ease-out"});
+        slot.querySelector(".card").animate([{filter:"brightness(1)"},{filter:"brightness(1.25) sepia(.3)", offset:.4},{filter:"none"}], {duration:2000});
+        await wait2(2000); } })
+  },
+
+  // La grande illusione: il filo spinato si disegna nel cielo d'inverno e la colomba bianca del manifesto vola via
+  grandeillusione: {
+    hold: 2800,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-grandeillusione");
+      lsnow(fx, 70, 30, .8);
+      const svg = mk(fx, "giwire", {}, `<svg viewBox="0 0 ${g.vw} ${g.vh}" preserveAspectRatio="none" aria-hidden="true">${[.18, .3, .72, .84].map((y, k) => `<path pathLength="100" d="M-10 ${g.vh*y} ${Array.from({length:12}, (_, i) => `L${(i + 1)*g.vw/11} ${g.vh*y + (i % 2 ? 6 : -6) + k}`).join(" ")}"/>${Array.from({length:10}, (_, i) => { const x = (i + .5)*g.vw/10, yy = g.vh*y; return `<path pathLength="100" class="bb" d="M${x - 7} ${yy - 7}L${x + 7} ${yy + 7}M${x + 7} ${yy - 7}L${x - 7} ${yy + 7}"/>`; }).join("")}`).join("")}</svg>`);
+      svg.querySelectorAll("path").forEach((p, k) => p.animate([{strokeDashoffset:100},{strokeDashoffset:0}], {duration:1100, delay:(k % 11)*40 + Math.floor(k/11)*120, fill:"both", easing:"ease-out"}));
+      const dw = Math.min(170, g.vw*.4), dv = lsvg(fx, "gidove3", g.cx - dw/2, g.cy - dw*.35, dw, LX_DOVE3);
+      lflap(dv, 230);
+      dv.animate([{transform:"translate(0,0) scale(.5)", opacity:0},{transform:"translate(0,0) scale(1)", opacity:1, offset:.18},{transform:`translate(${g.vw*.35}px,${-g.vh*.55}px) scale(.6) rotate(20deg)`, opacity:1}], {duration:2800, delay:400, easing:"cubic-bezier(.5,0,.6,1)", fill:"both"});
+      cin(c, [{opacity:0, filter:"brightness(2.2) blur(6px)"},{opacity:1, filter:"none"}], 1400);
+      ltitle(fx, "La Grande Illusion · 1937", "t-gi", 1000);
+    },
+    // la colomba, vista dall'alto con le ali spiegate, porta la carta sotto di sé; la posa nella casella e vola via lasciando qualche piuma
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1300, kf: P => lfilt(arc(P, 70, 1.15, -3), "grayscale(.6)"),
+      after: async (P, slot) => {
+        for (let k = 0; k < 28; k++) { const a = rnd(-Math.PI*.95, -Math.PI*.05), r = rnd(P.w*.7, P.w*1.6), x0 = P.cx + rnd(-P.w*.3, P.w*.3), y0 = P.cy + rnd(-P.h*.2, P.h*.25);
+          lu(slot, P, "gifeather2", x0, y0, {width:"15px", height:"32px"}, [{opacity:0, transform:"translate(0,0) rotate(0) scale(.6)"},{opacity:1, offset:.15},{opacity:1, transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*.8}px) rotate(${rnd(-90,90)}deg) scale(1)`, offset:.55},{opacity:0, transform:`translate(${Math.cos(a)*r*1.1 + rnd(-20,20)}px,${Math.sin(a)*r*.8 + rnd(60,120)}px) rotate(${rnd(-220,220)}deg) scale(1)`}], {duration:rnd(2000, 2600), delay:rnd(0, 400), easing:"ease-out"}); }
+        await wait2(2300); } })
+  },
+
+  // Ombre rosse: la Monument Valley al tramonto, la diligenza tirata dai cavalli al galoppo nella polvere
+  ombrerosse: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-ombrerosse");
+      lwest(fx);
+      const cw = Math.min(230, g.vw*.5), co = lsvg(fx, "orcoach", 0, g.vh*.82 - cw*.32, cw, LX_COACH2);
+      co.animate([{transform:`translateX(${g.vw + 20}px)`},{transform:`translateX(${-cw - 20}px)`}], {duration:3600, easing:"linear", fill:"forwards"});
+      lgallop(co); co.querySelectorAll(".wh").forEach(w => { w.getAnimations().forEach(a => a.cancel()); w.animate([{transform:"rotate(0deg)"},{transform:"rotate(-360deg)"}], {duration:500, iterations:Infinity, easing:"linear"}); });
+      loopFx(fx, 60, () => { const b = co.getBoundingClientRect(); lp(fx, "ordust", {left:(b.right - 40)+"px", top:(b.bottom - 14)+"px", width:rnd(20, 40)+"px", height:rnd(14, 26)+"px"}, [{transform:"translate(0,0) scale(.5)", opacity:.7},{transform:`translate(${rnd(20,70)}px,${-rnd(10,30)}px) scale(1.8)`, opacity:0}], {duration:900, easing:"ease-out"}); });
+      cin(c, [{opacity:0, transform:"translateY(40px) scale(.7)", filter:"sepia(.8) blur(3px)"},{opacity:1, transform:"none", filter:"none"}], 1600);
+      ltitle(fx, "Stagecoach · 1939", "t-lwest", 1000);
+    },
+    // al galoppo nella polvere; appena si posa, una freccia arriva fischiando e si pianta nella carta, che sobbalza
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1400, every:50, ease:"linear",
+      kf: P => [0, .2, .4, .6, .8, 1].map((t, i, a) => i === a.length - 1 ? {transform:"none"} : {transform:`translate(${P.dx*(1 - t)}px,${P.dy*(1 - t) - (i % 2 ? 26 : 0)*(1 - t)}px) scale(${P.s0 + (1 - P.s0)*t}) rotate(${i % 2 ? -3 : 2}deg)`}),
+      trail: (x, y, w) => lxp("ordust", x + rnd(-w*.3, w*.3), y + w*.5, {width:rnd(18, 34)+"px", height:rnd(12, 22)+"px", zIndex:29}, [{transform:"scale(.5)", opacity:.8},{transform:`translate(${rnd(-30,30)}px,${-rnd(10,30)}px) scale(1.8)`, opacity:0}], {duration:800, easing:"ease-out"}),
+      after: async (P, slot) => {
+        const aw = Math.max(80, P.w*.9), hx = P.x + P.w*.72, hy = P.y + P.h*.38;
+        const a = lxp("orarrow2", hx, hy - aw*.07, {width:aw+"px", zIndex:34}, [{transform:"translate(240px,-100px) rotate(-16deg)", opacity:0},{transform:"translate(120px,-48px) rotate(-14deg)", opacity:1, offset:.08},{transform:"translate(0,0) rotate(-12deg)", opacity:1, offset:.18},{transform:"rotate(-6deg)", offset:.26},{transform:"rotate(-16deg)", offset:.34},{transform:"rotate(-9deg)", offset:.42},{transform:"rotate(-13deg)", offset:.5},{transform:"rotate(-12deg)", opacity:1, offset:.9},{transform:"rotate(-12deg)", opacity:0}], {duration:2000, easing:"ease-out"}); a.innerHTML = LX_ARROW;
+        setTimeout(() => { slot.querySelector(".card").animate([{transform:"none"},{transform:"translate(-5px,1px) rotate(-2deg)"},{transform:"translate(2px,0) rotate(1deg)"},{transform:"none"}], {duration:350});
+          for (let k = 0; k < 8; k++) lxp("orchip", hx, hy, {}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${rnd(-10,40)}px,${rnd(-30,30)}px)`, opacity:0}], {duration:600}); }, 360);
+        await wait2(1900); } })
+  },
+
+  // Il dottor Stranamore: la sala della guerra, il grande schermo con la mappa del mondo e le rotte dei bombardieri verso gli obiettivi, la lampada circolare sul tavolo
+  stranamore: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-stranamore");
+      const routes = [[[34, 26], [150, 22]], [[44, 34], [160, 30]], [[28, 20], [140, 16]]];
+      const map = mk(fx, "smmap2", {}, LX_MAP + `<svg class="smr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${routes.map(([a, b], k) => { const d = `M${a[0]} ${a[1]}Q${(a[0] + b[0])/2} ${a[1] - 26 - k*4} ${b[0]} ${b[1]}`; return `<path d="${d}" class="rt"/><g class="tg" transform="translate(${b[0]} ${b[1]})"><circle r="2.2"/><circle r="5" class="rg"/></g><path class="pl" d="M0 -1.6L4 0 0 1.6 .8 0z"><animateMotion dur="${2.6 + k*.4}s" begin="${.3 + k*.3}s" fill="freeze" rotate="auto" path="${d}"/></path>`; }).join("")}</svg>`);
+      map.querySelectorAll(".rg").forEach(r => r.animate([{opacity:.9, transform:"scale(.4)"},{opacity:0, transform:"scale(1.6)"}], {duration:1100, iterations:Infinity}));
+      mk(fx, "smlamp"); mk(fx, "smtable");
+      for (let k = 0; k < 2; k++) { const b = lsvg(fx, "smb52", 0, g.vh*(.82 + k*.07), 150 - k*30, LX_B52S); b.animate([{transform:"translateX(-160px)"},{transform:`translateX(${g.vw + 20}px)`}], {duration:4200 + k*600, delay:k*400, fill:"both"}); }
+      cin(c, [{opacity:0, transform:"translateY(-60px)"},{opacity:1, transform:"translateY(6px)", offset:.7},{transform:"none"}], 1300, "cubic-bezier(.5,0,.5,1.4)");
+      ltitle(fx, "Dr. Strangelove · 1964", "t-sm", 1000);
+    },
+    // la carta si posa e dietro di lei sale il fungo atomico: il lampo, l'onda d'urto, la colonna e la nube
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, kf: P => arc(P, 70, 1.15, -3),
+      after: async (P, slot) => {
+        await wait2(250);
+        lflash(P, "255,248,220", 4.5, 900); pageShake(7, 600);
+        [0, 1, 2].forEach(k => lring(P, ["#ffffff", "#ffd27a", "#ff9a3a"][k], 3.2 + k, 1000, k*160));
+        lu(slot, P, "smboom", P.cx - P.w*1.1, P.y + P.h*.35, {width:P.w*2.2+"px", height:P.w*1.2+"px"}, [{transform:"scale(.2)", opacity:1},{transform:"scale(1)", opacity:.95, offset:.25},{transform:"scale(1.25)", opacity:0}], {duration:2400, easing:"ease-out"});
+        const stem = lu(slot, P, "smstem", P.cx - P.w*.16, P.y - P.h*.35, {width:P.w*.32+"px", height:P.h*1.3+"px", transformOrigin:"50% 100%"}, [{transform:"scaleY(0)", opacity:0},{transform:"scaleY(1)", opacity:1, offset:.35},{opacity:1, offset:.8},{transform:"scaleY(1.05)", opacity:0}], {duration:2800, easing:"ease-out"});
+        lu(slot, P, "smcap", P.cx - P.w*.85, P.y - P.h*.75, {width:P.w*1.7+"px", height:P.h*.6+"px"}, [{transform:"translateY(90%) scale(.2)", opacity:0},{transform:"translateY(0) scale(1)", opacity:1, offset:.4},{transform:"translateY(-6%) scale(1.08)", opacity:1, offset:.8},{transform:"translateY(-10%) scale(1.15)", opacity:0}], {duration:2800, easing:"cubic-bezier(.2,.8,.3,1)"});
+        lu(slot, P, "smcap ring", P.cx - P.w*.95, P.y - P.h*.32, {width:P.w*1.9+"px", height:P.h*.18+"px"}, [{transform:"scaleX(.2)", opacity:0},{transform:"scaleX(1)", opacity:.8, offset:.45},{transform:"scaleX(1.2)", opacity:0}], {duration:2600, easing:"ease-out"});
+        for (let k = 0; k < 18; k++) { const a = rnd(0, Math.PI*2), r = rnd(60, 170); lu(slot, P, "smdeb", P.cx, P.y + P.h*.8, {}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${Math.cos(a)*r}px,${-Math.abs(Math.sin(a))*r*.6}px)`, opacity:0}], {duration:1100, easing:"ease-out"}); }
+        slot.querySelector(".card").animate([{filter:"brightness(1)"},{filter:"brightness(1.8) sepia(.4)", offset:.12},{filter:"none"}], {duration:1600});
+        await wait2(2700); } })
+  },
+
+  // Chinatown: Los Angeles in piena siccità; di notte il grande canale di cemento in prospettiva e l'acqua scaricata in segreto che lo percorre
+  chinatown: {
+    hold: 2800,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-chinatown");
+      mk(fx, "chnight"); lstars(fx, 120, 100);
+      cin(c, [{opacity:0, transform:"scale(.94)", filter:"brightness(.4)"},{opacity:1, transform:"none", filter:"none"}], 1800);
+      ltitle(fx, "Chinatown · 1974", "t-ch", 900);
+    },
+    // l'acqua, al centro del film: la carta si posa, cadono delle gocce che si allargano in cerchi attorno a lei, come su una pozza
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1300, kf: P => lfilt(arc(P, 70, 1.15, -3), "sepia(.6) brightness(.8)"),
+      after: async (P, slot) => {
+        const pts = [[-.62, .2], [.66, .05], [-.4, 1.02], [.5, .9], [0, -.12], [.05, 1.12]];
+        pts.forEach(([u, v], k) => { const x = P.cx + u*P.w, y = P.y + v*P.h, d = k*230;
+          lxp("chdrop", x - 3, y - P.h*.9, {zIndex:34}, [{transform:"translateY(0)", opacity:0},{opacity:1, offset:.2},{transform:`translateY(${P.h*.9}px)`, opacity:1, offset:.95},{opacity:0}], {duration:420, delay:d, easing:"ease-in"});
+          [0, 1].forEach(j => lu(slot, P, "chring", x - P.w*.5, y - P.w*.16, {width:P.w+"px", height:P.w*.32+"px"}, [{transform:"scale(.05)", opacity:0},{transform:"scale(.15)", opacity:1, offset:.1},{transform:"scale(1)", opacity:0}], {duration:1400, delay:d + 400 + j*260, easing:"ease-out"})); });
+        slot.querySelector(".card").animate([{filter:"sepia(.6) brightness(.8)"},{filter:"none"}], {duration:1600});
+        await wait2(2700); } })
+  },
+
+  // Qualcuno volò sul nido del cuculo: la finestra con la grata del reparto, l'alba fuori; il vetro si incrina e va in frantumi
+  cuculo: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-cuculo"), top = ltop(fx);
+      mk(fx, "cuward");
+      const ww = g.W*1.45, wh = g.H*1.3, wx = g.cx - ww/2, wy = g.cy - wh/2;
+      const out = mk(fx, "cuout", {left:wx+"px", top:wy+"px", width:ww+"px", height:wh+"px"});
+      // la carta compare dietro il vetro con la grata, poi lo sfonda: restano solo lei e le schegge
+      const win = mk(top, "cuwin2", {left:wx+"px", top:wy+"px", width:ww+"px", height:wh+"px"}, `<i class="m"></i><i class="v"></i><i class="h"></i><b></b>`);
+      win.animate([{opacity:0},{opacity:1}], {duration:500, fill:"both"});
+      const crack = mk(top, "cucrack", {left:wx+"px", top:wy+"px", width:ww+"px", height:wh+"px"}, `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".6">${Array.from({length:10}, (_, k) => { const a = k/10*Math.PI*2 + rnd(-.2, .2), r = rnd(30, 60); return `<path pathLength="100" d="M50 50L${(50 + Math.cos(a)*r*.4).toFixed(1)} ${(50 + Math.sin(a)*r*.4).toFixed(1)}L${(50 + Math.cos(a + .1)*r).toFixed(1)} ${(50 + Math.sin(a + .1)*r).toFixed(1)}"/>`; }).join("")}<circle pathLength="100" cx="50" cy="50" r="10"/><circle pathLength="100" cx="50" cy="50" r="22"/></g></svg>`);
+      crack.querySelectorAll("path,circle").forEach(p => p.animate([{strokeDashoffset:100},{strokeDashoffset:0}], {duration:300, delay:1300, fill:"both"}));
+      cin(c, [{opacity:0, filter:"brightness(.6) blur(2px)", transform:"scale(.82)"},{opacity:.8, filter:"brightness(.75) blur(1px)", transform:"scale(.86)", offset:.3},{opacity:.85, transform:"scale(.9)", offset:.72},{opacity:1, filter:"none", transform:"scale(1.06)", offset:.8},{transform:"none"}], 2300);
+      lat(fx, 1750, () => { win.remove(); crack.remove(); pageShake(6, 400); lp(fx, "cudawn", {}, [{opacity:0},{opacity:1}], {duration:1500}); out.animate([{opacity:1},{opacity:0}], {duration:1200, fill:"forwards"});
+        for (let k = 0; k < 34; k++) { const a = rnd(0, Math.PI*2), r = rnd(g.W*.6, g.vw*.7), s = rnd(12, 44); const sh = mk(top, "cushard", {left:(g.cx + rnd(-ww*.45, ww*.45))+"px", top:(g.cy + rnd(-wh*.45, wh*.45))+"px", width:s+"px", height:s*1.3+"px", clipPath:`polygon(${rnd(0,40)}% 0,100% ${rnd(10,50)}%,${rnd(50,100)}% 100%,0 ${rnd(40,90)}%)`});
+          sh.animate([{transform:"translate(0,0) rotate(0) scale(1)", opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r + 160}px) rotate(${rnd(-400,400)}deg) scale(${rnd(.6, 1.3)})`, opacity:0}], {duration:rnd(900, 1400), easing:"cubic-bezier(.2,.7,.4,1)", fill:"forwards"}).finished.then(() => sh.remove()); } });
+      ltitle(fx, "One Flew Over the Cuckoo's Nest · 1975", "t-cu", 1900);
+    },
+    // la carta si posa e qua e là sulla pagina il vetro si crepa e cade a pezzi
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, kf: P => arc(P, 70, 1.15, -3),
+      after: async (P, slot) => {
+        const spots = [[-.95, -.15], [1.05, .1], [-.75, .95], [.9, .85], [.1, -.45]];
+        spots.forEach(([u, v], k) => setTimeout(() => {
+          const x = P.cx + u*P.w, y = P.cy + v*P.h, R = rnd(P.w*.32, P.w*.5);
+          const cr = dp("lxp cucrack", x - R, y - R, {width:R*2+"px", height:R*2+"px", zIndex:34}, [{opacity:1},{opacity:1, offset:.7},{opacity:0}], {duration:1500}); cr.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#e8f4f6" stroke-width="1.6">${Array.from({length:8}, (_, j) => { const a = j/8*Math.PI*2 + rnd(-.25, .25), r = rnd(30, 50); return `<path pathLength="100" d="M50 50L${(50 + Math.cos(a)*r*.45).toFixed(1)} ${(50 + Math.sin(a)*r*.45).toFixed(1)}L${(50 + Math.cos(a + .12)*r).toFixed(1)} ${(50 + Math.sin(a + .12)*r).toFixed(1)}"/>`; }).join("")}<circle pathLength="100" cx="50" cy="50" r="9"/><circle pathLength="100" cx="50" cy="50" r="20"/></g></svg>`;
+          cr.querySelectorAll("path,circle").forEach(p => p.animate([{strokeDashoffset:100},{strokeDashoffset:0}], {duration:220, fill:"both"}));
+          for (let j = 0; j < 9; j++) { const sz = rnd(7, 18); lxp("cushard", x + rnd(-R*.5, R*.5), y + rnd(-R*.5, R*.5), {width:sz+"px", height:sz*1.3+"px", clipPath:`polygon(${rnd(0,40)}% 0,100% ${rnd(10,50)}%,${rnd(50,100)}% 100%,0 ${rnd(40,90)}%)`, zIndex:35}, [{transform:"translate(-50%,-50%)", opacity:1},{transform:"translate(-50%,-50%)", opacity:1, offset:.3},{transform:`translate(calc(-50% + ${rnd(-40,40)}px),calc(-50% + ${rnd(80,160)}px)) rotate(${rnd(-300,300)}deg)`, opacity:0}], {duration:rnd(1100, 1500), easing:"cubic-bezier(.4,0,.8,.6)"}); }
+          slot.querySelector(".card").animate([{transform:"none"},{transform:`translate(${u > 0 ? 2 : -2}px,1px)`},{transform:"none"}], {duration:160});
+        }, k*260));
+        await wait2(2600); } })
+  },
+
+  // Rocky: l'alba su Filadelfia, la scalinata del museo; la carta sale i gradini a balzi e alza le braccia al cielo
+  rocky: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-rocky");
+      const sky = mk(fx, "rksky"); sky.animate([{filter:"brightness(.5)"},{filter:"brightness(1)"}], {duration:2400, fill:"forwards"});
+      const top0 = g.cy - g.H*.1, n = 10, steps = mk(fx, "rkstairs", {top:top0+"px"});
+      mk(fx, "rkmuseum", {top:(top0 - g.vh*.16)+"px", height:(g.vh*.16)+"px"});
+      for (let k = 0; k < n; k++) { const t = k/n, st = document.createElement("i"); Object.assign(st.style, {top:(Math.pow(t, 1.25)*100)+"%", left:(30 - t*30)+"%", right:(30 - t*30)+"%"}); steps.appendChild(st); }
+      steps.animate([{transform:"translateY(30%)", opacity:0},{transform:"none", opacity:1}], {duration:1000, easing:"cubic-bezier(.2,.8,.3,1)", fill:"both"});
+      const hop = [];
+      for (let k = 0; k <= 4; k++) { const t = k/4, y = g.H*.62*(1 - t), s = .55 + .45*t; hop.push({transform:`translateY(${y}px) scale(${s})`, offset:.15 + t*.55}); if (k < 4) hop.push({transform:`translateY(${y - 46}px) scale(${s + .05})`, offset:.15 + (t + .125)*.55}); }
+      cin(c, [{opacity:0, transform:`translateY(${g.H*.62}px) scale(.55)`},{opacity:1, transform:`translateY(${g.H*.62}px) scale(.55)`, offset:.15}, ...hop, {transform:"translateY(-40px) scale(1.08)", offset:.82},{transform:"none"}], 2600, "linear");
+      lat(fx, 2100, () => { const r = mk(fx, "rkrays", {left:(g.cx - g.W*1.2)+"px", top:(g.cy - g.W*1.2)+"px", width:(g.W*2.4)+"px", height:(g.W*2.4)+"px"}); r.animate([{opacity:0, transform:"scale(.5) rotate(0)"},{opacity:1, transform:"scale(1) rotate(30deg)"}], {duration:900, fill:"forwards"});
+        for (let k = 0; k < 44; k++) { const a = rnd(-Math.PI, 0), rr = rnd(g.W*.5, g.W*1.4); lp(fx, "rkconf", {left:g.cx+"px", top:g.cy+"px", background:["#ffd23f","#ffffff","#e8b84a","#c8161d"][k % 4]}, [{transform:"translate(-50%,-50%)", opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*rr}px),calc(-50% + ${Math.sin(a)*rr}px)) rotate(${rnd(200,700)}deg)`, opacity:1, offset:.5},{transform:`translate(calc(-50% + ${Math.cos(a)*rr*1.1}px),calc(-50% + ${Math.sin(a)*rr + 220}px)) rotate(${rnd(700,1000)}deg)`, opacity:0}], {duration:1900, easing:"ease-out"}); } });
+      ltitle(fx, "Rocky · 1976", "t-rk", 1900);
+    },
+    // la carta si posa e accanto a lei suona la campanella del ring: due colpi, le onde del suono e la scritta DING
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, kf: P => arc(P, 80, 1.18, -4),
+      after: async (P, slot) => {
+        const bw = Math.max(54, P.w*.62), bx = P.x + P.w - bw*.25, by = P.y - bw*.55;
+        const bell = dp("lxp rkbell", bx, by, {width:bw+"px", zIndex:34}, [{opacity:0, transform:"translateY(-10px) scale(.8)"},{opacity:1, transform:"none", offset:.1},{opacity:1, offset:.88},{opacity:0}], {duration:2800}); bell.innerHTML = LX_RINGBELL;
+        const dome = bell.querySelector(".dm"), ham = bell.querySelector(".hm");
+        for (let k = 0; k < 3; k++) { const t = 350 + k*520;
+          ham.animate([{transform:"rotate(0)"},{transform:"rotate(-38deg)", offset:.55},{transform:"rotate(8deg)", offset:.75},{transform:"rotate(0)"}], {duration:300, delay:t - 160});
+          setTimeout(() => {
+            dome.animate([{transform:"rotate(0)"},{transform:"rotate(-6deg)"},{transform:"rotate(5deg)"},{transform:"rotate(-3deg)"},{transform:"rotate(0)"}], {duration:420});
+            const cx = bx + bw*.5, cy = by + bw*.46;
+            [0, 1, 2].forEach(j => lxp("rkwave", cx - bw*.5, cy - bw*.5, {width:bw+"px", height:bw+"px", zIndex:33}, [{transform:"scale(.5)", opacity:.9},{transform:`scale(${1.6 + j*.5})`, opacity:0}], {duration:700, delay:j*90, easing:"ease-out"}));
+            const tx = lxp("rkding", cx + bw*.45, cy - bw*.6 - k*6, {zIndex:35}, [{opacity:0, transform:"scale(.4) rotate(-12deg)"},{opacity:1, transform:"scale(1.15) rotate(-8deg)", offset:.25},{opacity:1, transform:"scale(1) rotate(-8deg)", offset:.7},{opacity:0, transform:"translateY(-14px) scale(1) rotate(-8deg)"}], {duration:620, easing:"ease-out"}); tx.textContent = "DING!";
+            slot.querySelector(".card").animate([{transform:"none"},{transform:"translateY(-3px)"},{transform:"none"}], {duration:180});
+          }, t); }
+        await wait2(2700); } })
+  },
+
+  // L'Impero colpisce ancora: la bufera sul pianeta di ghiaccio tra le vette innevate; la carta esce dalla carbonite
+  impero: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-impero");
+      lstars(fx, 70, 100);
+      lsvg(fx, "immount far", 0, g.vh*.42, g.vw, lxRange(400, 100, 6, "#7d93ad", "#e6eef7", .3, [.05, .35]), {height:(g.vh*.3)+"px"});
+      mk(fx, "imfill", {top:(g.vh*.7)+"px", background:"#7d93ad", opacity:.8});
+      lsvg(fx, "immount", 0, g.vh*.58, g.vw, lxRange(400, 120, 4, "#a9bccf", "#f6f9fc", .4, [.04, .3]), {height:(g.vh*.3)+"px"});
+      mk(fx, "imfill", {top:(g.vh*.86)+"px", background:"#a9bccf"}); mk(fx, "imsnowfield");
+      lsnow(fx, 18, 220, 1.1);
+      loopFx(fx, 160, () => lp(fx, "fgust", {left:"-30%", top:rnd(20, 95)+"%", width:rnd(80, 220)+"px"}, [{transform:"translateX(0)", opacity:0},{opacity:.7, offset:.3},{transform:`translateX(${g.vw*1.5}px)`, opacity:0}], {duration:rnd(600, 1000), easing:"linear"}));
+      const fr = mk(fx, "imcarb", {left:(g.cx - g.W*.56)+"px", top:(g.cy - g.H*.54)+"px", width:(g.W*1.12)+"px", height:(g.H*1.08)+"px", zIndex:3});
+      cin(c, [{opacity:1, filter:"grayscale(1) brightness(.55) contrast(1.6) sepia(.3)"},{opacity:1, filter:"grayscale(1) brightness(.55) contrast(1.6) sepia(.3)", offset:.45},{filter:"grayscale(.5) brightness(1.3)", offset:.7},{filter:"none"}], 2600, "ease-in-out");
+      fr.animate([{opacity:0},{opacity:.95, offset:.15},{opacity:.95, offset:.45},{opacity:0}], {duration:2600, fill:"forwards"});
+      lat(fx, 1200, () => { for (let k = 0; k < 24; k++) { const a = rnd(0, Math.PI*2), r = rnd(g.W*.4, g.W*.9); lp(fx, "imchip", {left:(g.cx + Math.cos(a)*g.W*.35)+"px", top:(g.cy + Math.sin(a)*g.H*.35)+"px"}, [{transform:"translate(0,0) rotate(0)", opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r + 80}px) rotate(${rnd(-300,300)}deg)`, opacity:0}], {duration:rnd(800, 1200), easing:"ease-out"}); } });
+      ltitle(fx, "The Empire Strikes Back · 1980", "t-im", 1500);
+    },
+    // la carta attraversa gli asteroidi; appena incollata viene congelata in una lastra di carbonite, poi la lastra si scioglie dall'alto in basso
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1400, every:70, ease:"cubic-bezier(.4,.1,.3,1)", kf: P => arc(P, 90, 1.15, -6).map((k, i) => ({...k, transform:k.transform + ` rotate(${[0, -14, 10, 0, 0][i]}deg)`})),
+      trail: (x, y, w) => { const s = rnd(10, 26); lxp("imrock", x + rnd(-w*1.2, w*1.2), y + rnd(-w, w), {width:s+"px", height:s*.8+"px", zIndex:29}, [{transform:"translate(0,0) rotate(0) scale(.4)", opacity:0},{opacity:1, offset:.2},{transform:`translate(${rnd(-80,80)}px,${rnd(-40,60)}px) rotate(${rnd(-200,200)}deg) scale(1.2)`, opacity:0}], {duration:900}); },
+      after: async (P, slot) => {
+        const slab = lxp("imcarb2", P.x - 6, P.y - 6, {width:(P.w + 12)+"px", height:(P.h + 12)+"px", zIndex:33}, [{opacity:0, clipPath:"inset(0 0 0 0)", transform:"scale(1.06)"},{opacity:1, clipPath:"inset(0 0 0 0)", transform:"none", offset:.12},{opacity:1, clipPath:"inset(0 0 0 0)", offset:.45},{opacity:1, clipPath:"inset(100% 0 0 0)"}], {duration:2600, easing:"ease-in"}); slab.innerHTML = "<i></i>";
+        lxp("imedge", P.x - 10, P.y - 6, {width:(P.w + 20)+"px", zIndex:34}, [{opacity:0, transform:"translateY(0)"},{opacity:0, offset:.45},{opacity:1, transform:"translateY(0)", offset:.47},{opacity:1, transform:`translateY(${P.h + 12}px)`, offset:.98},{opacity:0, transform:`translateY(${P.h + 12}px)`}], {duration:2600, easing:"ease-in"});
+        for (let k = 0; k < 10; k++) lxp("imsteam", P.x + rnd(0, P.w), P.y + rnd(0, P.h), {}, [{transform:"scale(.4)", opacity:0},{opacity:.7, offset:.3},{transform:`translate(${rnd(-20,20)}px,${-rnd(40,90)}px) scale(1.8)`, opacity:0}], {duration:1400, delay:300 + k*130});
+        await wait2(2600); } })
+  },
+
+  // C'era una volta in America: una strada del Lower East Side al tramonto, tra i palazzi il ponte di Manhattan, i piccioni in volo
+  americagiu: {
+    hold: 3200,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-americagiu");
+      mk(fx, "amsky2");
+      lsvg(fx, "amstreet", 0, 0, g.vw, LX_STREET, {height:g.vh+"px"});
+      loopFx(fx, 260, () => lp(fx, "amsmoke", {left:rnd(0, 100)+"%", top:(g.vh*rnd(.55, .9))+"px"}, [{transform:"translate(0,0) scale(.6)", opacity:0},{opacity:.35, offset:.3},{transform:`translate(${rnd(-40,40)}px,${-rnd(60,120)}px) scale(2)`, opacity:0}], {duration:3000}));
+      for (let k = 0; k < 6; k++) { const b = mk(fx, "ampigeon", {left:(g.vw*.5)+"px", top:(g.vh*.6)+"px", width:rnd(16, 24)+"px"}, LX_BIRD); b.querySelector(".wa").animate([{transform:"scaleY(1)"},{transform:"scaleY(-.7)"}], {duration:150, direction:"alternate", iterations:Infinity});
+        b.animate([{transform:"translate(0,0)", opacity:0},{opacity:1, offset:.1},{transform:`translate(${rnd(-g.vw*.6, g.vw*.6)}px,${-g.vh*rnd(.4, .6)}px)`, opacity:0}], {duration:rnd(2200, 3000), delay:800 + k*120, fill:"both"}); }
+      cin(c, [{opacity:0, filter:"sepia(1) brightness(.7)", transform:"scale(.95)"},{opacity:1, filter:"sepia(1)", offset:.5},{filter:"none", transform:"none"}], 2600);
+      ltitle(fx, "Once Upon a Time in America · 1984", "t-am", 1100);
+    },
+    // un orologio da tasca dondola accanto alla casella, il tempo che passa; la carta arriva color seppia e poi prende colore
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1300, kf: P => lfilt(arc(P, 70, 1.15, -3), "sepia(1)"),
+      after: async (P, slot) => {
+        const ww = Math.max(44, P.w*.42), w = dp("lxp amwatch", P.x - ww*.62, P.y - ww*.35, {width:ww+"px", zIndex:33}, [{opacity:0},{opacity:1, offset:.1},{opacity:1, offset:.85},{opacity:0}], {duration:2400}); w.innerHTML = LX_WATCH;
+        w.firstChild.animate([{transform:"rotate(18deg)"},{transform:"rotate(-18deg)"}], {duration:700, direction:"alternate", iterations:4, easing:"ease-in-out"});
+        w.querySelector(".wh").animate([{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}], {duration:2400, easing:"steps(12)"});
+        lu(slot, P, "amglow", P.cx - P.w*1.3, P.cy - P.w*1.3, {width:P.w*2.6+"px", height:P.w*2.6+"px"}, [{opacity:0},{opacity:1, offset:.4},{opacity:0}], {duration:2200});
+        slot.querySelector(".card").animate([{filter:"sepia(1)"},{filter:"sepia(1)", offset:.3},{filter:"none"}], {duration:1800}); await wait2(2200); } })
+  },
+
+  // Schindler's List: il bianco e nero e una sola fiamma di candela a colori accanto alla carta
+  schindler: {
+    hold: 3200,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-schindler");
+      const cx = Math.max(24, g.cx - g.W*.5 - 34), cy = g.cy + g.H*.18;
+      const cd = mk(fx, "schcand2", {left:(cx - 12)+"px", top:cy+"px"}, "<i></i>");
+      cd.animate([{opacity:0, transform:"translateY(10px)"},{opacity:1, transform:"none"}], {duration:1000, delay:600, fill:"both"});
+      cd.firstChild.animate([{transform:"scaleY(.9) rotate(-2deg)"},{transform:"scaleY(1.1) rotate(2deg)"}], {duration:260, direction:"alternate", iterations:Infinity});
+      mk(fx, "schglow", {left:(cx - 70)+"px", top:(cy - 90)+"px"});
+      lat(fx, 1500, () => loopFx(fx, 260, () => lp(fx, "schsmoke", {left:cx+"px", top:(cy - 30)+"px"}, [{transform:"translate(-50%,0) scale(.4)", opacity:.5},{transform:`translate(calc(-50% + ${rnd(-20,20)}px),-140px) scale(2)`, opacity:0}], {duration:2400, easing:"ease-out"})));
+      cin(c, [{opacity:0, filter:"grayscale(1) brightness(.4)"},{opacity:1, filter:"grayscale(1)", offset:.6},{filter:"grayscale(.4)"}], 2600, "ease-in-out");
+      ltitle(fx, "Schindler's List · 1993", "t-sch", 1300);
+    },
+    // la carta arriva in bianco e nero, si tinge di rosso come il cappotto della bambina, poi riprende i suoi colori
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1400, ease:"ease-in-out", kf: P => lfilt(arc(P, 50, 1.08, -2), "grayscale(1)", "grayscale(1)"),
+      after: async (P, slot) => {
+        const card = slot.querySelector(".card");
+        lu(slot, P, "schred", P.cx - P.w*1.1, P.cy - P.w*1.1, {width:P.w*2.2+"px", height:P.w*2.2+"px"}, [{opacity:0},{opacity:1, offset:.4},{opacity:1, offset:.6},{opacity:0}], {duration:2600});
+        const red = document.createElement("i"); red.className = "schtint"; card.appendChild(red);
+        red.animate([{opacity:0},{opacity:.95, offset:.3},{opacity:.95, offset:.62},{opacity:0, offset:.85},{opacity:0}], {duration:2600, easing:"ease-in-out", fill:"forwards"});
+        card.animate([{filter:"grayscale(1)"},{filter:"grayscale(1)", offset:.15},{filter:"none", offset:.3},{filter:"none"}], {duration:2600}); await wait2(2600); red.remove(); } })
+  },
+
+  // Le ali della libertà: la pioggia dorata della fuga che riempie tutto, il lampo, le braccia al cielo
+  shawshank: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-shawshank");
+      mk(fx, "sslight");
+      rainFx(fx, {n:420, angle:10, color:"255,200,120", speed:20, len:30});
+      lat(fx, 500, () => { lp(fx, "gfwhite", {}, [{opacity:.85},{opacity:0, offset:.3},{opacity:.6, offset:.4},{opacity:0}], {duration:700}); });
+      cin(c, [{opacity:0, transform:"translateY(40px)", filter:"brightness(.3) sepia(1)"},{opacity:1, transform:"translateY(-6px)", filter:"brightness(1.2) sepia(.6)", offset:.6},{transform:"none", filter:"none"}], 2400);
+      ltitle(fx, "The Shawshank Redemption · 1994", "t-ss", 1300);
+    },
+    // la carta risale dal buio di un tubo sotto la casella, come Andy alla fine del tunnel; un lampo, poi una pioggia dorata e raggi di luce le cadono attorno
+    insert: async (f, ti, slot) => {
+      const P = lprep(ti, slot), pr = P.w*.7, px = P.cx, py = P.y + P.h + pr*.35;
+      const cd = lcard(f, P, 32); cd.style.transformOrigin = "50% 100%";
+      await cd.animate([{transform:`translateY(${py - P.y - P.h*.15}px) scale(.15)`, opacity:0, filter:"brightness(.3)"},{transform:`translateY(${py - P.y - P.h*.15}px) scale(.15)`, opacity:0, offset:.25},{transform:`translateY(${(py - P.y)*.4}px) scale(.6)`, opacity:1, filter:"brightness(.5) sepia(.8)", offset:.6},{transform:"translateY(-14px) scale(1.04)", filter:"brightness(1.2) sepia(.4)", offset:.85},{transform:"none", filter:"none"}], {duration:1500, easing:"ease-out", fill:"forwards"}).finished;
+      lfill(f, slot); cd.remove();
+      lxp("gfwhite3", scrollX, scrollY, {width:innerWidth+"px", height:innerHeight+"px", zIndex:35}, [{opacity:.6},{opacity:0, offset:.4},{opacity:.35, offset:.5},{opacity:0}], {duration:600});
+      lu(slot, P, "rkrays gold", P.cx - P.w*1.4, P.cy - P.w*1.5, {width:P.w*2.8+"px", height:P.w*2.8+"px"}, [{opacity:0, transform:"scale(.4) rotate(0)"},{opacity:1, transform:"scale(1) rotate(15deg)", offset:.35},{opacity:0, transform:"scale(1.1) rotate(30deg)"}], {duration:2200});
+      for (let k = 0; k < 46; k++) { const x = P.cx + rnd(-P.w*1.6, P.w*1.6), y0 = P.y - rnd(P.h*.6, P.h*1.4);
+        lxp("ssdrop2", x, y0, {zIndex:33}, [{transform:"translate(0,0) rotate(12deg)", opacity:0},{opacity:1, offset:.15},{transform:`translate(${-P.h*.3}px,${P.h*1.8}px) rotate(12deg)`, opacity:0}], {duration:rnd(700, 1000), delay:rnd(0, 1300), easing:"linear"}); }
+      await wait2(2000); }
+  },
+
+  // Il petroliere: tramonto sulla prateria; la torre di trivellazione accanto alla carta, il getto di petrolio che sale e prende fuoco sopra di essa
+  petroliere: {
+    hold: 3200,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-petroliere");
+      mk(fx, "ptsky2"); mk(fx, "ptground2");
+      const gy = g.vh*.88, ctop = g.cy - g.H/2, dh = Math.max(160, gy - ctop - g.H*.15), dw = dh*.4, dx = Math.max(-dw*.15, g.cx - g.W*.5 - dw*.55);
+      // altre due torri più lontane, più piccole e più chiare per la foschia: danno la profondità del campo petrolifero
+      [[.55, .75, .5, gy - g.vh*.03], [.3, .55, .08, gy - g.vh*.05]].forEach(([k, op, u, by]) => { const h = dh*k, w = h*.4;
+        lsvg(fx, "ptder far", Math.min(g.vw - w*.7, g.cx + g.W*u - w*.45), by - h, w, LX_DERRICK, {height:h+"px", opacity:op}); });
+      lsvg(fx, "ptder", dx, gy - dh, dw, LX_DERRICK, {height:dh+"px"});
+      cin(c, [{opacity:0, transform:"scale(.97)", filter:"brightness(.4) sepia(.6)"},{opacity:1, transform:"none", filter:"brightness(.8) sepia(.4)", offset:.5},{filter:"none"}], 2800, "ease-in-out");
+      ltitle(fx, "There Will Be Blood · 2007", "t-pt", 1000);
+    },
+    // la carta arriva gocciolando petrolio e lascia chiazze nere attorno alla casella; poi le chiazze prendono fuoco con fiamme alte, sotto la carta
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, every:40, kf: P => arc(P, 90, 1.15, -4),
+      trail: (x, y, w) => { const s = rnd(6, 12); lxp("ptoil", x + rnd(-w*.4, w*.4), y + rnd(0, w*.5), {width:s+"px", height:s+"px", zIndex:29}, [{opacity:1},{transform:`translateY(${rnd(30,70)}px)`, opacity:0}], {duration:700}); },
+      after: async (P, slot) => {
+        const spots = Array.from({length:5}, (_, k) => ({x:P.cx + (k - 2)*P.w*.42 + rnd(-10, 10), y:P.y + P.h*rnd(.82, 1.08), s:P.w*rnd(.42, .6)}));
+        spots.forEach((s, k) => lu(slot, P, "ptspot", s.x - s.s/2, s.y - s.s*.3, {width:s.s+"px", height:s.s*.6+"px", borderRadius:`${rnd(40,60)}% ${rnd(40,60)}% ${rnd(40,60)}% ${rnd(40,60)}%`}, [{transform:"scale(0)", opacity:1},{transform:"scale(1)", opacity:1, offset:.12},{opacity:1, offset:.82},{opacity:0}], {duration:3200, delay:k*60, easing:"ease-out"}));
+        await wait2(700);
+        const fb = lu(slot, P, "lfbox", P.x - P.w*.55, P.y + P.h*.05, {width:P.w*2.1+"px", height:P.h*1.05+"px"}, [{transform:"scaleY(0)", opacity:0},{transform:"scaleY(1)", opacity:1, offset:.22},{opacity:1, offset:.72},{transform:"scaleY(.3)", opacity:0}], {duration:2300, easing:"ease-out"}); fb.style.transformOrigin = "50% 100%"; fillFire(fb, 13, true);
+        for (let k = 0; k < 18; k++) lu(slot, P, "gember", P.cx + rnd(-P.w, P.w), P.y + P.h*.9, {}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${rnd(-60,60)}px,${-rnd(120,240)}px)`, opacity:0}], {duration:rnd(1200, 1800), delay:rnd(100, 900), easing:"ease-out"});
+        await wait2(2300); } })
   }
 });
 // attende che gli effetti sotto la carta finiscano prima di ridisegnare la casella
