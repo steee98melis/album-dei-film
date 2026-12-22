@@ -4319,6 +4319,194 @@ Object.assign(FXC, {
         const card = slot.querySelector(".card"); card.animate([{transform:"scale(1.08)", filter:"contrast(1.3) saturate(1.3)"},{transform:"scale(1.08)", filter:"contrast(1.3) saturate(1.3)", offset:.6},{transform:"none", filter:"none"}], {duration:1200});
         lxp("gffreeze", P.x, P.y + P.h + 8, {width:P.w+"px"}, [{opacity:0},{opacity:1, offset:.15},{opacity:1, offset:.8},{opacity:0}], {duration:1500}).textContent = "FREEZE";
         await wait2(1500); } })
+  },
+
+  // L'ultima risata: la porta girevole dell'albergo gira davanti alla carta, sotto la pioggia; cadono i bottoni dorati della divisa
+  ultimarisata: {
+    hold: 2600,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-ultimarisata"), top = ltop(fx);
+      rainFx(fx, {n:110, angle:8, color:"190,200,215", speed:14});
+      mk(fx, "urglow", {left:(g.cx - g.W)+"px", top:(g.cy - g.H*.8)+"px", width:(g.W*2)+"px", height:(g.H*1.6)+"px"});
+      const dw = g.W*1.3, dh = g.H*1.12, door = mk(top, "udoor", {left:(g.cx - dw/2)+"px", top:(g.cy - dh/2)+"px", width:dw+"px", height:dh+"px"}, "<i></i><i></i><i></i><i></i>");
+      [...door.children].forEach((p, k) => p.animate([{transform:`rotateY(${k*90 + 20}deg)`},{transform:`rotateY(${k*90 + 380}deg)`}], {duration:2300, easing:"cubic-bezier(.35,.1,.3,1)", fill:"forwards"}));
+      door.animate([{opacity:1},{opacity:1, offset:.75},{opacity:0}], {duration:2500, fill:"forwards"});
+      cin(c, [{opacity:.2, transform:"scale(.9) rotate(-4deg)"},{opacity:1, transform:"scale(1.03) rotate(3deg)", offset:.45},{transform:"rotate(-1.5deg)", offset:.75},{transform:"none"}], 2300, "ease-in-out");
+      lat(fx, 1500, () => { for (let k = 0; k < 6; k++) lp(fx, "ubtn", {left:(g.cx + rnd(-g.W*.45, g.W*.45))+"px", top:(g.cy + rnd(-g.H*.2, g.H*.2))+"px"}, [{transform:"translate(-50%,-50%) scale(.4)", opacity:0},{transform:"translate(-50%,-50%) scale(1)", opacity:1, offset:.1},{transform:`translate(-50%,${g.H*.7}px) rotate(${rnd(200,500)}deg)`, opacity:0}], {duration:rnd(1100, 1600), easing:"cubic-bezier(.5,0,.8,.6)"}); });
+      ltitle(fx, "Der letzte Mann · 1924", "t-urs", 1100);
+    },
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1300, ease:"cubic-bezier(.4,.1,.3,1)",
+      kf: P => arc(P, 90, 1.2, -2).map((k, i) => ({...k, transform:`perspective(700px) ${k.transform} rotateY(${[0, 200, 360, 360, 360][i]}deg)`})),
+      onHit: P => { lring(P, "#d8b25a"); for (let k = 0; k < 7; k++) { const a = rnd(-Math.PI, 0), r = rnd(50, 110); lxp("ubtn", P.cx, P.cy, {}, [{transform:"translate(-50%,-50%)", opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px))`, opacity:1, offset:.4},{transform:`translate(calc(-50% + ${Math.cos(a)*r*1.3}px),calc(-50% + ${Math.sin(a)*r + 120}px)) rotate(400deg)`, opacity:0}], {duration:1100, easing:"ease-out"}); } },
+      after: async () => wait2(700) })
+  },
+
+  // La regola del gioco: la battuta di caccia nella tenuta di La Colinière, i fagiani che si alzano in volo e gli spari
+  regolagioco: {
+    hold: 2800,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-regolagioco");
+      lsvg(fx, "rgcastle", g.vw*.55, g.vh*.62 - 60, Math.min(260, g.vw*.45), LX_CASTLE);
+      mk(fx, "rgwood");
+      loopFx(fx, 260, () => { const b = mk(fx, "rgbird", {left:rnd(5, 90)+"%", top:"78%", width:rnd(30, 50)+"px"}, LX_BIRD); b.querySelector(".wa").animate([{transform:"scaleY(1)"},{transform:"scaleY(-.7)"}], {duration:160, direction:"alternate", iterations:Infinity});
+        b.animate([{transform:"translate(0,0)", opacity:0},{opacity:1, offset:.1},{transform:`translate(${rnd(-160,160)}px,${-g.vh*rnd(.5,.8)}px)`, opacity:0}], {duration:rnd(1600, 2400), easing:"ease-out", fill:"forwards"}).finished.then(() => b.remove()); });
+      loopFx(fx, 650, () => { const x = rnd(5, 95), y = rnd(70, 90); lp(fx, "rgshot", {left:x+"%", top:y+"%"}, [{transform:"translate(-50%,-50%) scale(.2)", opacity:1},{transform:"translate(-50%,-50%) scale(1.4)", opacity:0}], {duration:380}); lp(fx, "rgpuff", {left:x+"%", top:y+"%"}, [{transform:"translate(-50%,-50%) scale(.3)", opacity:.7},{transform:"translate(-50%,-90%) scale(1.6)", opacity:0}], {duration:1400, easing:"ease-out"}); });
+      cin(c, [{opacity:0, transform:"translateY(-30px) scale(.94)"},{opacity:1, transform:"none"}], 1200);
+      ltitle(fx, "La Règle du jeu · 1939", "t-rg", 900);
+    },
+    // l'organo meccanico della festa: note che seguono la carta, un colpo e una nuvoletta di fumo all'arrivo
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1300, every:110, kf: P => arc(P, 80, 1.15, -4),
+      trail: (x, y) => { const n = lxp("lxnote", x + rnd(-30, 30), y + rnd(-20, 10), {}, [{opacity:0, transform:"translate(-50%,0)"},{opacity:1, offset:.2},{opacity:0, transform:`translate(-50%,${-rnd(30,60)}px) rotate(${rnd(-25,25)}deg)`}], {duration:1100}); n.textContent = NOTES[Math.random()*4 | 0]; },
+      onHit: P => { lflash(P, "255,240,200", 1.6, 300); lxp("rgpuff", P.x + P.w*1.05, P.y + P.h*.2, {}, [{transform:"scale(.3)", opacity:.8},{transform:"translate(10px,-40px) scale(1.8)", opacity:0}], {duration:1400, easing:"ease-out"}); },
+      after: async () => wait2(900) })
+  },
+
+  // Cantando sotto la pioggia: il lampione si accende e la luce scende sulla strada bagnata, l'ombrello che gira
+  cantando: {
+    hold: 2800,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-cantando");
+      const lx = Math.max(26, g.cx - g.W*.5 - 46), headY = g.vh*.12, ground = g.vh*.92, hb = headY + 44;
+      const cone = mk(fx, "cscone2", {left:(lx - 170)+"px", top:hb+"px", width:"340px", height:(ground - hb + 30)+"px"});
+      const pool = mk(fx, "cspool2", {left:(lx - 200)+"px", top:(ground - 40)+"px"});
+      mk(fx, "cspost", {left:(lx - 5)+"px", top:hb+"px", height:(ground - hb)+"px"});
+      mk(fx, "csbase", {left:(lx - 14)+"px", top:(ground - 22)+"px"});
+      const head = mk(fx, "cshead", {left:(lx - 20)+"px", top:headY+"px"}, "<i></i>");
+      rainFx(fx, {n:220, angle:6, color:"200,215,235", speed:17, ground:.9});
+      head.firstChild.animate([{opacity:.15},{opacity:.15, offset:.2},{opacity:1, offset:.28},{opacity:.4, offset:.32},{opacity:1}], {duration:1100, fill:"forwards"});
+      [cone, pool].forEach(e => e.animate([{opacity:0},{opacity:0, offset:.28},{opacity:1, offset:.34},{opacity:.4, offset:.38},{opacity:1}], {duration:1100, fill:"forwards"}));
+      const uw = Math.min(140, g.W*.6), um = lsvg(fx, "csumb", g.cx + g.W*.3, g.cy - g.H*.75, uw, UMB);
+      um.animate([{transform:"rotate(-20deg) translateY(20px)", opacity:0},{transform:"rotate(10deg)", opacity:1, offset:.3},{transform:"rotate(370deg) translateY(-10px)", opacity:1}], {duration:2400, fill:"forwards", easing:"cubic-bezier(.3,.1,.3,1)"});
+      cin(c, [{opacity:0, transform:"rotate(-12deg) translateX(-60px)"},{opacity:1, transform:"rotate(5deg)", offset:.5},{transform:"rotate(-2deg)", offset:.75},{transform:"none"}], 1800, "ease-out");
+      ltitle(fx, "Singin' in the Rain · 1952", "t-sing", 1100);
+    },
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, kf: P => arc(P, 100, 1.15, -4),
+      after: async (P, slot) => {
+        for (let k = 0; k < 3; k++) lu(slot, P, "csspl", P.cx, P.y + P.h*.96, {width:P.w*1.3+"px", height:P.w*.36+"px"}, [{transform:"translate(-50%,-50%) scale(.4)", opacity:1},{transform:"translate(-50%,-50%) scale(2.4)", opacity:0}], {duration:1100, delay:k*220, easing:"ease-out"});
+        lu(slot, P, "cspud", P.cx, P.y + P.h*.96, {width:P.w*1.9+"px", height:P.w*.5+"px"}, [{transform:"translate(-50%,-50%) scale(.3)", opacity:0},{transform:"translate(-50%,-50%) scale(1)", opacity:1, offset:.2},{opacity:1, offset:.7},{transform:"translate(-50%,-50%) scale(1.1)", opacity:0}], {duration:1700, easing:"ease-out"});
+        for (let k = 0; k < 24; k++) { const a = rnd(-Math.PI*.95, -Math.PI*.05), r = rnd(50, 140); lu(slot, P, "csdrop", P.cx + rnd(-P.w*.5, P.w*.5), P.y + P.h*.95, {}, [{transform:"translate(0,0)", opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`, opacity:1, offset:.5},{transform:`translate(${Math.cos(a)*r*1.3}px,${Math.sin(a)*r + 70}px)`, opacity:0}], {duration:900, easing:"ease-out"}); }
+        await wait2(1300); } })
+  },
+
+  // In the Mood for Love: una parete rosso scuro con un motivo damascato, le luci calde e sfocate della città, il fumo di sigaretta che sale lento
+  moodlove: {
+    hold: 3200,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-moodlove");
+      mk(fx, "ml3wall", {}, `<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="lxdam" width="70" height="90" patternUnits="userSpaceOnUse"><g fill="none" stroke="rgba(255,170,140,.16)" stroke-width="1.2"><path d="M35 8c10 10 10 22 0 30-10-8-10-20 0-30z"/><path d="M35 38c-14 0-22 10-22 20 10-2 18-8 22-20zM35 38c14 0 22 10 22 20-10-2-18-8-22-20z"/><path d="M35 58v24M28 82h14"/><circle cx="0" cy="45" r="5"/><circle cx="70" cy="45" r="5"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#lxdam)"/></svg>`);
+      mk(fx, "ml3folds");
+      for (let k = 0; k < 14; k++) { const s = rnd(30, 90), b = mk(fx, "ml3bokeh", {left:rnd(0, 100)+"%", top:rnd(0, 100)+"%", width:s+"px", height:s+"px", background:`radial-gradient(circle,rgba(255,${rnd(150, 210)|0},${rnd(80, 140)|0},.55),transparent 70%)`});
+        b.animate([{transform:"translate(0,0)", opacity:0},{opacity:rnd(.5, 1), offset:.3},{transform:`translate(${rnd(-30,30)}px,${rnd(-40,-10)}px)`, opacity:rnd(.3, .8)}], {duration:rnd(3000, 5000), fill:"forwards", easing:"ease-out"}); }
+      mk(fx, "ml3vig");
+      loopFx(fx, 380, () => lwispFx(fx, g.cx + g.W*.42 + rnd(-14, 14), g.cy + g.H*.1, rnd(120, 190), "rgba(235,220,215,.55)", 3600));
+      cin(c, [{opacity:0, transform:"translateX(-40px) scale(.97)", filter:"blur(5px) saturate(1.4)"},{opacity:1, transform:"translateX(-10px)", filter:"blur(1px) saturate(1.2)", offset:.55},{transform:"none", filter:"none"}], 3000, "cubic-bezier(.25,.1,.25,1)");
+      ltitle(fx, "花樣年華 · 2000", "t-ml", 1400);
+    },
+    // la carta arriva lentissima, al rallentatore; sotto di lei si accende un alone rosso e volute di fumo le salgono ai lati, torcendosi
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:2200, ease:"cubic-bezier(.25,.1,.25,1)", kf: P => lfilt(arc(P, 50, 1.08, -2), "blur(1px) saturate(1.3)"),
+      after: async (P, slot) => {
+        lu(slot, P, "mlred", P.cx - P.w*1.4, P.cy - P.w*1.4, {width:P.w*2.8+"px", height:P.w*2.8+"px"}, [{opacity:0},{opacity:1, offset:.35},{opacity:0}], {duration:2600});
+        for (let k = 0; k < 7; k++) lwispPage(P.x + (k % 2 ? P.w + rnd(4, 18) : -rnd(4, 18)), P.y + P.h*rnd(.1, .6), rnd(P.h*.7, P.h*1.1), "rgba(110,100,100,.6)", 2600, k*220);
+        await wait2(2600); } })
+  },
+
+  // Mulholland Drive: la strada di notte con i fari, il sipario rosso del Silencio che si apre, il cartello e la chiave blu
+  mulholland: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-mulholland"), top = ltop(fx);
+      mk(fx, "mhroad", {left:(g.cx - g.vw/2)+"px", width:g.vw+"px"});
+      [-1, 1].forEach(k => { const h = mk(fx, "mhlight", {left:(g.cx + k*24)+"px", top:(g.vh*.62)+"px"}); h.animate([{transform:"translate(-50%,-50%) scale(.2)", opacity:.3},{transform:`translate(calc(-50% + ${k*g.vw*.3}px),${g.vh*.3}px) scale(3)`, opacity:1, offset:.8},{opacity:0}], {duration:1600, fill:"forwards", easing:"ease-in"}); });
+      const sg = mk(fx, "mhsign", {left:g.cx+"px", top:(g.cy + g.H/2 + 18)+"px"}); sg.textContent = "Mulholland Dr."; sg.animate([{opacity:0, transform:"translateX(-50%) translateY(10px)"},{opacity:1, transform:"translateX(-50%)"}], {duration:700, delay:1500, fill:"both"});
+      [-1, 1].forEach(k => { const cu = mk(top, "mhcurt", {left: k < 0 ? "0" : "50%"}); cu.animate([{transform:"translateX(0)"},{transform:"translateX(0)", offset:.45},{transform:`translateX(${k*100}%)`}], {duration:2400, fill:"forwards", easing:"ease-in-out"}); });
+      lat(fx, 1700, () => { const ky = mk(top, "mhkey", {left:(g.cx - 32)+"px", top:(g.cy + g.H/2 - 20)+"px"}, LX_KEY); ky.animate([{transform:"rotate(-30deg) scale(.4)", opacity:0},{transform:"rotate(0) scale(1)", opacity:1}], {duration:800, fill:"forwards", easing:"cubic-bezier(.2,1.4,.3,1)"}); });
+      ltitle(fx, "Mulholland Drive · 2001", "t-mh", 1700);
+    },
+    // la carta entra nella scatola blu; arriva la chiave blu, gira nella serratura e la scatola si apre e svanisce: la carta è nella casella
+    insert: async (f, ti, slot) => {
+      const P = lprep(ti, slot), bw = P.w*.8, bx = P.cx - bw/2, by = P.cy - bw*.45;
+      const box = lxp("mhbox2", bx, by, {width:bw+"px", zIndex:33}, [{transform:"scale(.3)", opacity:0},{transform:"scale(1)", opacity:1, offset:.1},{transform:"scale(1)", opacity:1, offset:.78},{transform:"scale(1.4)", opacity:0}], {duration:3000, easing:"ease-out"}); box.innerHTML = LX_BLUEBOX;
+      const cd = lcard(f, P, 32);
+      await cd.animate([{transform:`translate(${P.dx}px,${P.dy}px) scale(${P.s0})`, opacity:1},{transform:`translate(${P.dx*.4}px,${P.dy*.4 - 60}px) scale(.7) rotate(-10deg)`, opacity:1, offset:.5},{transform:"translateY(-10px) scale(.2) rotate(0)", opacity:0}], {duration:900, easing:"ease-in", fill:"forwards"}).finished;
+      cd.remove();
+      const kw = bw*.62, khx = bx + bw*.69, khy = by + bw*.62, ky = lxp("mhkey2", khx - kw*.07, khy - kw*.2, {width:kw+"px", zIndex:34}, [{transform:"translate(130px,-20px) rotate(0)", opacity:0},{transform:"translate(36px,0) rotate(0)", opacity:1, offset:.3},{transform:"translate(0,0) rotate(0)", offset:.5},{transform:"translate(0,0) rotate(0)", offset:.56},{transform:"translate(0,0) rotate(-90deg)", opacity:1, offset:.74},{transform:"translate(0,0) rotate(-90deg)", opacity:0, offset:.9},{opacity:0}], {duration:1600, easing:"ease-in-out"}); ky.innerHTML = LX_KEY;
+      setTimeout(() => lxp("mhglint", khx - 10, khy - 10, {}, [{transform:"scale(.2)", opacity:1},{transform:"scale(2)", opacity:0}], {duration:500}), 1180);
+      await wait2(1300);
+      lfill(f, slot);
+      lxp("mhblue", P.cx - P.w*1.2, P.cy - P.w*1.2, {width:P.w*2.4+"px", height:P.w*2.4+"px"}, [{opacity:0},{opacity:1, offset:.3},{opacity:0}], {duration:1300});
+      await wait2(1200); }
+  },
+
+  // Old Boy: la carta da parati della stanza; mentre la carta appare, le tacche dei quindici anni vengono incise sul muro, a gruppi di cinque
+  oldboy: {
+    hold: 3200,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-oldboy");
+      mk(fx, "obpaper");
+      const side = Math.max(44, (g.vw - g.W)/2 - 8), gw = Math.min(46, side - 10), rows = 8, gh = Math.min(40, (g.vh*.84)/rows - 12);
+      for (let k = 0; k < 15; k++) { const col = k < 8 ? 0 : 1, row = k < 8 ? k : k - 8, x = col ? g.vw - side/2 - gw/2 : side/2 - gw/2, y = g.vh*.08 + row*(g.vh*.84/rows);
+        lat(fx, 300 + k*150, () => { const t = mk(fx, "obtally2", {left:x+"px", top:y+"px", width:gw+"px", height:gh+"px"}, `<svg viewBox="0 0 46 40" aria-hidden="true"><g stroke="#efe7d0" stroke-width="3" stroke-linecap="round" fill="none"><path pathLength="1" d="M6 4v32"/><path pathLength="1" d="M16 4v32"/><path pathLength="1" d="M26 4v32"/><path pathLength="1" d="M36 4v32"/><path pathLength="1" d="M1 30L42 8"/></g></svg>`);
+          t.querySelectorAll("path").forEach((p, i) => p.animate([{strokeDashoffset:1},{strokeDashoffset:0}], {duration:90, delay:i*28, fill:"both"})); }); }
+      cin(c, [{opacity:0, transform:"translateX(-60vw)"},{opacity:1, transform:"translateX(20px)", offset:.7},{transform:"none"}], 1800, "linear");
+      ltitle(fx, "올드보이 · 2003", "t-ob", 2300);
+    },
+    // il corridoio del film: una fascia di muro con le porte scorre dietro la casella e la carta la percorre in orizzontale, da sinistra, in un'unica ripresa
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1600, ease:"cubic-bezier(.3,0,.3,1)",
+      decorate: () => { const r1 = slot.firstElementChild.getBoundingClientRect(), h = r1.height*1.5, y = r1.top + scrollY + r1.height/2 - h/2;
+        const cor = dp("lxp obcor", scrollX, y, {width:innerWidth+"px", height:h+"px", zIndex:29}, [{opacity:0},{opacity:1, offset:.12},{opacity:1, offset:.9},{opacity:0}], {duration:1700});
+        cor.animate([{backgroundPositionX:"0px"},{backgroundPositionX:"420px"}], {duration:1700, easing:"cubic-bezier(.3,0,.3,1)"}); },
+      kf: P => { const sx = -(P.x - scrollX) - P.w*1.2; return [{transform:`translate(${sx}px,0) scale(1)`, opacity:0},{transform:`translate(${sx*.85}px,0)`, opacity:1, offset:.1},{transform:"translate(14px,0)", offset:.9},{transform:"none"}]; },
+      after: async P => { lring(P, "#b48ad0", 2.2, 800); await wait2(600); } })
+  },
+
+  // Il cavaliere oscuro: Gotham di notte, i piani alti di un grattacielo in fiamme, le scintille che volano e una carta del Joker
+  cavaliereoscuro: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-cavaliereoscuro");
+      mk(fx, "kosky"); lcity(fx, "#0b1220", "#3d5a80", .55);
+      const tw = Math.min(g.W*1.1, 300), tx = g.cx - tw/2, ty = g.vh*.16;
+      mk(fx, "kotower", {left:tx+"px", top:ty+"px", width:tw+"px"});
+      const glow = mk(fx, "koglow", {left:(g.cx - tw)+"px", top:(ty - tw*.5)+"px", width:(tw*2)+"px", height:(tw*1.2)+"px"}); glow.animate([{opacity:0},{opacity:1}], {duration:900, fill:"forwards"});
+      const fb = fillFire(mk(fx, "lfbox", {left:(tx - tw*.1)+"px", top:(ty - tw*.55)+"px", width:(tw*1.2)+"px", height:(tw*.7)+"px"}), 14);
+      fb.animate([{transform:"scaleY(0)", opacity:0},{transform:"scaleY(1)", opacity:1}], {duration:900, fill:"forwards", easing:"ease-out"});
+      loopFx(fx, 220, () => lp(fx, "ptsmoke", {left:(g.cx + rnd(-tw*.4, tw*.4))+"px", top:(ty - tw*.4)+"px"}, [{transform:"translate(-50%,0) scale(.6)", opacity:.6},{transform:`translate(calc(-50% + ${rnd(-60,60)}px),${-g.vh*.3}px) scale(3)`, opacity:0}], {duration:3000, easing:"ease-out"}));
+      loopFx(fx, 50, () => lp(fx, "gember", {left:(g.cx + rnd(-g.W, g.W))+"px", top:(g.vh*rnd(.1, .45))+"px"}, [{opacity:1},{transform:`translate(${rnd(-60,60)}px,${rnd(60,200)}px)`, opacity:0}], {duration:rnd(1200, 2000)}));
+      const jk = mk(fx, "kojk", {left:(g.cx + g.W*.55)+"px", top:(g.cy - g.H*.3)+"px"}, LX_JOKER);
+      jk.animate([{transform:"translate(200px,-200px) rotate(-200deg)", opacity:0},{transform:"translate(0,0) rotate(14deg)", opacity:1}], {duration:900, delay:1100, fill:"both", easing:"cubic-bezier(.2,.8,.3,1.1)"});
+      cin(c, [{opacity:0, transform:"translateY(-40px) scale(1.05)", filter:"brightness(.3) saturate(.3)"},{opacity:1, transform:"none", filter:"none"}], 1600);
+      ltitle(fx, "The Dark Knight · 2008", "t-ko", 1000);
+    },
+    // all'arrivo della carta uno stormo di pipistrelli si alza dalla casella e si sparpaglia nel cielo
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1200, kf: P => arc(P, 80, 1.15, -4),
+      after: async (P, slot) => {
+        lu(slot, P, "kodark", P.cx - P.w*1.4, P.cy - P.w*1.4, {width:P.w*2.8+"px", height:P.w*2.8+"px"}, [{opacity:0},{opacity:1, offset:.2},{opacity:0}], {duration:2000});
+        for (let k = 0; k < 30; k++) { const a = rnd(-Math.PI*.95, -Math.PI*.05), r = rnd(160, 420), s = rnd(22, 46);
+          const b = lxp("kobat", P.cx + rnd(-P.w*.3, P.w*.3), P.cy + rnd(-P.h*.2, P.h*.3), {width:s+"px", zIndex:34}, [{transform:"translate(-50%,-50%) scale(.3)", opacity:0},{transform:"translate(-50%,-50%) scale(1)", opacity:1, offset:.12},{transform:`translate(calc(-50% + ${Math.cos(a)*r*.5}px),calc(-50% + ${Math.sin(a)*r*.5 + rnd(-30,30)}px)) scale(1)`, opacity:1, offset:.5},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) scale(.7)`, opacity:0}], {duration:rnd(1300, 1900), delay:rnd(0, 350), easing:"cubic-bezier(.3,.5,.5,1)"});
+          b.innerHTML = LX_BAT; b.firstChild.animate([{transform:"scaleY(1)"},{transform:"scaleY(-.6)"}], {duration:rnd(90, 140), direction:"alternate", iterations:Infinity}); }
+        await wait2(1700); } })
+  },
+
+  // Moonlight: l'oceano di notte a Miami, la luna e la sua scia scintillante sull'acqua, la luce che vira dal blu al rosa
+  moonlight: {
+    hold: 3000,
+    reveal(c){
+      const g = S.g, fx = fxStart("lx-moonlight"), hz = g.vh*.58;
+      const sky = mk(fx, "mosky"); sky.animate([{filter:"hue-rotate(0deg)"},{filter:"hue-rotate(-50deg)"}], {duration:3000, direction:"alternate", iterations:Infinity});
+      mk(fx, "momoon", {left:(g.cx - 40)+"px", top:(g.vh*.08)+"px"});
+      const sea = mk(fx, "mosea", {top:hz+"px", height:"auto"}); sea.animate([{filter:"hue-rotate(0deg)"},{filter:"hue-rotate(-40deg)"}], {duration:3000, direction:"alternate", iterations:Infinity});
+      const sw = mk(fx, "moswell", {top:hz+"px", height:"auto"}); sw.animate([{backgroundPosition:"0 0, 0 0"},{backgroundPosition:"-300px 6px, 260px -4px"}], {duration:6000, iterations:Infinity, direction:"alternate", easing:"ease-in-out"});
+      const gl = mk(fx, "lgwrap"); lglints(gl, g.cx, hz + 4, g.vh, 70, "rgba(225,232,255,.9)");
+      cin(c, [{opacity:0, transform:"translateY(30px)", filter:"hue-rotate(180deg) brightness(.5)"},{opacity:1, transform:"translateY(-6px)", filter:"hue-rotate(60deg) brightness(.9)", offset:.55},{transform:"none", filter:"none"}], 2600, "ease-in-out");
+      ltitle(fx, "Moonlight · 2016", "t-mo", 1300);
+    },
+    insert: (f, ti, slot) => flyIn2(f, ti, slot, {dur:1700, every:100, ease:"ease-in-out",
+      kf: P => [{transform:`translate(${P.dx}px,${P.dy}px) scale(${P.s0})`},{transform:`translate(${P.dx*.6}px,${P.dy*.6 - 30}px) scale(1.05) rotate(-3deg)`, offset:.35},{transform:`translate(${P.dx*.25}px,${P.dy*.25 - 10}px) scale(1.05) rotate(3deg)`, offset:.65},{transform:"translate(0,-6px)", offset:.85},{transform:"none"}],
+      trail: (x, y, w) => lxp("aripple", x, y + w*.6, {width:w*.9+"px", height:w*.25+"px", borderColor:"rgba(150,200,255,.8)", zIndex:29}, [{transform:"translate(-50%,-50%) scale(.4)", opacity:.8},{transform:"translate(-50%,-50%) scale(1.8)", opacity:0}], {duration:1000, easing:"ease-out"}),
+      after: async (P, slot) => {
+        lu(slot, P, "moaura", P.cx - P.w*1.5, P.cy - P.w*1.5, {width:P.w*3+"px", height:P.w*3+"px"}, [{opacity:0, filter:"hue-rotate(0deg)"},{opacity:1, offset:.4},{opacity:0, filter:"hue-rotate(-60deg)"}], {duration:2000});
+        for (let k = 0; k < 4; k++) lu(slot, P, "aripple strong moon", P.cx, P.cy, {width:P.w*1.2+"px", height:P.w*1.2+"px"}, [{transform:"translate(-50%,-50%) scale(.6)", opacity:1},{transform:"translate(-50%,-50%) scale(2.6)", opacity:0}], {duration:1500, delay:k*300, easing:"ease-out"});
+        await wait2(1700); } })
   }
 });
 // attende che gli effetti sotto la carta finiscano prima di ridisegnare la casella
