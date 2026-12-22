@@ -4834,7 +4834,7 @@ Object.assign(FXC, {
       mk(fx, "ptsky2"); mk(fx, "ptground2");
       const gy = g.vh*.88, ctop = g.cy - g.H/2, dh = Math.max(160, gy - ctop - g.H*.15), dw = dh*.4, dx = Math.max(-dw*.15, g.cx - g.W*.5 - dw*.55);
       // altre due torri più lontane, più piccole e più chiare per la foschia: danno la profondità del campo petrolifero
-      [[.55, .75, .5, gy - g.vh*.03], [.3, .55, .08, gy - g.vh*.05]].forEach(([k, op, u, by]) => { const h = dh*k, w = h*.4;
+      [[.55, .75, .5, g.vh*.874], [.3, .55, .08, g.vh*.866]].forEach(([k, op, u, by]) => { const h = dh*k, w = h*.4;
         lsvg(fx, "ptder far", Math.min(g.vw - w*.7, g.cx + g.W*u - w*.45), by - h, w, LX_DERRICK, {height:h+"px", opacity:op}); });
       lsvg(fx, "ptder", dx, gy - dh, dw, LX_DERRICK, {height:dh+"px"});
       cin(c, [{opacity:0, transform:"scale(.97)", filter:"brightness(.4) sepia(.6)"},{opacity:1, transform:"none", filter:"brightness(.8) sepia(.4)", offset:.5},{filter:"none"}], 2800, "ease-in-out");
